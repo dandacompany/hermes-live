@@ -28,7 +28,7 @@ Request: `{"provider": "codex"}`
     "id": "codex",
     "name": "Codex 구독 · GPT Live",
     "models": [{"id": "gpt-live-1-codex", "name": "GPT Live 1 (Codex 구독)"}],
-    "voices": ["cove", "juniper", "maple", "spruce", "ember", "vale", "breeze", "arbor", "sol"],
+    "voices": ["cove", "juniper", "maple", "spruce", "ember", "vale", "breeze", "arbor", "sol", "marin", "aube", "bubbie", "haetsal", "hanul", "himari", "leher", "miko", "neer", "porto", "rindo", "rio", "rivage", "selva", "sonna", "tinta", "viola"],
     "sampleRate": 48000,
     "available": true,
     "reason": null,
@@ -59,7 +59,7 @@ Request:
 |---|---|---|
 | `callId` | string | UUID chosen by the client; identifies the call in every later request |
 | `model` | string | a model `id` from `/readiness` (currently `gpt-live-1-codex`) |
-| `voice` | string | one of the `voices` from `/readiness` |
+| `voice` | string | one of the `voices` from `/readiness`. The list comes from the backend's Codex CLI: 26 GPT Live v3 voices on 0.174 or later, the nine v1 voices on older CLIs. The backend also sets the Codex account voice to this value before starting the call. |
 | `offer` | string | SDP offer, 16–100000 characters, starting with `v=0` |
 
 `200` response, sent with `Cache-Control: no-store`:

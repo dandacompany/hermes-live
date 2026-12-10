@@ -66,6 +66,11 @@ ERROR_CODES = frozenset({'call_unavailable', 'call_limit', 'call_cancelled', 'cl
 
 
 
+# The account voice is global, so one call's sync and its `thread/realtime/start` must not
+# interleave with another call's.
+_ACCOUNT_VOICE_LOCK = threading.Lock()
+
+
 def sync_account_voice(server, voice):
     """Make the Codex account speak with this call's voice.
 
@@ -221,6 +226,21 @@ def account_status(server):
     return {'available':True,'reason':None,'plan':str(account.get('planType') or '')}
 
 
+V1_VOICES = VOICES[:9]
+
+
+def supported_voices(server):
+    """Voices this Codex CLI can speak with: the v3 list from `thread/realtime/listVoices`
+    (codex-cli 0.174+) in VOICES order, else the v1 set older CLIs accept."""
+    try:
+        listed = (server.request('thread/realtime/listVoices', {}, 10) or {}).get('voices') or {}
+        v3 = set(listed.get('v3') or [])
+    except Exception:
+        v3 = set()
+    voices = [v for v in VOICES if v in v3]
+    return voices if set(V1_VOICES) <= set(voices) else list(V1_VOICES)
+
+
 def readiness():
     if not binary():
         return {'available': False, 'reason': 'HL_ERROR:errCodexMissing', 'authState': 'cli_missing'}
@@ -232,7 +252,8 @@ def readiness():
             return {'available': False, 'reason': 'HL_ERROR:errCodexSignedOut', 'authState': 'signed_out'}
         if account.get('type') != 'chatgpt':
             return {'available': False, 'reason': 'HL_ERROR:errCodexApiLogin', 'authState': 'api_key_login'}
-        return {'available': True, 'reason': None, 'authState': 'signed_in', 'plan': str(account.get('planType') or '')}
+        return {'available': True, 'reason': None, 'authState': 'signed_in', 'plan': str(account.get('planType') or ''),
+                'voices': supported_voices(server)}
     except (BrokerError, OSError):
         return {'available': False, 'reason': 'HL_ERROR:errCodexCheck', 'authState': 'check_failed'}
     finally:
@@ -335,12 +356,13 @@ class Sessions:
                 # Never trust standby's old account check after login/logout changes.
                 account_status(server)
             thread_id = call['thread']
-            sync_account_voice(server, voice)
-            server.request('thread/realtime/start', {
-                'threadId':thread_id,'transport':{'type':'webrtc','sdp':offer},
-                'outputModality':'audio','version':'v3','voice':voice,'model':model,
-                'prompt':persona,'realtimeStartInstructions':SKIP,'realtimeEndInstructions':SKIP,
-                'includeStartupContext':False,'clientManagedHandoffs':True,'delegationAckFiller':True})
+            with _ACCOUNT_VOICE_LOCK:
+                sync_account_voice(server, voice)
+                server.request('thread/realtime/start', {
+                    'threadId':thread_id,'transport':{'type':'webrtc','sdp':offer},
+                    'outputModality':'audio','version':'v3','voice':voice,'model':model,
+                    'prompt':persona,'realtimeStartInstructions':SKIP,'realtimeEndInstructions':SKIP,
+                    'includeStartupContext':False,'clientManagedHandoffs':True,'delegationAckFiller':True})
             answer = server.answer(thread_id)
             with self.lock:
                 if self.calls.get(call_id) is not call:

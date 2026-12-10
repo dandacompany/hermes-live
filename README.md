@@ -17,7 +17,7 @@ The labeled Live call button and its settings are visible below the composer. Ca
 - **0.12.4 · First use.** The ZIP installs the Desktop plugin once per computer and the backend in each selected profile. The Desktop switch starts on and remembers an explicit off choice. With no saved provider, Live selects Codex subscription when the current profile reports it available and falls back to Gemini Live otherwise. Starting with a missing API key opens Call settings with a setup action.
 - **0.12.5 · Windows installation.** Plugin files inherit the target folder's access permissions, so a regular Desktop or gateway session can read an installation made from an elevated shell. The Windows and macOS/Linux installation examples use the profile selected by `hermes -p` and also cover an explicit `HERMES_HOME`.
 - **0.12.6 · Switchboard.** Local voice links work when Desktop omits the local connection ID. Stop or Toggle can end the matching remote bot’s active call even if its connection is offline or removed.
-- **0.13.0 · GPT Live v3 and Hermes 1.0.** Codex calls offer all 26 GPT Live v3 voices, and the voice you pick for a bot is the one you hear: Live sets the Codex account voice to it before each call, because v3 speaks with the account voice. Hands-free name calling works again on Hermes builds that moved speech code to the `speech` package, and the microphone test logs its real cause to the gateway log.
+- **0.13.0 · GPT Live v3 and Hermes 1.0.** With Codex CLI 0.174 or later, Codex calls offer all 26 GPT Live v3 voices. GPT Live v3 speaks with the Codex account voice, so Live sets the account voice to the bot's choice before each call; if that update fails, the call uses the account's current voice. Hands-free name calling works again on Hermes builds that moved speech code to the `speech` package, and the microphone test logs its real cause to the gateway log.
 
 On macOS VMs running Hermes 0.22.0 and 0.23.3, the 0.12.4 ZIP was checked for Desktop activation, composer controls and missing-key guidance. On Windows Server running Hermes 0.22.5, the 0.12.5 ZIP was installed from an elevated shell. A regular user could read the files, see the Live button and open settings with Codex subscription selected. These checks did not exercise a live audio call or verify Korean labels in the native app.
 
@@ -182,9 +182,10 @@ With no saved provider, the panel and the call button use Codex subscription whe
 
 ## GPT Live with a Codex subscription
 
-Select **Codex subscription · GPT Live** as the provider. It supports `gpt-live-1-codex` and nine voices, including cove, juniper, and maple. Instead of requiring an API key as Gemini and Grok do, it uses the **Codex ChatGPT login on the machine running the Hermes backend**.
+Select **Codex subscription · GPT Live** as the provider. It supports `gpt-live-1-codex` and the voices your Codex CLI reports: all 26 GPT Live v3 voices with Codex CLI 0.174 or later (including cove, juniper, maple, marin, haetsal and hanul), or the nine v1 voices on older CLIs. Instead of requiring an API key as Gemini and Grok do, it uses the **Codex ChatGPT login on the machine running the Hermes backend**.
 
-- Verified with Codex CLI 0.163.0. Run `codex login` on that machine first. API key authentication is rejected for this connection path.
+- Verified with Codex CLI 0.174.0. Run `codex login` on that machine first.
+- GPT Live v3 speaks with the Codex account voice (`account/voiceSettings`), not a per-call voice. Before each call Live sets the account voice to the bot's choice, which also changes the voice of ChatGPT voice mode on the same account. Calls start one at a time while the voice is applied. If the update fails, the call uses the account's current voice. API key authentication is rejected for this connection path.
 - Subscription usage limits apply. The plugin does not claim to report an exact number of remaining voice minutes for each plan.
 - The plugin does not read login files directly or copy or refresh tokens. Codex app-server manages authentication.
 - Audio uses WebRTC; transcripts and Hermes task delegation use the v3 data channel.
