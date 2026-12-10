@@ -208,7 +208,8 @@ class WhisperDetector:
 
     def start_listening(self, callback, *, owner, config):
         import fcntl  # Apple Silicon capture only
-        from tools.wake_word import WakeWordDetector
+        try: from speech.wake_word.listener import WakeWordDetector  # Hermes >= 2026-11-30
+        except ImportError: from tools.wake_word import WakeWordDetector  # older Hermes
         from hermes_constants import get_default_hermes_root
         if self.owner is not None:
             raise RuntimeError('microphone already owned')

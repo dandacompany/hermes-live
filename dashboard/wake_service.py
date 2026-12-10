@@ -161,7 +161,8 @@ def runtime():
     global _runtime,_sweeper_stop
     with _runtime_lock:
         if _runtime is None:
-            from tools import wake_word
+            try: from speech.wake_word import listener as wake_word  # Hermes >= 2026-11-30
+            except ImportError: from tools import wake_word  # older Hermes
             from hermes_cli.plugin_events import broadcast_plugin_event
             _runtime=WakeService(DetectorRouter(wake_word),lambda p:broadcast_plugin_event('hermes-live','wake',p))
             _sweeper_stop=threading.Event();stop,service=_sweeper_stop,_runtime

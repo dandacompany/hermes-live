@@ -74,7 +74,7 @@ function apiScopeMatches(scope:Scope){
 }
 
 export default {
- id:'hermes-live',name:'Hermes Live',version:'0.12.6',description:'Gemini · Grok · Qwen · Codex subscription live calls',defaultEnabled:true,
+ id:'hermes-live',name:'Hermes Live',version:'0.13.0',description:'Gemini · Grok · Qwen · Codex subscription live calls',defaultEnabled:true,
  register(ctx:PluginContext){
   ctx.i18n.register(bundles);
   const t=ctx.i18n.t as Translate;

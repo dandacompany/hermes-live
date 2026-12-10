@@ -1,6 +1,7 @@
 """Scoped token and WebRTC signaling broker; permanent keys stay on the backend."""
 from __future__ import annotations
 
+import logging
 import importlib.util
 import sys
 import json
@@ -651,7 +652,10 @@ def setup_test(body:WakeRequest,response:Response):
         return {**status, 'diagnostics':wake.runtime().diagnostics()}
     except wake.WakeConflict:raise HTTPException(409,'HL_SETUP:microphoneBusy') from None
     except HTTPException:raise
-    except Exception:raise HTTPException(503,'HL_SETUP:microphoneFailed') from None
+    except Exception:
+        # The UI keeps the generic code; the cause (ImportError, lock held, device error) goes to the gateway log.
+        logging.getLogger(__name__).exception('hermes-live setup/test %s failed', body.action)
+        raise HTTPException(503,'HL_SETUP:microphoneFailed') from None
 
 @router.get('/setup/login')
 def setup_login_status(response:Response):
