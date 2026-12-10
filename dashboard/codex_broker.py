@@ -1,6 +1,6 @@
 """Codex-owned subscription auth and per-call app-server lifecycle.
 
-Protocol reference: Synero/hermes-live-voice (MIT), local Codex schema 0.163.
+Protocol reference: Synero/hermes-live-voice (MIT), local Codex schema 0.174 (GPT Live v3 voices).
 No credential file is opened, copied, refreshed or returned by this module.
 """
 from __future__ import annotations
@@ -14,7 +14,11 @@ import tempfile
 import threading
 import time
 
-VOICES = ['cove', 'juniper', 'maple', 'spruce', 'ember', 'vale', 'breeze', 'arbor', 'sol']
+# GPT Live v3 voices as `thread/realtime/listVoices` reports them (codex-cli 0.174). The first
+# nine are the v1 set and stay first so saved selections and the `cove` default keep working.
+VOICES = ['cove', 'juniper', 'maple', 'spruce', 'ember', 'vale', 'breeze', 'arbor', 'sol',
+          'marin', 'aube', 'bubbie', 'haetsal', 'hanul', 'himari', 'leher', 'miko', 'neer',
+          'porto', 'rindo', 'rio', 'rivage', 'selva', 'sonna', 'tinta', 'viola']
 SKIP = 'The client executes every delegated request in Hermes. Reply only "skip". Do not use tools, read files, call MCP, run commands, or perform delegated work.'
 PERSONA = ('You are Hermes Live. Speak in the user\'s language, Korean by default. '
            'Delegate only clear action requests, factual research or work requiring tools to the client. '
@@ -60,6 +64,27 @@ ERROR_CODES = frozenset({'call_unavailable', 'call_limit', 'call_cancelled', 'cl
                          'provider_refused', 'provider_timeout', 'provider_disconnected', 'realtime_refused',
                          'realtime_timeout', 'session_create_failed'})
 
+
+
+def sync_account_voice(server, voice):
+    """Make the Codex account speak with this call's voice.
+
+    GPT Live v3 uses the account's selected voice (`account/voiceSettings`) rather than the
+    per-call `voice`, so a bot set to `cove` still spoke with the account's choice. Settings
+    list ids and display names separately (Spruce is `orbit`), so match either. A failure
+    never blocks the call. Returns the account voice id now selected, or None."""
+    try:
+        settings = server.request('account/voiceSettings/read', {}, timeout=10) or {}
+        wanted = str(voice).lower()
+        target = next((v.get('voice') for v in settings.get('voices') or []
+                       if str(v.get('voice', '')).lower() == wanted or str(v.get('name', '')).lower() == wanted), None)
+        if not target:
+            return settings.get('selected')
+        if target != settings.get('selected'):
+            server.request('account/voiceSettings/write', {'voice': target}, timeout=10)
+        return target
+    except Exception:
+        return None
 
 class AppServer:
     def __init__(self):
@@ -310,6 +335,7 @@ class Sessions:
                 # Never trust standby's old account check after login/logout changes.
                 account_status(server)
             thread_id = call['thread']
+            sync_account_voice(server, voice)
             server.request('thread/realtime/start', {
                 'threadId':thread_id,'transport':{'type':'webrtc','sdp':offer},
                 'outputModality':'audio','version':'v3','voice':voice,'model':model,
