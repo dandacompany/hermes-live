@@ -233,7 +233,8 @@ def supported_voices(server):
     """Voices this Codex CLI can speak with: the v3 list from `thread/realtime/listVoices`
     (codex-cli 0.174+) in VOICES order, else the v1 set older CLIs accept."""
     try:
-        listed = (server.request('thread/realtime/listVoices', {}, 10) or {}).get('voices') or {}
+        # Short timeout: readiness has a 30 s budget and the v1 list is a safe answer.
+        listed = (server.request('thread/realtime/listVoices', {}, 3) or {}).get('voices') or {}
         v3 = set(listed.get('v3') or [])
     except Exception:
         v3 = set()
