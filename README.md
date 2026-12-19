@@ -344,6 +344,7 @@ works as for the other providers.
   maps them to the existing `ask_hermes` flow (`HermesBridge` submits the prompt into the focused
   chat session); the result is returned with `session.commentary.append`.
 - **Playback**: MOSS requires `playback.chunk.completed` / `playback.completed` /
-  `playback.stopped`; the backend schedules chunk acknowledgements from chunk duration and sends
-  `playback.stopped` on interrupt.
+  `playback.stopped`; the backend schedules chunk acknowledgements from chunk duration (an
+  approximation that assumes the renderer plays at real-time pace; live timing is not yet
+  verified) and sends `playback.stopped` on interrupt.
 - Code: `dashboard/moss_relay.py` (backend bridge), `src/moss.ts` (`MossTransport`).

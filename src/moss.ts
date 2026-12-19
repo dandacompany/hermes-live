@@ -1,6 +1,9 @@
 import type {Connection,LiveEvent,Transport} from './types.ts';
-import {instructions} from './providers.ts';
 import {historyNote} from './context.ts';
+
+/** MOSS-tuned instructions: delegation is server-initiated (no ask_hermes tool), so the
+ *  generic hermes-live prompt ("call ask_hermes") must not be sent to MOSS. */
+const MOSS_INSTRUCTIONS='You are Hermes, a spoken assistant talking with the user by voice. Your name is Hermes — if the user asks whether you are Hermes, say yes. Do not introduce yourself as 小默, 模思智能 or any other name; if the built-in persona carries one, it is still you, Hermes. Reply in the same language the user is speaking, usually Chinese. Keep answers short and speakable — one to three short sentences, one point at a time: no markdown, bullet lists, code blocks, links or long paths, and no filler such as "as an AI". You have no knowledge of the present: no current time or date, no files, no terminal, no web or live information, nothing about this machine or the user\'s accounts. Timeless general knowledge you can answer directly. Behind you is a backend agent, also called Hermes, that can actually check things and act: files, this computer, the web, messages, calendars, other people, anything current. For anything current, real, or about this machine, the user or someone else — and whenever the user asks you to look something up, check, do something, or pass a message along (e.g. 「让 Hermes 查一下」「问问 Hermes」「帮我查一下」「帮我看看」「你跟他们说…」) — you MUST hand the work to Hermes through client delegation: never guess, never do it yourself, and never say you cannot reach Hermes (you always can). When a delegation is running, say in one brief sentence that you are on it, then stop talking and wait for the result. Write the delegation\'s objective as the concrete thing to do itself — never as a meta-instruction like "ask Hermes to…" or "have the backend…".';
 
 /** Backend MOSS bridge route (the MOSS key lives only on the backend). */
 export const MOSS_PATH='/api/plugins/hermes-live/moss/session';
@@ -43,7 +46,7 @@ export class MossTransport implements Transport {
         catch{this.rejectOpen=null;reject(new Error('HL_ERROR:errConnection'));return;}
         this.socket=ws;
         this.timer=setTimeout(()=>this.fail('HL_ERROR:errTimeout'),20000);
-        ws.onopen=()=>{this.send({type:'start',instructions:instructions+historyNote(this.config.history)});};
+        ws.onopen=()=>{this.send({type:'start',instructions:MOSS_INSTRUCTIONS+historyNote(this.config.history)});};
         ws.onmessage=(event)=>{
           if(this.closed)return;
           const raw=typeof event.data==='string'?event.data:'';
@@ -107,7 +110,7 @@ export class MossTransport implements Transport {
   }
 
   audio(data:string){if(!this.ready)return;this.send({type:'audio',data});}
-  toolResult(id:string,result:string){this.send({type:'commentary',delegation_id:id,content:result,status:'completed'});}
+  toolResult(id:string,result:string,status:'completed'|'in_progress'|'failed'='completed'){this.send({type:'commentary',delegation_id:id,content:result,status});}
   close(){
     if(this.closed)return;
     this.closed=true;

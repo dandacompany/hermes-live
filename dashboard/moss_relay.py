@@ -24,6 +24,7 @@ import asyncio
 import base64
 import json
 import logging
+import re
 import uuid
 
 logger = logging.getLogger(__name__)
@@ -33,6 +34,22 @@ MAX_UPLOAD_BYTES = 640 * 2  # 20 ms @ 16 kHz mono s16le
 OUTPUT_RATE = 48000
 INPUT_RATE = 16000
 MAX_COMMENTARY_CHARS = 2000
+MAX_BROWSER_FRAME_BYTES = 256 * 1024
+
+
+def speakable(text: str) -> str:
+    """Prose the model can read aloud: no markdown furniture, no bare paths, no code."""
+    if not text:
+        return ""
+    body = text if len(text) <= MAX_COMMENTARY_CHARS else text[-MAX_COMMENTARY_CHARS:]
+    body = re.sub(r"```.*?```", " (code omitted) ", body, flags=re.S)
+    body = re.sub(r"`([^`]*)`", r"\1", body)
+    body = re.sub(r"^#{1,6}\s*", "", body, flags=re.M)
+    body = re.sub(r"[*_]{1,3}", "", body)
+    body = re.sub(r"[A-Za-z]:\\[^\s]+", "a file path", body)
+    body = re.sub(r"(?<!\w)(?:/[\w.-]+){2,}", "a file path", body)
+    body = re.sub(r"\s+", " ", body)
+    return body.strip()[:MAX_COMMENTARY_CHARS]
 
 
 def _dump(value: dict) -> str:
@@ -54,7 +71,6 @@ class MossSession:
         self.ws = ws
         self.session_id = None
         self.pending_context = None
-        self.unacked = {}
         self.current_run = {}
 
     @classmethod
@@ -205,10 +221,15 @@ async def session_socket(websocket, key: str) -> None:
     await _send(websocket, {"type": "ready"})
     playback = _Playback(moss)
     stopped = asyncio.Event()
+    close_sent = False
 
     async def from_renderer() -> None:
+        nonlocal close_sent
+        oversized = False
         while not stopped.is_set():
             raw = await websocket.receive_text()
+            if len(raw) > MAX_BROWSER_FRAME_BYTES:
+                continue
             message = _loads(raw)
             kind = message.get("type")
             if kind == "audio":
@@ -218,12 +239,19 @@ async def session_socket(websocket, key: str) -> None:
                     continue
                 if 0 < len(pcm) <= MAX_UPLOAD_BYTES:
                     await moss.send_audio(pcm)
+                elif len(pcm) > MAX_UPLOAD_BYTES and not oversized:
+                    oversized = True
+                    logger.warning("hermes-live moss: dropped %d-byte audio frame "
+                                   "(expected <= %d; renderer sample rate?)",
+                                   len(pcm), MAX_UPLOAD_BYTES)
             elif kind == "commentary":
                 did = str(message.get("delegation_id") or "")
                 if not did:
                     continue
-                content = str(message.get("content") or "")[:MAX_COMMENTARY_CHARS]
+                content = speakable(str(message.get("content") or ""))
                 status = str(message.get("status") or "completed")
+                if status not in ("completed", "in_progress", "failed"):
+                    status = "completed"
                 await moss.send_action("session.commentary.append",
                                        content=content, delegation_id=did,
                                        event_id=str(uuid.uuid4()), status=status)
@@ -232,6 +260,7 @@ async def session_socket(websocket, key: str) -> None:
                 # alive a moment to receive it.
                 try:
                     await moss.send_action("session.close")
+                    close_sent = True
                 except Exception:
                     pass
                 break
@@ -245,7 +274,6 @@ async def session_socket(websocket, key: str) -> None:
                 chunk_id = str(ctx.get("chunk_id") or uuid.uuid4())
                 run_id, turn_id = ctx.get("run_id"), ctx.get("turn_id")
                 moss.current_run = {"run_id": run_id, "turn_id": turn_id}
-                moss.unacked[chunk_id] = {"run_id": run_id, "turn_id": turn_id}
                 playback.chunk(chunk_id, run_id, turn_id, len(frame))
                 await _send(websocket, {"type": "audio",
                                         "data": base64.b64encode(frame).decode(),
@@ -281,7 +309,6 @@ async def session_socket(websocket, key: str) -> None:
                 rid = data.get("run_id") or frame.get("run_id") or moss.current_run.get("run_id")
                 tid = data.get("turn_id") or frame.get("turn_id") or moss.current_run.get("turn_id")
                 playback.reset()
-                moss.unacked.clear()
                 moss.pending_context = None
                 if rid or tid:
                     moss.current_run = {"run_id": rid, "turn_id": tid}
@@ -326,8 +353,21 @@ async def session_socket(websocket, key: str) -> None:
     try:
         finished, pending = await asyncio.wait(
             {up, down, stopper}, return_when=asyncio.FIRST_COMPLETED)
+        for task in finished:
+            if task.cancelled():
+                continue
+            exc = task.exception()
+            if exc is not None:
+                logger.info("hermes-live moss: pump ended: %s", type(exc).__name__)
         if up in finished and not stopped.is_set():
-            # Give session.closed (with usage) a short chance to arrive before closing.
+            # Renderer hung up without a close frame: send session.close, then give
+            # session.closed (with usage) a short chance to arrive.
+            if not close_sent:
+                try:
+                    await moss.send_action("session.close")
+                    close_sent = True
+                except Exception:
+                    pass
             try:
                 await asyncio.wait_for(stopped.wait(), timeout=10)
             except asyncio.TimeoutError:
@@ -337,7 +377,7 @@ async def session_socket(websocket, key: str) -> None:
         await asyncio.gather(*pending, return_exceptions=True)
     finally:
         playback.reset()
-        if not stopped.is_set():
+        if not stopped.is_set() and not close_sent:
             try:
                 await moss.send_action("session.close")
             except Exception:

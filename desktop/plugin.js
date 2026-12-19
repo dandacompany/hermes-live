@@ -4523,17 +4523,17 @@ var CallController = class {
         return;
       }
       if (this.seen.add(event.id), event.name !== "ask_hermes" || !event.request.trim()) {
-        this.transport?.toolResult(event.id, "The task request is unsupported or empty.");
+        this.transport?.toolResult(event.id, "The task request is unsupported or empty.", "failed");
         return;
       }
       if (this.busy) {
-        this.transport?.toolResult(event.id, "Hermes is processing an earlier request. Wait for it to finish.");
+        this.transport?.toolResult(event.id, "Hermes is processing an earlier request. Wait for it to finish.", "failed");
         return;
       }
       this.busy = !0, this.set({ status: "thinking" });
       let delegation = spokenDelegation(event.request, this.spoken);
-      this.deps.delegate(delegation.prompt, signal, delegation.context).catch(() => "Hermes could not complete the task. Check the chat status.").then((result) => {
-        this.generation !== generation || signal.aborted || (this.busy = !1, this.set({ status: "listening" }), this.cancelled.has(event.id) || this.transport?.toolResult(event.id, result.slice(0, 24e3)));
+      this.deps.delegate(delegation.prompt, signal, delegation.context).then((result) => ({ result, status: "completed" })).catch(() => ({ result: "Hermes could not complete the task. Check the chat status.", status: "failed" })).then(({ result, status }) => {
+        this.generation !== generation || signal.aborted || (this.busy = !1, this.set({ status: "listening" }), this.cancelled.has(event.id) || this.transport?.toolResult(event.id, result.slice(0, 24e3), status));
       });
     } catch {
       this.fail("HL_ERROR:errAudio");
@@ -5078,7 +5078,7 @@ var QwenRTC = class {
 };
 
 // src/moss.ts
-var MOSS_PATH = "/api/plugins/hermes-live/moss/session";
+var MOSS_INSTRUCTIONS = `You are Hermes, a spoken assistant talking with the user by voice. Your name is Hermes \u2014 if the user asks whether you are Hermes, say yes. Do not introduce yourself as \u5C0F\u9ED8, \u6A21\u601D\u667A\u80FD or any other name; if the built-in persona carries one, it is still you, Hermes. Reply in the same language the user is speaking, usually Chinese. Keep answers short and speakable \u2014 one to three short sentences, one point at a time: no markdown, bullet lists, code blocks, links or long paths, and no filler such as "as an AI". You have no knowledge of the present: no current time or date, no files, no terminal, no web or live information, nothing about this machine or the user's accounts. Timeless general knowledge you can answer directly. Behind you is a backend agent, also called Hermes, that can actually check things and act: files, this computer, the web, messages, calendars, other people, anything current. For anything current, real, or about this machine, the user or someone else \u2014 and whenever the user asks you to look something up, check, do something, or pass a message along (e.g. \u300C\u8BA9 Hermes \u67E5\u4E00\u4E0B\u300D\u300C\u95EE\u95EE Hermes\u300D\u300C\u5E2E\u6211\u67E5\u4E00\u4E0B\u300D\u300C\u5E2E\u6211\u770B\u770B\u300D\u300C\u4F60\u8DDF\u4ED6\u4EEC\u8BF4\u2026\u300D) \u2014 you MUST hand the work to Hermes through client delegation: never guess, never do it yourself, and never say you cannot reach Hermes (you always can). When a delegation is running, say in one brief sentence that you are on it, then stop talking and wait for the result. Write the delegation's objective as the concrete thing to do itself \u2014 never as a meta-instruction like "ask Hermes to\u2026" or "have the backend\u2026".`, MOSS_PATH = "/api/plugins/hermes-live/moss/session";
 function pluginWsMint() {
   return window.hermesDesktop?.getPluginWsUrl;
 }
@@ -5108,7 +5108,7 @@ var MossTransport = class {
           return;
         }
         this.socket = ws, this.timer = setTimeout(() => this.fail("HL_ERROR:errTimeout"), 2e4), ws.onopen = () => {
-          this.send({ type: "start", instructions: instructions + historyNote(this.config.history) });
+          this.send({ type: "start", instructions: MOSS_INSTRUCTIONS + historyNote(this.config.history) });
         }, ws.onmessage = (event) => {
           if (this.closed) return;
           let raw = typeof event.data == "string" ? event.data : "", message;
@@ -5179,8 +5179,8 @@ var MossTransport = class {
   audio(data) {
     this.ready && this.send({ type: "audio", data });
   }
-  toolResult(id, result) {
-    this.send({ type: "commentary", delegation_id: id, content: result, status: "completed" });
+  toolResult(id, result, status = "completed") {
+    this.send({ type: "commentary", delegation_id: id, content: result, status });
   }
   close() {
     if (this.closed) return;

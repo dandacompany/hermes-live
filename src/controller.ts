@@ -63,14 +63,14 @@ export class CallController {
    }
    if(event.type!=='tool'||this.seen.has(event.id))return;
    if(this.deps.isVoiceControl?.(event.request)||(this.deps.goodbye?.()&&isGoodbye(event.request,this.deps.goodbyeNames?.()))){this.transport?.toolResult(event.id,'Voice controls are handled locally.');return;}this.seen.add(event.id);
-   if(event.name!=='ask_hermes'||!event.request.trim()){this.transport?.toolResult(event.id,"The task request is unsupported or empty.");return}
-   if(this.busy){this.transport?.toolResult(event.id,"Hermes is processing an earlier request. Wait for it to finish.");return}
+   if(event.name!=='ask_hermes'||!event.request.trim()){this.transport?.toolResult(event.id,"The task request is unsupported or empty.","failed");return}
+   if(this.busy){this.transport?.toolResult(event.id,"Hermes is processing an earlier request. Wait for it to finish.","failed");return}
    this.busy=true;this.set({status:'thinking'});
    const delegation=spokenDelegation(event.request,this.spoken);
-   void this.deps.delegate(delegation.prompt,signal,delegation.context).catch(()=> "Hermes could not complete the task. Check the chat status.").then(result=>{
+   void this.deps.delegate(delegation.prompt,signal,delegation.context).then(result=>({result,status:'completed' as const})).catch(()=>({result:"Hermes could not complete the task. Check the chat status.",status:'failed' as const})).then(({result,status})=>{
     if(this.generation!==generation||signal.aborted)return;
     this.busy=false;this.set({status:'listening'});
-    if(!this.cancelled.has(event.id))this.transport?.toolResult(event.id,result.slice(0,24000));
+    if(!this.cancelled.has(event.id))this.transport?.toolResult(event.id,result.slice(0,24000),status);
    });
   }catch{this.fail("HL_ERROR:errAudio")}
  }
