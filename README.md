@@ -327,3 +327,23 @@ Version 0.9.1 adds a versioned, voice-only integration for [Hermes Consult](http
 
 ---
 Built by [Dante Labs](https://dante-labs.com) · [YouTube @dante-labs](https://youtube.com/@dante-labs) · [Email](mailto:dante@dante-labs.com) · [Discord](https://discord.com/invite/rXyy5e9ujs) · [Support](https://buymeacoffee.com/dante.labs)
+
+## MOSS Live provider (local addition, 0.14.0)
+
+This fork adds MOSS Live (`moss-live-1.1`) as a fifth provider; pick **MOSS Live** in the provider
+selector. Everything else (composer control, transcript, delegation into the focused chat session)
+works as for the other providers.
+
+- **Key**: `MOSS_API_KEY` (or `HERMES_LIVE_MOSS_API_KEY`; set `moss_key_env` to bind another name).
+  The key is read on the backend only and never reaches the renderer.
+- **Transport**: the renderer connects to the plugin backend WebSocket
+  `/api/plugins/hermes-live/moss/session`; the backend opens
+  `wss://api.mosi.cn/v1/realtime?model=moss-live-1.1` with `Authorization: Bearer <key>` in the
+  handshake header (browsers cannot set that header on a WebSocket).
+- **Delegation**: MOSS delegations are server-initiated (`session.delegation.created`). The bridge
+  maps them to the existing `ask_hermes` flow (`HermesBridge` submits the prompt into the focused
+  chat session); the result is returned with `session.commentary.append`.
+- **Playback**: MOSS requires `playback.chunk.completed` / `playback.completed` /
+  `playback.stopped`; the backend schedules chunk acknowledgements from chunk duration and sends
+  `playback.stopped` on interrupt.
+- Code: `dashboard/moss_relay.py` (backend bridge), `src/moss.ts` (`MossTransport`).

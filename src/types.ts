@@ -1,7 +1,7 @@
 import type {WakeVerifyRequest,WakeVerification} from './wake-confirmation.ts';
 import type {TokenUsage} from './usage.ts';
 import type {ChatTurn} from './context.ts';
-export type Provider = 'gemini' | 'grok' | 'codex' | 'qwen';
+export type Provider = 'gemini' | 'grok' | 'codex' | 'qwen' | 'moss';
 export interface Selection { provider: Provider; model: string; voice: string }
 export interface Connection extends Selection { token: string; sampleRate: number; history?:ChatTurn[]; wakeGreeting?:{name:string;phrase:string}; region?:'singapore'|'beijing' }
 export interface CatalogItem { id: Provider; name: string; models: {id:string;name:string}[]; voices:string[]; sampleRate:number; available:boolean; reason:string|null; authState?:string }

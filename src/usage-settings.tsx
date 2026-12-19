@@ -6,7 +6,7 @@ import {useLiveI18n} from './i18n-react.ts';
 import {formatCalendarDate,formatDate,formatDuration,formatMoney,formatNumber,localizeError} from './i18n.ts';
 import type {Provider,Selection} from './types.ts';
 export interface Quota {plan:string;checkedAt:number;windows:{name:string;windowMinutes:number|null;usedPercent:number;resetsAt:number|null}[]}
-const names={qwen:'Qwen Realtime',gemini:'Gemini Live',grok:'Grok Voice',codex:'Codex · GPT Live'};
+const names={qwen:'Qwen Realtime',gemini:'Gemini Live',grok:'Grok Voice',codex:'Codex · GPT Live',moss:'MOSS Live'};
 export function UsageSettings({data,selection,readQuota}:{data:UsageData;selection:Selection;readQuota:()=>Promise<Quota>}){
  const {t,locale}=useLiveI18n();
  const duration=(ms:number)=>formatDuration(locale,ms),number=(n:number)=>formatNumber(locale,n),dollars=(n:number)=>formatMoney(locale,n);
@@ -16,7 +16,7 @@ export function UsageSettings({data,selection,readQuota}:{data:UsageData;selecti
  const tokenTotals=<><div>{t('tokens',number(total.input),number(total.output))}</div><div>{t('estimated',dollars(total.usd))}{total.unpriced>0?t('unpriced'):''}</div></>;
  const rates=(audioIn:number,audioOut:number,textIn:number,textOut:number)=><>{t('audioRates',dollars(audioIn),dollars(audioOut))}<br/>{t('textRates',dollars(textIn),dollars(textOut))}</>;
  return <section aria-label={t('usage')} style={{display:'grid',gap:12,fontSize:'.8125rem',overflowWrap:'anywhere'}}>
-  <div role="group" aria-label={t('provider')}><SegmentedControl className="w-full" value={provider} onChange={(value:Provider)=>setProvider(value)} options={(['gemini','grok','codex','qwen'] as const).map(id=>({id,label:id==='codex'?'GPT':id==='gemini'?'Gemini':id==='qwen'?'Qwen':'Grok'}))}/></div>
+  <div role="group" aria-label={t('provider')}><SegmentedControl className="w-full" value={provider} onChange={(value:Provider)=>setProvider(value)} options={(['gemini','grok','codex','qwen','moss'] as const).map(id=>({id,label:id==='codex'?'GPT':id==='gemini'?'Gemini':id==='qwen'?'Qwen':id==='moss'?'MOSS':'Grok'}))}/></div>
   <strong>{names[provider]}</strong>
   <div style={{display:'flex',justifyContent:'space-between',gap:8}}><span>{t('last24')}</span><span>{duration(day.durationMs)} · {t('calls',number(day.calls))}</span></div>
   <div style={{display:'flex',justifyContent:'space-between',gap:8}}><span>{t('totalCalls')}</span><span>{duration(total.durationMs)} · {t('calls',number(total.calls))}</span></div>

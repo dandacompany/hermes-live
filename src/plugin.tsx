@@ -34,6 +34,7 @@ import {AudioEngine} from './audio.ts';
 import {CodexMedia,CodexRTC} from './codex.ts';
 import {QwenRTC} from './qwen.ts';
 import {LiveSocket} from './providers.ts';
+import {MossTransport,pluginWsMint,MOSS_PATH} from './moss.ts';
 import {HermesBridge,sameScope,ownedScope} from './hermes-bridge.ts';
 import type {Scope,Message} from './hermes-bridge.ts';
 import type {CatalogItem,Connection,Selection} from './types.ts';
@@ -57,7 +58,7 @@ function preferredSelection(saved:Selection|null, providers:CatalogItem[]):Selec
  if(codex?.models[0]&&codex.voices[0])return {provider:'codex',model:codex.models[0].id,voice:codex.voices[0]};
  return defaults;
 }
-const providerNames={qwen:'Alibaba Qwen Realtime',gemini:'Google Gemini Live',grok:'xAI Grok Voice',codex:'Codex subscription · GPT Live'};
+const providerNames={qwen:'Alibaba Qwen Realtime',gemini:'Google Gemini Live',grok:'xAI Grok Voice',codex:'Codex subscription · GPT Live',moss:'MOSS Live'};
 function CallWave({state}:{state:CallState}){
  const speaking=state.status==='speaking';const level=state.muted?0:Math.max(0,Math.min(1,state.level));
  return <span aria-hidden="true" style={{display:'flex',height:12,alignItems:'center',gap:2}}>
@@ -74,7 +75,7 @@ function apiScopeMatches(scope:Scope){
 }
 
 export default {
- id:'hermes-live',name:'Hermes Live',version:'0.13.0',description:'Gemini · Grok · Qwen · Codex subscription live calls',defaultEnabled:true,
+ id:'hermes-live',name:'Hermes Live',version:'0.14.0',description:'Gemini · Grok · Qwen · Codex subscription live calls',defaultEnabled:true,
  register(ctx:PluginContext){
   ctx.i18n.register(bundles);
   const t=ctx.i18n.t as Translate;
@@ -167,6 +168,23 @@ export default {
     return {...result,history};
    },
    transport:(config,emit,audio)=>{
+    if(config.provider==='moss'){
+     const ownerRoute=route;
+     return new MossTransport(config,emit,async()=>{
+      const mint=pluginWsMint();
+      if(typeof mint==='function'){
+       try{
+        const target=await Promise.race([
+         mint({connectionId:ownerRoute?.connectionId??undefined,path:'/moss/session',pluginId:'hermes-live',profile:ownerRoute?.profile??undefined}),
+         new Promise<null>((_,reject)=>setTimeout(()=>reject(new Error('HL_ERROR:errTimeout')),15000)),
+        ]);
+        if(typeof target==='string'&&target)return target;
+        if(target&&typeof target==='object'&&'url' in target&&typeof (target as {url?:unknown}).url==='string')return target as {url:string;protocols?:string[]};
+       }catch{/* fall through to the sibling resolver */}
+      }
+      return resolveSiblingWsUrl(ownerRoute?{connectionId:ownerRoute.connectionId,profile:ownerRoute.profile}:{connectionId:'local',profile:'default'},MOSS_PATH);
+     });
+    }
     if(!['codex','qwen'].includes(config.provider))return new LiveSocket(config,emit);
     const owner={...callOwner!};
     const RTC=config.provider==='qwen'?QwenRTC:CodexRTC;

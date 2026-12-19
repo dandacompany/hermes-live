@@ -22,7 +22,7 @@ export class CallController {
   try{
    await this.deps.prepare?.(abort.signal,selection);if(!current())return;
    const audio=this.deps.audio(speaking=>{if(current()&&this.snapshot.status!=='connecting')this.set({status:this.busy?'thinking':speaking?'speaking':'listening'})},selection);this.audio=audio;
-   const opening=audio.open(selection.provider==='gemini'?16000:['codex','qwen'].includes(selection.provider)?48000:24000,abort.signal,(data,level)=>{if(!current())return;this.transport?.audio(data);if(!this.snapshot.muted)this.confirmation?.tick();if(!current())return;if(Date.now()-this.lastMeter>80){this.lastMeter=Date.now();this.set({level});if(Date.now()-this.inputAt>=10000){this.inputAt=Date.now();this.trace('audio.sample',{level,muted:this.snapshot.muted,source:'call'})}}});
+   const opening=audio.open(['gemini','moss'].includes(selection.provider)?16000:['codex','qwen'].includes(selection.provider)?48000:24000,abort.signal,(data,level)=>{if(!current())return;this.transport?.audio(data);if(!this.snapshot.muted)this.confirmation?.tick();if(!current())return;if(Date.now()-this.lastMeter>80){this.lastMeter=Date.now();this.set({level});if(Date.now()-this.inputAt>=10000){this.inputAt=Date.now();this.trace('audio.sample',{level,muted:this.snapshot.muted,source:'call'})}}});
    // Auth/scope preflight has finished; microphone setup and history/token lookup are independent.
    const [,config]=await Promise.all([opening,this.deps.token(selection)]);
    if(!current()){audio.close();return}

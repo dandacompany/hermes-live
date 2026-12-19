@@ -3567,7 +3567,7 @@ import { useEffect as useEffect6, useState as useState6 } from "react";
 import { Button as Button6, SegmentedControl } from "@hermes/plugin-sdk";
 
 // src/usage.ts
-var PRICING_DATE = "2026-10-23", pricingLinks = { qwen: "https://www.alibabacloud.com/help/en/model-studio/qwen3-8-omni-flash-realtime", gemini: "https://ai.google.dev/gemini-api/docs/pricing", grok: "https://docs.x.ai/developers/pricing", codex: "https://chatgpt.com/codex/settings/usage" }, count = (v) => typeof v == "number" && Number.isFinite(v) && v >= 0 ? v : 0;
+var PRICING_DATE = "2026-10-23", pricingLinks = { qwen: "https://www.alibabacloud.com/help/en/model-studio/qwen3-8-omni-flash-realtime", gemini: "https://ai.google.dev/gemini-api/docs/pricing", grok: "https://docs.x.ai/developers/pricing", codex: "https://chatgpt.com/codex/settings/usage", moss: "https://platform.moss.cn/docs/scenarios/moss-live" }, count = (v) => typeof v == "number" && Number.isFinite(v) && v >= 0 ? v : 0;
 function qwenUsage(m) {
   if (!m || typeof m != "object") return null;
   let input = count(m.input_tokens), output = count(m.output_tokens), i = m.input_tokens_details ?? {}, o = m.output_tokens_details ?? {}, cached = count(i.cached_tokens) > 0, inputAudio = cached ? 0 : count(i.audio_tokens), inputText = cached ? 0 : count(i.text_tokens), outputAudio = count(o.audio_tokens), outputText = count(o.text_tokens);
@@ -3599,7 +3599,7 @@ function geminiCost(model, u) {
   let text2 = model === "gemini-2.5-flash-native-audio-latest" ? [0.5, 2] : ["gemini-3.8-live", "gemini-3.1-flash-live-preview"].includes(model) ? [0.75, 4.5] : null;
   return text2 ? (u.inputText * text2[0] + u.inputAudio * 3 + u.outputText * text2[1] + u.outputAudio * 12) / 1e6 : null;
 }
-var emptyTotals = () => ({ calls: 0, durationMs: 0, audioMs: 0, input: 0, output: 0, usd: 0, unpriced: 0 }), emptyUsage = () => ({ since: Date.now(), records: [], archived: { gemini: emptyTotals(), grok: emptyTotals(), codex: emptyTotals(), qwen: emptyTotals() } });
+var emptyTotals = () => ({ calls: 0, durationMs: 0, audioMs: 0, input: 0, output: 0, usd: 0, unpriced: 0 }), emptyUsage = () => ({ since: Date.now(), records: [], archived: { gemini: emptyTotals(), grok: emptyTotals(), codex: emptyTotals(), qwen: emptyTotals(), moss: emptyTotals() } });
 function add(total, r) {
   total.calls++;
   for (let k of ["durationMs", "audioMs", "input", "output", "usd"]) total[k] += r[k];
@@ -3622,7 +3622,7 @@ var UsageLedger = class {
   }
   save;
   begin(selection, now = Date.now()) {
-    this.current = { id: crypto.randomUUID(), provider: selection.provider, model: selection.model, start: now, end: now, durationMs: 0, audioMs: 0, input: 0, output: 0, usd: 0, unpriced: ["gemini", "qwen"].includes(selection.provider), reports: 0, priceDate: PRICING_DATE, region: selection.region }, this.flush(now);
+    this.current = { id: crypto.randomUUID(), provider: selection.provider, model: selection.model, start: now, end: now, durationMs: 0, audioMs: 0, input: 0, output: 0, usd: 0, unpriced: ["gemini", "qwen", "moss"].includes(selection.provider), reports: 0, priceDate: PRICING_DATE, region: selection.region }, this.flush(now);
   }
   tokens(u) {
     let r = this.current;
@@ -3652,7 +3652,7 @@ var UsageLedger = class {
 
 // src/usage-settings.tsx
 import { Fragment as Fragment2, jsx as jsx7, jsxs as jsxs7 } from "react/jsx-runtime";
-var names = { qwen: "Qwen Realtime", gemini: "Gemini Live", grok: "Grok Voice", codex: "Codex \xB7 GPT Live" };
+var names = { qwen: "Qwen Realtime", gemini: "Gemini Live", grok: "Grok Voice", codex: "Codex \xB7 GPT Live", moss: "MOSS Live" };
 function UsageSettings({ data, selection, readQuota }) {
   let { t, locale } = useLiveI18n(), duration = (ms) => formatDuration(locale, ms), number = (n) => formatNumber(locale, n), dollars = (n) => formatMoney(locale, n), [provider, setProvider] = useState6(selection.provider), [quota, setQuota] = useState6(null), [error, setError] = useState6(""), [loading, setLoading] = useState6(!1), [refresh, setRefresh] = useState6(0);
   useEffect6(() => {
@@ -3680,7 +3680,7 @@ function UsageSettings({ data, selection, readQuota }) {
     t("textRates", dollars(textIn), dollars(textOut))
   ] });
   return /* @__PURE__ */ jsxs7("section", { "aria-label": t("usage"), style: { display: "grid", gap: 12, fontSize: ".8125rem", overflowWrap: "anywhere" }, children: [
-    /* @__PURE__ */ jsx7("div", { role: "group", "aria-label": t("provider"), children: /* @__PURE__ */ jsx7(SegmentedControl, { className: "w-full", value: provider, onChange: (value) => setProvider(value), options: ["gemini", "grok", "codex", "qwen"].map((id) => ({ id, label: id === "codex" ? "GPT" : id === "gemini" ? "Gemini" : id === "qwen" ? "Qwen" : "Grok" })) }) }),
+    /* @__PURE__ */ jsx7("div", { role: "group", "aria-label": t("provider"), children: /* @__PURE__ */ jsx7(SegmentedControl, { className: "w-full", value: provider, onChange: (value) => setProvider(value), options: ["gemini", "grok", "codex", "qwen", "moss"].map((id) => ({ id, label: id === "codex" ? "GPT" : id === "gemini" ? "Gemini" : id === "qwen" ? "Qwen" : id === "moss" ? "MOSS" : "Grok" })) }) }),
     /* @__PURE__ */ jsx7("strong", { children: names[provider] }),
     /* @__PURE__ */ jsxs7("div", { style: { display: "flex", justifyContent: "space-between", gap: 8 }, children: [
       /* @__PURE__ */ jsx7("span", { children: t("last24") }),
@@ -4438,7 +4438,7 @@ var CallController = class {
         current() && this.snapshot.status !== "connecting" && this.set({ status: this.busy ? "thinking" : speaking ? "speaking" : "listening" });
       }, selection);
       this.audio = audio;
-      let opening = audio.open(selection.provider === "gemini" ? 16e3 : ["codex", "qwen"].includes(selection.provider) ? 48e3 : 24e3, abort.signal, (data, level) => {
+      let opening = audio.open(["gemini", "moss"].includes(selection.provider) ? 16e3 : ["codex", "qwen"].includes(selection.provider) ? 48e3 : 24e3, abort.signal, (data, level) => {
         current() && (this.transport?.audio(data), this.snapshot.muted || this.confirmation?.tick(), current() && Date.now() - this.lastMeter > 80 && (this.lastMeter = Date.now(), this.set({ level }), Date.now() - this.inputAt >= 1e4 && (this.inputAt = Date.now(), this.trace("audio.sample", { level, muted: this.snapshot.muted, source: "call" }))));
       }), [, config] = await Promise.all([opening, this.deps.token(selection)]);
       if (!current()) {
@@ -5077,6 +5077,130 @@ var QwenRTC = class {
   }
 };
 
+// src/moss.ts
+var MOSS_PATH = "/api/plugins/hermes-live/moss/session";
+function pluginWsMint() {
+  return window.hermesDesktop?.getPluginWsUrl;
+}
+var MossTransport = class {
+  constructor(config, emit, resolve) {
+    this.config = config;
+    this.emit = emit;
+    this.resolve = resolve;
+  }
+  socket = null;
+  closed = !1;
+  ready = !1;
+  rejectOpen = null;
+  timer;
+  open() {
+    return new Promise((resolve, reject) => {
+      this.rejectOpen = reject, this.resolve().then((target) => {
+        if (this.closed) {
+          this.rejectOpen = null, reject(new Error("HL_ERROR:errCancelled"));
+          return;
+        }
+        let ws;
+        try {
+          ws = typeof target == "string" ? new WebSocket(target) : new WebSocket(target.url, target.protocols);
+        } catch {
+          this.rejectOpen = null, reject(new Error("HL_ERROR:errConnection"));
+          return;
+        }
+        this.socket = ws, this.timer = setTimeout(() => this.fail("HL_ERROR:errTimeout"), 2e4), ws.onopen = () => {
+          this.send({ type: "start", instructions: instructions + historyNote(this.config.history) });
+        }, ws.onmessage = (event) => {
+          if (this.closed) return;
+          let raw = typeof event.data == "string" ? event.data : "", message;
+          try {
+            message = JSON.parse(raw);
+          } catch {
+            this.fail("HL_ERROR:errProtocol");
+            return;
+          }
+          if (!(!message || typeof message != "object")) {
+            if (message.type === "ready") {
+              this.ready = !0, this.timer && (clearTimeout(this.timer), this.timer = void 0), this.rejectOpen = null, resolve();
+              return;
+            }
+            if (message.type === "error") {
+              this.fail(typeof message.message == "string" ? message.message : "HL_ERROR:errConnection");
+              return;
+            }
+            this.dispatch(message);
+          }
+        }, ws.onerror = () => this.fail("HL_ERROR:errConnection"), ws.onclose = () => {
+          this.closed || this.fail("HL_ERROR:errConnection");
+        };
+      }).catch((error) => {
+        this.rejectOpen = null, reject(error instanceof Error ? error : new Error("HL_ERROR:errConnection"));
+      });
+    });
+  }
+  dispatch(message) {
+    switch (message.type) {
+      case "audio":
+        typeof message.data == "string" && this.emit({ type: "audio", data: message.data, rate: typeof message.rate == "number" ? message.rate : 48e3 });
+        return;
+      case "transcript":
+        typeof message.text == "string" && this.emit({ type: "transcript", speaker: message.speaker === "assistant" ? "assistant" : "user", text: message.text });
+        return;
+      case "tool":
+        typeof message.id == "string" && this.emit({ type: "tool", id: message.id, name: typeof message.name == "string" ? message.name : "ask_hermes", request: typeof message.request == "string" ? message.request : "" });
+        return;
+      case "cancel_tools":
+        Array.isArray(message.ids) && this.emit({ type: "cancelTools", ids: message.ids.filter((id) => typeof id == "string") });
+        return;
+      case "interrupt":
+        this.emit({ type: "interrupt" });
+        return;
+      case "turn_end":
+        this.emit({ type: "turnEnd" });
+        return;
+      case "usage":
+        typeof message.audioMs == "number" && this.emit({ type: "audioUsage", audioMs: message.audioMs });
+        return;
+    }
+  }
+  fail(message) {
+    if (this.closed) return;
+    this.timer && (clearTimeout(this.timer), this.timer = void 0);
+    let reject = this.rejectOpen;
+    this.rejectOpen = null, reject?.(new Error(message)), this.emit({ type: "error", message }), this.close();
+  }
+  send(value) {
+    if (!(this.closed || !this.socket || this.socket.readyState !== WebSocket.OPEN))
+      try {
+        this.socket.send(JSON.stringify(value));
+      } catch {
+        this.fail("HL_ERROR:errConnection");
+      }
+  }
+  audio(data) {
+    this.ready && this.send({ type: "audio", data });
+  }
+  toolResult(id, result) {
+    this.send({ type: "commentary", delegation_id: id, content: result, status: "completed" });
+  }
+  close() {
+    if (this.closed) return;
+    this.closed = !0, this.timer && (clearTimeout(this.timer), this.timer = void 0);
+    let reject = this.rejectOpen;
+    if (this.rejectOpen = null, reject?.(new Error("HL_ERROR:errCancelled")), this.socket) {
+      try {
+        this.socket.send(JSON.stringify({ type: "close" }));
+      } catch {
+      }
+      this.socket.onclose = null, this.socket.onerror = null, this.socket.onmessage = null, this.socket.onopen = null;
+      try {
+        this.socket.close();
+      } catch {
+      }
+      this.socket = null;
+    }
+  }
+};
+
 // src/hermes-bridge.ts
 function ownedScope(owner, session) {
   return { connection: owner?.connectionId ?? "", profile: owner?.profile ?? "", session };
@@ -5171,7 +5295,7 @@ function preferredSelection(saved, providers) {
   let codex = providers.find((p) => p.id === "codex" && p.available);
   return codex?.models[0] && codex.voices[0] ? { provider: "codex", model: codex.models[0].id, voice: codex.voices[0] } : defaults;
 }
-var providerNames = { qwen: "Alibaba Qwen Realtime", gemini: "Google Gemini Live", grok: "xAI Grok Voice", codex: "Codex subscription \xB7 GPT Live" };
+var providerNames = { qwen: "Alibaba Qwen Realtime", gemini: "Google Gemini Live", grok: "xAI Grok Voice", codex: "Codex subscription \xB7 GPT Live", moss: "MOSS Live" };
 function CallWave({ state }) {
   let speaking = state.status === "speaking", level = state.muted ? 0 : Math.max(0, Math.min(1, state.level));
   return /* @__PURE__ */ jsxs9("span", { "aria-hidden": "true", style: { display: "flex", height: 12, alignItems: "center", gap: 2 }, children: [
@@ -5188,7 +5312,7 @@ function apiScopeMatches(scope) {
 var plugin_default = {
   id: "hermes-live",
   name: "Hermes Live",
-  version: "0.13.0",
+  version: "0.14.0",
   description: "Gemini \xB7 Grok \xB7 Qwen \xB7 Codex subscription live calls",
   defaultEnabled: !0,
   register(ctx) {
@@ -5275,6 +5399,22 @@ var plugin_default = {
         return { ...result, history };
       },
       transport: (config, emit, audio) => {
+        if (config.provider === "moss") {
+          let ownerRoute = route;
+          return new MossTransport(config, emit, async () => {
+            let mint = pluginWsMint();
+            if (typeof mint == "function")
+              try {
+                let target = await Promise.race([
+                  mint({ connectionId: ownerRoute?.connectionId ?? void 0, path: "/moss/session", pluginId: "hermes-live", profile: ownerRoute?.profile ?? void 0 }),
+                  new Promise((_, reject) => setTimeout(() => reject(new Error("HL_ERROR:errTimeout")), 15e3))
+                ]);
+                if (typeof target == "string" && target || target && typeof target == "object" && "url" in target && typeof target.url == "string") return target;
+              } catch {
+              }
+            return resolveSiblingWsUrl(ownerRoute ? { connectionId: ownerRoute.connectionId, profile: ownerRoute.profile } : { connectionId: "local", profile: "default" }, MOSS_PATH);
+          });
+        }
         if (!["codex", "qwen"].includes(config.provider)) return new LiveSocket(config, emit);
         let owner = { ...callOwner }, RTC = config.provider === "qwen" ? QwenRTC : CodexRTC;
         return new RTC(config, audio, async (path, body, timeoutMs = 1e4) => {
