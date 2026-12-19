@@ -186,7 +186,14 @@ var en = {
   errForbidden: "API access denied. Check permissions.",
   errNotFound: "The model or API endpoint was not found.",
   errLimit: "Check the API usage limit or available credits.",
-  errWebrtc: "Use the WebRTC connection path for this provider."
+  errWebrtc: "Use the WebRTC connection path for this provider.",
+  sbTitle: "Switchboard",
+  sbIntro: "To control remote chats and calls from external keys on this Desktop, pair the local file once.",
+  sbPrepare: "Prepare pairing file",
+  sbPrepareHint: "Prepare a file from this device\u2019s default profile, or select the file printed by your local foreground connector.",
+  sbSelectFile: "Select local pairing file",
+  sbPaired: "This Desktop is paired.",
+  sbFailed: "Could not pair. Prepare the file from this device\u2019s default profile and try again."
 };
 
 // src/locales/translations.json
@@ -346,7 +353,14 @@ var translations_default = {
     errBotsView: "\uD638\uCD9C\uD55C \uBD07\uC744 \uC5F4\uB824\uBA74 Hermes Desktop\uC5D0\uC11C Bots\uB97C \uCF1C\uC138\uC694. Bots \uD654\uBA74\uC744 \uC0AC\uC6A9\uD560 \uC218 \uC5C6\uC73C\uBA74 Desktop\uC744 \uC5C5\uB370\uC774\uD2B8\uD558\uC138\uC694.",
     wakeConfirming: "\uD638\uCD9C\uD55C \uBD07\uC744 \uD655\uC778\uD558\uACE0 \uC788\uC5B4\uC694\u2026",
     wakeConfirmRetry: "\uD638\uCD9C\uC744 \uD655\uC778\uD558\uC9C0 \uBABB\uD588\uC5B4\uC694. \uBD07 \uC774\uB984\uC744 \uB2E4\uC2DC \uBD88\uB7EC \uC8FC\uC138\uC694.",
-    wakeConfirmUnavailable: "\uB85C\uCEEC \uC7AC\uD655\uC778\uC744 \uC0AC\uC6A9\uD560 \uC218 \uC5C6\uC5B4\uC694. \uC644\uB8CC \uC804\uC0AC\uB97C \uD1B5\uD55C \uC81C\uC5B4\uB294 \uC720\uC9C0\uB429\uB2C8\uB2E4."
+    wakeConfirmUnavailable: "\uB85C\uCEEC \uC7AC\uD655\uC778\uC744 \uC0AC\uC6A9\uD560 \uC218 \uC5C6\uC5B4\uC694. \uC644\uB8CC \uC804\uC0AC\uB97C \uD1B5\uD55C \uC81C\uC5B4\uB294 \uC720\uC9C0\uB429\uB2C8\uB2E4.",
+    sbTitle: "Switchboard",
+    sbIntro: "\uC774 Desktop\uC5D0\uC11C \uC678\uBD80 \uD0A4\uB85C \uC6D0\uACA9 \uB300\uD654\uC640 \uD1B5\uD654\uB97C \uC81C\uC5B4\uD558\uB824\uBA74 \uB85C\uCEEC \uD30C\uC77C\uC744 \uD55C \uBC88 \uC5F0\uACB0\uD558\uC138\uC694.",
+    sbPrepare: "\uD398\uC5B4\uB9C1 \uD30C\uC77C \uC900\uBE44",
+    sbPrepareHint: "\uD30C\uC77C\uC740 \uC774 \uAE30\uAE30\uC758 \uAE30\uBCF8 \uD504\uB85C\uD544\uC5D0\uC11C \uC900\uBE44\uD560 \uC218 \uC788\uC2B5\uB2C8\uB2E4. \uB3C5\uB9BD \uCEE4\uB125\uD130\uB97C \uC2E4\uD589\uD588\uB2E4\uBA74 \uD130\uBBF8\uB110\uC5D0 \uD45C\uC2DC\uB41C \uD398\uC5B4\uB9C1 \uD30C\uC77C\uC744 \uC120\uD0DD\uD558\uC138\uC694.",
+    sbSelectFile: "\uB85C\uCEEC \uD398\uC5B4\uB9C1 \uD30C\uC77C \uC120\uD0DD",
+    sbPaired: "\uC774 Desktop\uC744 \uC5F0\uACB0\uD588\uC2B5\uB2C8\uB2E4.",
+    sbFailed: "\uC5F0\uACB0\uD560 \uC218 \uC5C6\uC2B5\uB2C8\uB2E4. \uC774 \uAE30\uAE30\uC758 \uAE30\uBCF8 \uD504\uB85C\uD544\uC5D0\uC11C \uD398\uC5B4\uB9C1 \uD30C\uC77C\uC744 \uB2E4\uC2DC \uC900\uBE44\uD558\uC138\uC694."
   },
   ja: {
     call: "\u901A\u8A71",
@@ -485,7 +499,7 @@ var translations_default = {
     audio: "\u97F3\u9891",
     usage: "\u7528\u91CF",
     settings: "Hermes Live \u8BBE\u7F6E",
-    settingsHint: "\u901A\u8BDD \xB7 \u97F3\u9891 \xB7 \u7528\u91CF",
+    settingsHint: "\u901A\u8BDD \xB7 \u97F3\u9891 \xB7 \u5524\u9192 \xB7 \u7528\u91CF",
     provider: "\u63D0\u4F9B\u5546",
     model: "\u6A21\u578B",
     voice: "\u58F0\u97F3",
@@ -610,7 +624,39 @@ var translations_default = {
     errCodexCheck: "\u65E0\u6CD5\u68C0\u67E5 Codex \u767B\u5F55\u72B6\u6001\u3002\u8BF7\u68C0\u67E5\u540E\u7AEF CLI \u540E\u91CD\u8BD5\u3002",
     wakeConfirming: "\u6B63\u5728\u786E\u8BA4\u547C\u53EB\u7684\u673A\u5668\u4EBA\u2026",
     wakeConfirmRetry: "\u672A\u80FD\u786E\u8BA4\u547C\u53EB\u3002\u8BF7\u518D\u8BF4\u4E00\u6B21\u673A\u5668\u4EBA\u540D\u79F0\u3002",
-    wakeConfirmUnavailable: "\u672C\u5730\u786E\u8BA4\u4E0D\u53EF\u7528\u3002\u6700\u7EC8\u8F6C\u5199\u63A7\u5236\u4ECD\u7136\u6709\u6548\u3002"
+    wakeConfirmUnavailable: "\u672C\u5730\u786E\u8BA4\u4E0D\u53EF\u7528\u3002\u6700\u7EC8\u8F6C\u5199\u63A7\u5236\u4ECD\u7136\u6709\u6548\u3002",
+    errBotsView: "\u8BF7\u5148\u5728 Hermes Desktop \u4E2D\u542F\u7528 Bots\uFF0C\u624D\u80FD\u6253\u5F00\u88AB\u547C\u53EB\u7684 bot\u3002\u5982\u679C Bots \u89C6\u56FE\u4E0D\u53EF\u7528\uFF0C\u8BF7\u66F4\u65B0 Desktop\u3002",
+    wake: "\u5524\u9192",
+    wakeEmpty: "\u8BF7\u5728\u5524\u9192\u8BBE\u7F6E\u4E2D\u9009\u62E9\u4E00\u4E2A bot",
+    wakeDescription: "\u542F\u7528\u672C\u5730 bot \u540E\uFF0C\u8BF4\u201C\uD5E4\uC774\u201D\u52A0 bot \u540D\u5B57\u5373\u53EF\u547C\u53EB\u3002\u66F4\u6539\u5728\u4E0B\u6B21\u901A\u8BDD\u751F\u6548\u3002\u8BF4\u201CBye\u201D\u6216\u201C\uBC14\uC774\u201D\u52A0\u540D\u5B57\u7ED3\u675F\u3002",
+    wakeLocalOnly: "\u540D\u79F0\u547C\u53EB\u4EC5\u5728\u6B64 Mac \u4E0A\u53EF\u7528\u3002",
+    wakeAliases: "\u8BED\u97F3\u522B\u540D\uFF08\u6700\u591A 3 \u4E2A\uFF09",
+    wakeAliasesFor: "{0} \u7684\u8BED\u97F3\u522B\u540D",
+    wakeAliasesHint: "\u7528\u9017\u53F7\u5206\u9694\u591A\u4E2A\u522B\u540D",
+    wakeExample: "\u8BF4\u201C\uD5E4\uC774 {0}\u201D",
+    wakeSetup: "\u8BF7\u5148\u4E3A\u6B64 bot \u542F\u7528 Hermes Live\u3002\u8FDE\u63A5\u65F6\u4F1A\u68C0\u67E5\u8BA2\u9605\u767B\u5F55\u3002",
+    wakeDuplicate: "\u6B64\u540D\u79F0\u4E0E\u53E6\u4E00\u4E2A\u5DF2\u542F\u7528\u7684 bot \u91CD\u53E0\u3002\u8BF7\u4FEE\u6539\u522B\u540D\u6216\u505C\u7528\u4E00\u4E2A bot\u3002",
+    wakeNameRequired: "\u8BF7\u8BBE\u7F6E bot \u663E\u793A\u540D\u79F0\u6216\u8BED\u97F3\u522B\u540D\u3002",
+    wakeSaved: "\u5DF2\u4FDD\u5B58\u3002\u66F4\u6539\u5728\u4E0B\u6B21\u901A\u8BDD\u751F\u6548\u3002",
+    wakeSave: "\u4FDD\u5B58 bot \u9009\u62E9",
+    errWakeChanged: "bot \u5217\u8868\u5DF2\u53D8\u5316\u3002\u8BF7\u5237\u65B0\u5E76\u91CD\u65B0\u5E94\u7528\u66F4\u6539\u3002",
+    errWakeRegistry: "\u8BF7\u68C0\u67E5\u522B\u540D\uFF08\u6700\u591A 3 \u4E2A\uFF09\u3001\u662F\u5426\u91CD\u540D\uFF0C\u4EE5\u53CA\u6BCF\u4E2A\u5DF2\u9009 bot \u7684\u51C6\u5907\u72B6\u6001\u3002",
+    wakeToggle: "\u514D\u63D0\u547C\u53EB",
+    wakeWarming: "\u6B63\u5728\u51C6\u5907\u672C\u5730\u8BED\u97F3\u8BC6\u522B\u2026",
+    wakeHelp: "\u8BF4 {0} \u8FDB\u884C\u547C\u53EB\uFF1B\u8BF4\u544A\u522B\u8BED\u7ED3\u675F\u3002",
+    wakeOn: "\u5524\u9192\u5F00\u542F",
+    wakeOff: "\u5524\u9192\u5173\u95ED",
+    wakeArmed: "\u6B63\u5728\u7B49\u5F85 {0}",
+    wakeCalling: "\u8BED\u97F3\u901A\u8BDD\u4E2D",
+    wakeRearming: "\u6B63\u5728\u8FD4\u56DE\u5F85\u673A",
+    wakeSuspended: "\u5F85\u673A\u4E0D\u53EF\u7528 \xB7 \u8BF7\u68C0\u67E5 profile\u3001\u9EA6\u514B\u98CE\u6216\u5176\u4ED6\u7A97\u53E3",
+    sbTitle: "Switchboard",
+    sbIntro: "\u8981\u5728\u6B64 Desktop \u4E0A\u7528\u5916\u90E8\u6309\u952E\u63A7\u5236\u8FDC\u7A0B\u5BF9\u8BDD\u548C\u901A\u8BDD\uFF0C\u8BF7\u5148\u914D\u5BF9\u4E00\u6B21\u672C\u5730\u6587\u4EF6\u3002",
+    sbPrepare: "\u51C6\u5907\u914D\u5BF9\u6587\u4EF6",
+    sbPrepareHint: "\u53EF\u4ECE\u6B64\u8BBE\u5907\u7684\u9ED8\u8BA4 profile \u51C6\u5907\u6587\u4EF6\uFF0C\u6216\u9009\u62E9\u672C\u5730\u524D\u53F0\u8FDE\u63A5\u5668\u5728\u7EC8\u7AEF\u91CC\u6253\u5370\u7684\u914D\u5BF9\u6587\u4EF6\u3002",
+    sbSelectFile: "\u9009\u62E9\u672C\u5730\u914D\u5BF9\u6587\u4EF6",
+    sbPaired: "\u6B64 Desktop \u5DF2\u914D\u5BF9\u3002",
+    sbFailed: "\u914D\u5BF9\u5931\u8D25\u3002\u8BF7\u4ECE\u6B64\u8BBE\u5907\u7684\u9ED8\u8BA4 profile \u91CD\u65B0\u51C6\u5907\u6587\u4EF6\u540E\u518D\u8BD5\u3002"
   },
   "zh-hant": {
     call: "\u901A\u8A71",
@@ -2432,9 +2478,9 @@ function formatMessage(template, args) {
 var bundles = Object.fromEntries(Object.entries(catalogs).map(([locale, messages]) => [locale, Object.fromEntries(Object.entries(messages).map(([key, value]) => [key, (...args) => formatMessage(value, args)]))]));
 var legacyEntries = Object.entries(legacy_errors_default).sort((a, b) => b[0].length - a[0].length);
 function errorKey(value) {
-  let text2 = value instanceof Error ? value.message : String(value ?? ""), code = text2.match(/HL_ERROR:(err[A-Za-z]+)/)?.[1];
+  let text = value instanceof Error ? value.message : String(value ?? ""), code = text.match(/HL_ERROR:(err[A-Za-z]+)/)?.[1];
   if (code && Object.hasOwn(en, code)) return code;
-  for (let [message, key] of legacyEntries) if (text2.includes(message)) return key;
+  for (let [message, key] of legacyEntries) if (text.includes(message)) return key;
   return "errGeneric";
 }
 function localizeError(t, value) {
@@ -2465,113 +2511,323 @@ function formatCalendarDate(locale, date) {
 }
 
 // src/setup-copy.ts
-var text = {
-  pauseVoice: ["Pause Live voice", "\uC74C\uC131 \uAE30\uB2A5 \uC7A0\uC2DC \uC26C\uAE30"],
-  resumeVoice: ["Resume name listening", "\uD638\uCD9C \uB300\uAE30 \uC7AC\uAC1C"],
-  resumingVoice: ["Resuming name listening\u2026", "\uD638\uCD9C \uB300\uAE30\uB97C \uC7AC\uAC1C\uD558\uB294 \uC911\u2026"],
-  resumeFailed: ["Could not resume name listening. Check the microphone and setup, then retry.", "\uD638\uCD9C \uB300\uAE30\uB97C \uC7AC\uAC1C\uD558\uC9C0 \uBABB\uD588\uC2B5\uB2C8\uB2E4. \uB9C8\uC774\uD06C\uC640 \uC900\uBE44 \uC0C1\uD0DC\uB97C \uD655\uC778\uD55C \uB4A4 \uB2E4\uC2DC \uC2DC\uB3C4\uD558\uC138\uC694."],
-  pausingVoice: ["Releasing Live audio\u2026", "Live \uC74C\uC131\uC744 \uC815\uB9AC\uD558\uB294 \uC911\u2026"],
-  pausedVoice: ["Live voice is paused", "Live \uC74C\uC131 \uAE30\uB2A5 \uC77C\uC2DC\uC815\uC9C0"],
-  pauseFailed: ["Could not confirm microphone release. Retry before using another voice feature.", "\uB9C8\uC774\uD06C \uD574\uC81C\uB97C \uD655\uC778\uD558\uC9C0 \uBABB\uD588\uC2B5\uB2C8\uB2E4. \uB2E4\uB978 \uC74C\uC131 \uAE30\uB2A5\uC744 \uC0AC\uC6A9\uD558\uAE30 \uC804\uC5D0 \uB2E4\uC2DC \uC2DC\uB3C4\uD558\uC138\uC694."],
-  pauseHelp: ["Before using Hermes\u2019s built-in voice or dictation, pause Live here. End that voice feature before resuming. Live does not detect it automatically.", "Hermes \uAE30\uBCF8 \uC74C\uC131\xB7\uBC1B\uC544\uC4F0\uAE30\uB97C \uC4F0\uAE30 \uC804\uC5D0 \uC5EC\uAE30\uC11C Live\uB97C \uC7A0\uC2DC \uC26C\uAC8C \uD574 \uC8FC\uC138\uC694. \uC0AC\uC6A9\uC744 \uB9C8\uCE5C \uB4A4 \uD638\uCD9C \uB300\uAE30\uB97C \uC7AC\uAC1C\uD558\uC138\uC694. \uC790\uB3D9\uC73C\uB85C \uAC10\uC9C0\uD558\uC9C0\uB294 \uC54A\uC2B5\uB2C8\uB2E4."],
-  pausedHelp: ["Live calls and name listening are paused. This stays paused after reload; your bot, voice and microphone choices are kept.", "Live \uD1B5\uD654\uC640 \uC774\uB984 \uD638\uCD9C \uB300\uAE30\uB97C \uBA48\uCDC4\uC2B5\uB2C8\uB2E4. \uC0C8\uB85C\uACE0\uCE68 \uD6C4\uC5D0\uB3C4 \uC720\uC9C0\uB418\uBA70 \uBD07\xB7\uBAA9\uC18C\uB9AC\xB7\uB9C8\uC774\uD06C \uC124\uC815\uC740 \uBCF4\uC874\uB429\uB2C8\uB2E4."],
-  prepareHint: ["The existing file is verified and prepared locally. No download is needed.", "\uAE30\uC874 \uD30C\uC77C\uC744 \uAC80\uC99D\uD558\uACE0 \uB85C\uCEEC\uC5D0\uC11C \uC900\uBE44\uD569\uB2C8\uB2E4. \uB2E4\uC6B4\uB85C\uB4DC\uB294 \uD544\uC694\uD558\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4."],
-  manualReady: ["Audio preferences are saved. Choose a provider in Call settings and start a call to verify the connection.", "\uC624\uB514\uC624 \uC120\uD0DD\uC744 \uC800\uC7A5\uD588\uC2B5\uB2C8\uB2E4. \uD1B5\uD654 \uC124\uC815\uC5D0\uC11C \uC74C\uC131 \uC11C\uBE44\uC2A4\uB97C \uC120\uD0DD\uD558\uACE0 \uC2E4\uC81C \uC5F0\uACB0\uC744 \uD655\uC778\uD558\uC138\uC694."],
-  modelUnsupported: ["This model is not supported by automatic setup. Select base, small, large-v3-turbo, or large-v3 in plugin settings.", "\uC790\uB3D9 \uC900\uBE44\uB97C \uC9C0\uC6D0\uD558\uC9C0 \uC54A\uB294 \uBAA8\uB378\uC785\uB2C8\uB2E4. \uD50C\uB7EC\uADF8\uC778 \uC124\uC815\uC5D0\uC11C base, small, large-v3-turbo \uB610\uB294 large-v3\uB97C \uC120\uD0DD\uD558\uC138\uC694."],
-  title: ["Set up Hermes Live", "Hermes Live \uC2DC\uC791\uD558\uAE30"],
-  intro: ["Complete what is missing. Keep what already works.", "\uD544\uC694\uD55C \uD56D\uBAA9\uB9CC \uC900\uBE44\uD569\uB2C8\uB2E4. \uC774\uBBF8 \uC124\uC815\uD55C \uD56D\uBAA9\uC740 \uC720\uC9C0\uD569\uB2C8\uB2E4."],
-  overview: ["Start", "\uC2DC\uC791"],
-  bots: ["Choose bots", "\uBD07 \uC120\uD0DD"],
-  account: ["Voice account", "\uD1B5\uD654 \uACC4\uC815"],
-  model: ["Wake model", "\uD638\uCD9C \uBAA8\uB378"],
-  audio: ["Microphone", "\uB9C8\uC774\uD06C"],
-  test: ["Try it", "\uC9C1\uC811 \uD574\uBCF4\uAE30"],
-  done: ["Ready", "\uC900\uBE44 \uACB0\uACFC"],
-  wakeMode: ["Call bots by name", "\uC774\uB984\uC73C\uB85C \uBD80\uB974\uAE30"],
-  manualMode: ["Start calls with a button", "\uBC84\uD2BC\uC73C\uB85C \uD1B5\uD654\uD558\uAE30"],
-  wakeHint: ["Local recognition, followed by a Codex subscription voice call.", "\uC774 Mac\uC5D0\uC11C \uC774\uB984\uC744 \uC778\uC2DD\uD55C \uB4A4 Codex \uAD6C\uB3C5\uC73C\uB85C \uD1B5\uD654\uD569\uB2C8\uB2E4."],
-  manualHint: ["No wake model is needed. Configure a voice provider in Call settings.", "\uD638\uCD9C \uBAA8\uB378\uC740 \uD544\uC694\uD558\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4. \uD1B5\uD654 \uC124\uC815\uC5D0\uC11C \uC74C\uC131 \uC11C\uBE44\uC2A4\uB97C \uC120\uD0DD\uD558\uC138\uC694."],
-  next: ["Continue", "\uB2E4\uC74C"],
-  back: ["Back", "\uC774\uC804"],
-  later: ["Continue later", "\uB098\uC911\uC5D0 \uACC4\uC18D\uD558\uAE30"],
-  refresh: ["Check again", "\uB2E4\uC2DC \uD655\uC778"],
-  checking: ["Checking\u2026", "\uD655\uC778 \uC911\u2026"],
-  close: ["Close", "\uB2EB\uAE30"],
-  localOnly: ["Name calling is supported on a local Apple Silicon Mac. Button calls remain available.", "\uC774\uB984 \uD638\uCD9C\uC740 \uB85C\uCEEC Apple Silicon Mac\uC5D0\uC11C \uC9C0\uC6D0\uD569\uB2C8\uB2E4. \uBC84\uD2BC \uD1B5\uD654\uB294 \uACC4\uC18D \uC0AC\uC6A9\uD560 \uC218 \uC788\uC2B5\uB2C8\uB2E4."],
-  failed: ["Could not check preparation. Reconnect this profile and try again.", "\uC900\uBE44 \uC0C1\uD0DC\uB97C \uD655\uC778\uD558\uC9C0 \uBABB\uD588\uC2B5\uB2C8\uB2E4. \uC774 \uD504\uB85C\uD544\uC5D0 \uB2E4\uC2DC \uC5F0\uACB0\uD55C \uB4A4 \uD655\uC778\uD574 \uC8FC\uC138\uC694."],
-  selectBots: ["Select the bots you want to call. New bots stay off until selected.", "\uD638\uCD9C\uD560 \uBD07\uC744 \uC120\uD0DD\uD558\uC138\uC694. \uC0C8\uB85C \uCD94\uAC00\uB41C \uBD07\uC740 \uC9C1\uC811 \uC120\uD0DD\uD560 \uB54C\uAE4C\uC9C0 \uAEBC\uC838 \uC788\uC2B5\uB2C8\uB2E4."],
-  noBots: ["No local bots found. Add a bot in Bots, then check again.", "\uB85C\uCEEC \uBD07\uC744 \uCC3E\uC9C0 \uBABB\uD588\uC2B5\uB2C8\uB2E4. Bots\uC5D0\uC11C \uBD07\uC744 \uCD94\uAC00\uD55C \uB4A4 \uB2E4\uC2DC \uD655\uC778\uD558\uC138\uC694."],
-  botsView: ["Open Bots", "Bots \uC5F4\uAE30"],
-  manage: ["Open plugin settings", "\uD50C\uB7EC\uADF8\uC778 \uC124\uC815 \uC5F4\uAE30"],
-  botsDisabled: ["Enable Bots in Hermes plugin management, then return here.", "Hermes \uD50C\uB7EC\uADF8\uC778 \uAD00\uB9AC\uC5D0\uC11C Bots\uB97C \uD65C\uC131\uD654\uD55C \uB4A4 \uB3CC\uC544\uC624\uC138\uC694."],
-  authHint: ["Use the Codex login on this computer. Signing into the ChatGPT app alone is not enough.", "\uC774 \uCEF4\uD4E8\uD130\uC758 Codex \uB85C\uADF8\uC778\uC744 \uD655\uC778\uD569\uB2C8\uB2E4. ChatGPT \uC571 \uB85C\uADF8\uC778\uACFC\uB294 \uBCC4\uAC1C\uC785\uB2C8\uB2E4."],
-  signedIn: ["ChatGPT login detected. Voice access is checked in a test call.", "ChatGPT \uB85C\uADF8\uC778\uC744 \uD655\uC778\uD588\uC2B5\uB2C8\uB2E4. \uC2E4\uC81C \uC74C\uC131 \uC5F0\uACB0\uC740 \uC2DC\uD5D8 \uD1B5\uD654\uC5D0\uC11C \uD655\uC778\uD569\uB2C8\uB2E4."],
-  login: ["Sign in with ChatGPT", "ChatGPT\uB85C \uB85C\uADF8\uC778"],
-  openLogin: ["Open sign-in page", "\uB85C\uADF8\uC778 \uD398\uC774\uC9C0 \uC5F4\uAE30"],
-  cancel: ["Cancel", "\uCDE8\uC18C"],
-  waitingLogin: ["Complete sign-in in your browser, then return here.", "\uBE0C\uB77C\uC6B0\uC800\uC5D0\uC11C \uB85C\uADF8\uC778\uC744 \uB9C8\uCE5C \uB4A4 \uB3CC\uC544\uC624\uC138\uC694."],
-  loginFailed: ["Sign-in stopped, expired, or is unsupported by this Codex version. Retry or use the CLI instructions.", "\uB85C\uADF8\uC778\uC774 \uC911\uB2E8\xB7\uB9CC\uB8CC\uB410\uAC70\uB098 \uC774 Codex \uBC84\uC804\uC5D0\uC11C \uC9C0\uC6D0\uB418\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4. \uB2E4\uC2DC \uC2DC\uB3C4\uD558\uAC70\uB098 CLI \uC548\uB0B4\uB97C \uC0AC\uC6A9\uD558\uC138\uC694."],
-  installCodex: ["Install Codex first", "Codex \uBA3C\uC800 \uC124\uCE58\uD558\uAE30"],
-  loginCli: ["CLI sign-in instructions", "CLI \uB85C\uADF8\uC778 \uC548\uB0B4"],
-  download: ["Prepare wake model", "\uD638\uCD9C \uBAA8\uB378 \uC900\uBE44"],
-  recheckModel: ["Verify and prepare existing model", "\uAE30\uC874 \uBAA8\uB378 \uD655\uC778\xB7\uC900\uBE44"],
-  modelHint: ["Whisper runs locally. Standby audio is not sent to a paid transcription API.", "Whisper\uB294 \uB85C\uCEEC\uC5D0\uC11C \uC2E4\uD589\uB429\uB2C8\uB2E4. \uB300\uAE30 \uC911 \uC74C\uC131\uC744 \uC720\uB8CC \uC804\uC0AC API\uB85C \uBCF4\uB0B4\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4."],
-  modelReady: ["Model and engine are ready.", "\uBAA8\uB378\uACFC \uC2E4\uD589 \uC5D4\uC9C4\uC774 \uC900\uBE44\uB410\uC2B5\uB2C8\uB2E4."],
-  existing: ["Existing model found; no download needed.", "\uAE30\uC874 \uBAA8\uB378\uC744 \uCC3E\uC558\uC2B5\uB2C8\uB2E4. \uB2E4\uC2DC \uB0B4\uB824\uBC1B\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4."],
-  managed: ["Model files are shared by all selected bots.", "\uBAA8\uB378\uC740 \uC120\uD0DD\uD55C \uBD07\uB4E4\uC774 \uD568\uAED8 \uC0AC\uC6A9\uD569\uB2C8\uB2E4."],
-  downloadHint: ["Download from whisper.cpp on Hugging Face, verify, then prepare. Closing this page does not cancel the download.", "Hugging Face\uC758 whisper.cpp \uBAA8\uB378\uC744 \uB0B4\uB824\uBC1B\uC544 \uAC80\uC99D\uD558\uACE0 \uC900\uBE44\uD569\uB2C8\uB2E4. \uD654\uBA74\uC744 \uB2EB\uC544\uB3C4 \uB2E4\uC6B4\uB85C\uB4DC\uB294 \uACC4\uC18D\uB429\uB2C8\uB2E4."],
-  downloading: ["Downloading", "\uB2E4\uC6B4\uB85C\uB4DC \uC911"],
-  verifying: ["Verifying files", "\uD30C\uC77C \uD655\uC778 \uC911"],
-  preparing: ["Preparing model", "\uBAA8\uB378 \uC900\uBE44 \uC911"],
-  cancelDownload: ["Cancel download / preparation", "\uB2E4\uC6B4\uB85C\uB4DC\xB7\uC900\uBE44 \uCDE8\uC18C"],
-  downloadFailed: ["Download failed. Check the connection and retry. Previous choices are saved.", "\uB2E4\uC6B4\uB85C\uB4DC\uC5D0 \uC2E4\uD328\uD588\uC2B5\uB2C8\uB2E4. \uC5F0\uACB0\uC744 \uD655\uC778\uD558\uACE0 \uB2E4\uC2DC \uBC1B\uC73C\uC138\uC694. \uC55E\uC11C \uC120\uD0DD\uD55C \uC124\uC815\uC740 \uC720\uC9C0\uB429\uB2C8\uB2E4."],
-  downloadInterrupted: ["Preparation was interrupted. Retry from the start.", "\uC900\uBE44\uAC00 \uC911\uB2E8\uB410\uC2B5\uB2C8\uB2E4. \uB2E4\uC2DC \uC2DC\uC791\uD558\uC138\uC694."],
-  downloadCancelled: ["Preparation cancelled. Retry whenever ready.", "\uC900\uBE44\uB97C \uCDE8\uC18C\uD588\uC2B5\uB2C8\uB2E4. \uC6D0\uD560 \uB54C \uB2E4\uC2DC \uC2DC\uC791\uD558\uC138\uC694."],
-  diskSpace: ["Not enough free disk space. Free space and retry.", "\uC800\uC7A5 \uACF5\uAC04\uC774 \uBD80\uC871\uD569\uB2C8\uB2E4. \uACF5\uAC04\uC744 \uD655\uBCF4\uD55C \uB4A4 \uB2E4\uC2DC \uBC1B\uC73C\uC138\uC694."],
-  modelIntegrity: ["The file did not pass verification. Download it again.", "\uD30C\uC77C \uAC80\uC99D\uC5D0 \uC2E4\uD328\uD588\uC2B5\uB2C8\uB2E4. \uB2E4\uC2DC \uB0B4\uB824\uBC1B\uC73C\uC138\uC694."],
-  filePermission: ["Cannot write the model cache. Check folder permissions.", "\uBAA8\uB378\uC744 \uC800\uC7A5\uD560 \uC218 \uC5C6\uC2B5\uB2C8\uB2E4. \uC800\uC7A5 \uD3F4\uB354 \uAD8C\uD55C\uC744 \uD655\uC778\uD558\uC138\uC694."],
-  engineMissing: ["The bundled engine is missing or damaged. Reinstall Hermes Live.", "\uD3EC\uD568\uB41C \uC2E4\uD589 \uC5D4\uC9C4\uC774 \uC5C6\uAC70\uB098 \uC190\uC0C1\uB410\uC2B5\uB2C8\uB2E4. Hermes Live\uB97C \uB2E4\uC2DC \uC124\uCE58\uD558\uC138\uC694."],
-  modelStartFailed: ["The model could not start. Check system resources and retry.", "\uBAA8\uB378\uC744 \uC2DC\uC791\uD558\uC9C0 \uBABB\uD588\uC2B5\uB2C8\uB2E4. \uC2DC\uC2A4\uD15C \uC790\uC6D0\uC744 \uD655\uC778\uD558\uACE0 \uB2E4\uC2DC \uC900\uBE44\uD558\uC138\uC694."],
-  modelMissing: ["Prepare the local model first.", "\uB85C\uCEEC \uBAA8\uB378\uC744 \uBA3C\uC800 \uC900\uBE44\uD558\uC138\uC694."],
-  unsupportedPlatform: ["Name calling currently supports Apple Silicon macOS.", "\uC774\uB984 \uD638\uCD9C\uC740 \uD604\uC7AC Apple Silicon macOS\uB97C \uC9C0\uC6D0\uD569\uB2C8\uB2E4."],
-  legacyMissing: ["An older manually configured path is unavailable. Prepare the bundled model and save the microphone to migrate.", "\uC774\uC804 \uC218\uB3D9 \uC124\uC815 \uACBD\uB85C\uB97C \uCC3E\uC744 \uC218 \uC5C6\uC2B5\uB2C8\uB2E4. \uBAA8\uB378\uC744 \uC900\uBE44\uD558\uACE0 \uB9C8\uC774\uD06C\uB97C \uC800\uC7A5\uD558\uBA74 \uC0C8 \uC2E4\uD589\uAE30\uB85C \uC804\uD658\uD569\uB2C8\uB2E4."],
-  audioHint: ["Use the same physical microphone for wake recognition and calls. Tests do not save audio.", "\uD638\uCD9C\uACFC \uD1B5\uD654\uC5D0 \uAC19\uC740 \uB9C8\uC774\uD06C\uB97C \uC0AC\uC6A9\uD569\uB2C8\uB2E4. \uD14C\uC2A4\uD2B8 \uC74C\uC131\uC740 \uC800\uC7A5\uD558\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4."],
-  grantMic: ["Allow microphone and list devices", "\uB9C8\uC774\uD06C \uD5C8\uC6A9\xB7\uC7A5\uCE58 \uC870\uD68C"],
-  saveMic: ["Use this microphone", "\uC774 \uB9C8\uC774\uD06C \uC0AC\uC6A9"],
-  testMic: ["Check microphone input", "\uB9C8\uC774\uD06C \uC785\uB825 \uD655\uC778"],
-  micGood: ["Input was detected. Now test a wake phrase.", "\uC74C\uC131 \uC785\uB825\uC744 \uD655\uC778\uD588\uC2B5\uB2C8\uB2E4. \uC774\uC81C \uD638\uCD9C\uC5B4\uB97C \uD14C\uC2A4\uD2B8\uD558\uC138\uC694."],
-  silent: ["No speech detected yet. Speak near the selected microphone.", "\uC544\uC9C1 \uB9D0\uC18C\uB9AC\uB97C \uAC10\uC9C0\uD558\uC9C0 \uBABB\uD588\uC2B5\uB2C8\uB2E4. \uC120\uD0DD\uD55C \uB9C8\uC774\uD06C \uC55E\uC5D0\uC11C \uB9D0\uD574 \uC8FC\uC138\uC694."],
-  microphoneBusy: ["Another call or window owns the microphone. End its test or call, then retry.", "\uB2E4\uB978 \uD1B5\uD654\uB098 \uCC3D\uC5D0\uC11C \uB9C8\uC774\uD06C\uB97C \uC0AC\uC6A9 \uC911\uC785\uB2C8\uB2E4. \uD574\uB2F9 \uD14C\uC2A4\uD2B8\xB7\uD1B5\uD654\uB97C \uC885\uB8CC\uD55C \uB4A4 \uB2E4\uC2DC \uC2DC\uB3C4\uD558\uC138\uC694."],
-  microphoneFailed: ["Could not open the wake microphone. Check macOS microphone permissions for Hermes and its backend, then retry.", "\uD638\uCD9C\uC6A9 \uB9C8\uC774\uD06C\uB97C \uC5F4\uC9C0 \uBABB\uD588\uC2B5\uB2C8\uB2E4. macOS\uC5D0\uC11C Hermes\uC640 \uBC31\uC5D4\uB4DC\uC758 \uB9C8\uC774\uD06C \uAD8C\uD55C\uC744 \uD655\uC778\uD55C \uB4A4 \uB2E4\uC2DC \uC2DC\uB3C4\uD558\uC138\uC694."],
-  audioDependencies: ["Audio support is missing. Enable/reinstall the plugin with its declared dependencies, then restart the backend.", "\uC624\uB514\uC624 \uC2E4\uD589 \uAD6C\uC131\uC694\uC18C\uAC00 \uC5C6\uC2B5\uB2C8\uB2E4. \uD50C\uB7EC\uADF8\uC778\uC758 \uC758\uC874\uC131\uC744 \uD3EC\uD568\uD574 \uD65C\uC131\uD654\xB7\uC7AC\uC124\uCE58\uD55C \uB4A4 \uBC31\uC5D4\uB4DC\uB97C \uB2E4\uC2DC \uC2DC\uC791\uD558\uC138\uC694."],
-  audioDevices: ["The selected microphone is missing or ambiguous. Refresh and choose another device.", "\uB9C8\uC774\uD06C\uAC00 \uC5C6\uAC70\uB098 \uAC19\uC740 \uC774\uB984\uC758 \uC7A5\uCE58\uAC00 \uC5EC\uB7EC \uAC1C\uC785\uB2C8\uB2E4. \uC0C8\uB85C\uACE0\uCE68 \uD6C4 \uC7A5\uCE58\uB97C \uC120\uD0DD\uD558\uC138\uC694."],
-  permission: ["Open microphone permissions", "\uB9C8\uC774\uD06C \uAD8C\uD55C \uC124\uC815 \uC5F4\uAE30"],
-  cue: ["Play confirmation sound", "\uD655\uC778\uC74C \uB4E4\uC5B4\uBCF4\uAE30"],
-  cueVolume: ["Confirmation sound volume (0 = off)", "\uD655\uC778\uC74C \uC74C\uB7C9 (0 = \uB054)"],
-  testWake: ["Test wake phrase", "\uD638\uCD9C\uC5B4 \uD14C\uC2A4\uD2B8"],
-  testHint: ["This test only recognizes the name. It never starts a cloud call.", "\uC774 \uD14C\uC2A4\uD2B8\uB294 \uC774\uB984\uB9CC \uD655\uC778\uD569\uB2C8\uB2E4. \uD074\uB77C\uC6B0\uB4DC \uD1B5\uD654\uB97C \uC2DC\uC791\uD558\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4."],
-  recognized: ["Recognized", "\uC778\uC2DD\uD55C \uBD07"],
-  notMatched: ["Speech received, but the wake phrase did not match. Try again or edit an alias.", "\uB9D0\uC18C\uB9AC\uB294 \uB4E4\uC5B4\uC654\uC9C0\uB9CC \uD638\uCD9C\uC5B4\uAC00 \uC77C\uCE58\uD558\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4. \uB2E4\uC2DC \uBD80\uB974\uAC70\uB098 \uBCC4\uCE6D\uC744 \uC218\uC815\uD558\uC138\uC694."],
-  stopTest: ["Stop test", "\uD14C\uC2A4\uD2B8 \uC911\uC9C0"],
-  testExpired: ["Test ended. Try again when ready.", "\uD14C\uC2A4\uD2B8\uB97C \uC885\uB8CC\uD588\uC2B5\uB2C8\uB2E4. \uC900\uBE44\uB418\uBA74 \uB2E4\uC2DC \uC2DC\uB3C4\uD558\uC138\uC694."],
-  trial: ["Start test call", "\uC2DC\uD5D8 \uD1B5\uD654 \uC2DC\uC791"],
-  trialHint: ["Hear the greeting, then say \u201CBye\u201D and the bot name. Your voice account\u2019s usage limits apply.", "\uCCAB \uC778\uC0AC\uB97C \uB4E3\uACE0 \u201C\uBC14\uC774\u201D\uC640 \uBD07 \uC774\uB984\uC744 \uB9D0\uD574 \uC885\uB8CC\uD558\uC138\uC694. \uD1B5\uD654 \uACC4\uC815\uC758 \uC0AC\uC6A9 \uC81C\uD55C\uC774 \uC801\uC6A9\uB429\uB2C8\uB2E4."],
-  endCall: ["End call", "\uD1B5\uD654 \uC885\uB8CC"],
-  unverified: ["Call not yet verified", "\uD1B5\uD654 \uBBF8\uD655\uC778"],
-  verified: ["Connection and end verified", "\uC5F0\uACB0\xB7\uC885\uB8CC \uD655\uC778"],
-  begin: ["Start listening", "\uD638\uCD9C \uB300\uAE30 \uC2DC\uC791"],
-  standby: ["Listening for your bot names", "\uBD07 \uC774\uB984 \uD638\uCD9C \uB300\uAE30 \uC911"],
-  resumeHint: ["Hermes must remain open. This does not wake a sleeping Mac or launch a closed app.", "Hermes\uAC00 \uC2E4\uD589 \uC911\uC774\uC5B4\uC57C \uD569\uB2C8\uB2E4. \uC7A0\uC790\uB294 Mac\uC744 \uAE68\uC6B0\uAC70\uB098 \uB2EB\uD78C \uC571\uC744 \uC2E4\uD589\uD558\uC9C0\uB294 \uC54A\uC2B5\uB2C8\uB2E4."],
-  autoStart: ["Listen when Hermes opens next time", "\uB2E4\uC74C\uC5D0 Hermes\uB97C \uC5F4 \uB54C \uD638\uCD9C \uB300\uAE30"],
-  setupSaved: ["Settings saved. The microphone has not started automatically.", "\uC124\uC815\uC744 \uC800\uC7A5\uD588\uC2B5\uB2C8\uB2E4. \uB9C8\uC774\uD06C\uAC00 \uC790\uB3D9\uC73C\uB85C \uCF1C\uC9C0\uC9C0\uB294 \uC54A\uC2B5\uB2C8\uB2E4."],
-  callSettings: ["Open call settings", "\uD1B5\uD654 \uC124\uC815 \uC5F4\uAE30"],
-  busy: ["Finish the current call or task before testing.", "\uC9C4\uD589 \uC911\uC778 \uD1B5\uD654\xB7\uC791\uC5C5\uC744 \uB9C8\uCE5C \uB4A4 \uD14C\uC2A4\uD2B8\uD558\uC138\uC694."],
-  readyHint: ["Prepared items are reused. Recheck only what changed.", "\uC900\uBE44\uB41C \uD56D\uBAA9\uC740 \uC7AC\uC0AC\uC6A9\uD569\uB2C8\uB2E4. \uBCC0\uACBD\uD55C \uD56D\uBAA9\uB9CC \uB2E4\uC2DC \uD655\uC778\uD558\uC138\uC694."],
-  newBots: ["New bots can be selected in Choose bots.", "\uC0C8 \uBD07\uC740 \uBD07 \uC120\uD0DD\uC5D0\uC11C \uCD94\uAC00\uD560 \uC218 \uC788\uC2B5\uB2C8\uB2E4."]
-}, setupCopy = (locale) => (key) => text[key][locale.startsWith("ko") ? 1 : 0];
+var en2 = {
+  pauseVoice: "Pause Live voice",
+  resumeVoice: "Resume name listening",
+  resumingVoice: "Resuming name listening\u2026",
+  resumeFailed: "Could not resume name listening. Check the microphone and setup, then retry.",
+  pausingVoice: "Releasing Live audio\u2026",
+  pausedVoice: "Live voice is paused",
+  pauseFailed: "Could not confirm microphone release. Retry before using another voice feature.",
+  pauseHelp: "Before using Hermes\u2019s built-in voice or dictation, pause Live here. End that voice feature before resuming. Live does not detect it automatically.",
+  pausedHelp: "Live calls and name listening are paused. This stays paused after reload; your bot, voice and microphone choices are kept.",
+  prepareHint: "The existing file is verified and prepared locally. No download is needed.",
+  manualReady: "Audio preferences are saved. Choose a provider in Call settings and start a call to verify the connection.",
+  modelUnsupported: "This model is not supported by automatic setup. Select base, small, large-v3-turbo, or large-v3 in plugin settings.",
+  title: "Set up Hermes Live",
+  intro: "Complete what is missing. Keep what already works.",
+  overview: "Start",
+  bots: "Choose bots",
+  account: "Voice account",
+  model: "Wake model",
+  audio: "Microphone",
+  test: "Try it",
+  done: "Ready",
+  wakeMode: "Call bots by name",
+  manualMode: "Start calls with a button",
+  wakeHint: "Local recognition, followed by a Codex subscription voice call.",
+  manualHint: "No wake model is needed. Configure a voice provider in Call settings.",
+  next: "Continue",
+  back: "Back",
+  later: "Continue later",
+  refresh: "Check again",
+  checking: "Checking\u2026",
+  close: "Close",
+  localOnly: "Name calling is supported on a local Apple Silicon Mac. Button calls remain available.",
+  failed: "Could not check preparation. Reconnect this profile and try again.",
+  selectBots: "Select the bots you want to call. New bots stay off until selected.",
+  noBots: "No local bots found. Add a bot in Bots, then check again.",
+  botsView: "Open Bots",
+  manage: "Open plugin settings",
+  botsDisabled: "Enable Bots in Hermes plugin management, then return here.",
+  authHint: "Use the Codex login on this computer. Signing into the ChatGPT app alone is not enough.",
+  signedIn: "ChatGPT login detected. Voice access is checked in a test call.",
+  login: "Sign in with ChatGPT",
+  openLogin: "Open sign-in page",
+  cancel: "Cancel",
+  waitingLogin: "Complete sign-in in your browser, then return here.",
+  loginFailed: "Sign-in stopped, expired, or is unsupported by this Codex version. Retry or use the CLI instructions.",
+  installCodex: "Install Codex first",
+  loginCli: "CLI sign-in instructions",
+  download: "Prepare wake model",
+  recheckModel: "Verify and prepare existing model",
+  modelHint: "Whisper runs locally. Standby audio is not sent to a paid transcription API.",
+  modelReady: "Model and engine are ready.",
+  existing: "Existing model found; no download needed.",
+  managed: "Model files are shared by all selected bots.",
+  downloadHint: "Download from whisper.cpp on Hugging Face, verify, then prepare. Closing this page does not cancel the download.",
+  downloading: "Downloading",
+  verifying: "Verifying files",
+  preparing: "Preparing model",
+  cancelDownload: "Cancel download / preparation",
+  downloadFailed: "Download failed. Check the connection and retry. Previous choices are saved.",
+  downloadInterrupted: "Preparation was interrupted. Retry from the start.",
+  downloadCancelled: "Preparation cancelled. Retry whenever ready.",
+  diskSpace: "Not enough free disk space. Free space and retry.",
+  modelIntegrity: "The file did not pass verification. Download it again.",
+  filePermission: "Cannot write the model cache. Check folder permissions.",
+  engineMissing: "The bundled engine is missing or damaged. Reinstall Hermes Live.",
+  modelStartFailed: "The model could not start. Check system resources and retry.",
+  modelMissing: "Prepare the local model first.",
+  unsupportedPlatform: "Name calling currently supports Apple Silicon macOS.",
+  legacyMissing: "An older manually configured path is unavailable. Prepare the bundled model and save the microphone to migrate.",
+  audioHint: "Use the same physical microphone for wake recognition and calls. Tests do not save audio.",
+  grantMic: "Allow microphone and list devices",
+  saveMic: "Use this microphone",
+  testMic: "Check microphone input",
+  micGood: "Input was detected. Now test a wake phrase.",
+  silent: "No speech detected yet. Speak near the selected microphone.",
+  microphoneBusy: "Another call or window owns the microphone. End its test or call, then retry.",
+  microphoneFailed: "Could not open the wake microphone. Check macOS microphone permissions for Hermes and its backend, then retry.",
+  audioDependencies: "Audio support is missing. Enable/reinstall the plugin with its declared dependencies, then restart the backend.",
+  audioDevices: "The selected microphone is missing or ambiguous. Refresh and choose another device.",
+  permission: "Open microphone permissions",
+  cue: "Play confirmation sound",
+  cueVolume: "Confirmation sound volume (0 = off)",
+  testWake: "Test wake phrase",
+  testHint: "This test only recognizes the name. It never starts a cloud call.",
+  recognized: "Recognized",
+  notMatched: "Speech received, but the wake phrase did not match. Try again or edit an alias.",
+  stopTest: "Stop test",
+  testExpired: "Test ended. Try again when ready.",
+  trial: "Start test call",
+  trialHint: "Hear the greeting, then say \u201CBye\u201D and the bot name. Your voice account\u2019s usage limits apply.",
+  endCall: "End call",
+  unverified: "Call not yet verified",
+  verified: "Connection and end verified",
+  begin: "Start listening",
+  standby: "Listening for your bot names",
+  resumeHint: "Hermes must remain open. This does not wake a sleeping Mac or launch a closed app.",
+  autoStart: "Listen when Hermes opens next time",
+  setupSaved: "Settings saved. The microphone has not started automatically.",
+  callSettings: "Open call settings",
+  busy: "Finish the current call or task before testing.",
+  readyHint: "Prepared items are reused. Recheck only what changed.",
+  newBots: "New bots can be selected in Choose bots."
+}, ko = {
+  pauseVoice: "\uC74C\uC131 \uAE30\uB2A5 \uC7A0\uC2DC \uC26C\uAE30",
+  resumeVoice: "\uD638\uCD9C \uB300\uAE30 \uC7AC\uAC1C",
+  resumingVoice: "\uD638\uCD9C \uB300\uAE30\uB97C \uC7AC\uAC1C\uD558\uB294 \uC911\u2026",
+  resumeFailed: "\uD638\uCD9C \uB300\uAE30\uB97C \uC7AC\uAC1C\uD558\uC9C0 \uBABB\uD588\uC2B5\uB2C8\uB2E4. \uB9C8\uC774\uD06C\uC640 \uC900\uBE44 \uC0C1\uD0DC\uB97C \uD655\uC778\uD55C \uB4A4 \uB2E4\uC2DC \uC2DC\uB3C4\uD558\uC138\uC694.",
+  pausingVoice: "Live \uC74C\uC131\uC744 \uC815\uB9AC\uD558\uB294 \uC911\u2026",
+  pausedVoice: "Live \uC74C\uC131 \uAE30\uB2A5 \uC77C\uC2DC\uC815\uC9C0",
+  pauseFailed: "\uB9C8\uC774\uD06C \uD574\uC81C\uB97C \uD655\uC778\uD558\uC9C0 \uBABB\uD588\uC2B5\uB2C8\uB2E4. \uB2E4\uB978 \uC74C\uC131 \uAE30\uB2A5\uC744 \uC0AC\uC6A9\uD558\uAE30 \uC804\uC5D0 \uB2E4\uC2DC \uC2DC\uB3C4\uD558\uC138\uC694.",
+  pauseHelp: "Hermes \uAE30\uBCF8 \uC74C\uC131\xB7\uBC1B\uC544\uC4F0\uAE30\uB97C \uC4F0\uAE30 \uC804\uC5D0 \uC5EC\uAE30\uC11C Live\uB97C \uC7A0\uC2DC \uC26C\uAC8C \uD574 \uC8FC\uC138\uC694. \uC0AC\uC6A9\uC744 \uB9C8\uCE5C \uB4A4 \uD638\uCD9C \uB300\uAE30\uB97C \uC7AC\uAC1C\uD558\uC138\uC694. \uC790\uB3D9\uC73C\uB85C \uAC10\uC9C0\uD558\uC9C0\uB294 \uC54A\uC2B5\uB2C8\uB2E4.",
+  pausedHelp: "Live \uD1B5\uD654\uC640 \uC774\uB984 \uD638\uCD9C \uB300\uAE30\uB97C \uBA48\uCDC4\uC2B5\uB2C8\uB2E4. \uC0C8\uB85C\uACE0\uCE68 \uD6C4\uC5D0\uB3C4 \uC720\uC9C0\uB418\uBA70 \uBD07\xB7\uBAA9\uC18C\uB9AC\xB7\uB9C8\uC774\uD06C \uC124\uC815\uC740 \uBCF4\uC874\uB429\uB2C8\uB2E4.",
+  prepareHint: "\uAE30\uC874 \uD30C\uC77C\uC744 \uAC80\uC99D\uD558\uACE0 \uB85C\uCEEC\uC5D0\uC11C \uC900\uBE44\uD569\uB2C8\uB2E4. \uB2E4\uC6B4\uB85C\uB4DC\uB294 \uD544\uC694\uD558\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4.",
+  manualReady: "\uC624\uB514\uC624 \uC120\uD0DD\uC744 \uC800\uC7A5\uD588\uC2B5\uB2C8\uB2E4. \uD1B5\uD654 \uC124\uC815\uC5D0\uC11C \uC74C\uC131 \uC11C\uBE44\uC2A4\uB97C \uC120\uD0DD\uD558\uACE0 \uC2E4\uC81C \uC5F0\uACB0\uC744 \uD655\uC778\uD558\uC138\uC694.",
+  modelUnsupported: "\uC790\uB3D9 \uC900\uBE44\uB97C \uC9C0\uC6D0\uD558\uC9C0 \uC54A\uB294 \uBAA8\uB378\uC785\uB2C8\uB2E4. \uD50C\uB7EC\uADF8\uC778 \uC124\uC815\uC5D0\uC11C base, small, large-v3-turbo \uB610\uB294 large-v3\uB97C \uC120\uD0DD\uD558\uC138\uC694.",
+  title: "Hermes Live \uC2DC\uC791\uD558\uAE30",
+  intro: "\uD544\uC694\uD55C \uD56D\uBAA9\uB9CC \uC900\uBE44\uD569\uB2C8\uB2E4. \uC774\uBBF8 \uC124\uC815\uD55C \uD56D\uBAA9\uC740 \uC720\uC9C0\uD569\uB2C8\uB2E4.",
+  overview: "\uC2DC\uC791",
+  bots: "\uBD07 \uC120\uD0DD",
+  account: "\uD1B5\uD654 \uACC4\uC815",
+  model: "\uD638\uCD9C \uBAA8\uB378",
+  audio: "\uB9C8\uC774\uD06C",
+  test: "\uC9C1\uC811 \uD574\uBCF4\uAE30",
+  done: "\uC900\uBE44 \uACB0\uACFC",
+  wakeMode: "\uC774\uB984\uC73C\uB85C \uBD80\uB974\uAE30",
+  manualMode: "\uBC84\uD2BC\uC73C\uB85C \uD1B5\uD654\uD558\uAE30",
+  wakeHint: "\uC774 Mac\uC5D0\uC11C \uC774\uB984\uC744 \uC778\uC2DD\uD55C \uB4A4 Codex \uAD6C\uB3C5\uC73C\uB85C \uD1B5\uD654\uD569\uB2C8\uB2E4.",
+  manualHint: "\uD638\uCD9C \uBAA8\uB378\uC740 \uD544\uC694\uD558\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4. \uD1B5\uD654 \uC124\uC815\uC5D0\uC11C \uC74C\uC131 \uC11C\uBE44\uC2A4\uB97C \uC120\uD0DD\uD558\uC138\uC694.",
+  next: "\uB2E4\uC74C",
+  back: "\uC774\uC804",
+  later: "\uB098\uC911\uC5D0 \uACC4\uC18D\uD558\uAE30",
+  refresh: "\uB2E4\uC2DC \uD655\uC778",
+  checking: "\uD655\uC778 \uC911\u2026",
+  close: "\uB2EB\uAE30",
+  localOnly: "\uC774\uB984 \uD638\uCD9C\uC740 \uB85C\uCEEC Apple Silicon Mac\uC5D0\uC11C \uC9C0\uC6D0\uD569\uB2C8\uB2E4. \uBC84\uD2BC \uD1B5\uD654\uB294 \uACC4\uC18D \uC0AC\uC6A9\uD560 \uC218 \uC788\uC2B5\uB2C8\uB2E4.",
+  failed: "\uC900\uBE44 \uC0C1\uD0DC\uB97C \uD655\uC778\uD558\uC9C0 \uBABB\uD588\uC2B5\uB2C8\uB2E4. \uC774 \uD504\uB85C\uD544\uC5D0 \uB2E4\uC2DC \uC5F0\uACB0\uD55C \uB4A4 \uD655\uC778\uD574 \uC8FC\uC138\uC694.",
+  selectBots: "\uD638\uCD9C\uD560 \uBD07\uC744 \uC120\uD0DD\uD558\uC138\uC694. \uC0C8\uB85C \uCD94\uAC00\uB41C \uBD07\uC740 \uC9C1\uC811 \uC120\uD0DD\uD560 \uB54C\uAE4C\uC9C0 \uAEBC\uC838 \uC788\uC2B5\uB2C8\uB2E4.",
+  noBots: "\uB85C\uCEEC \uBD07\uC744 \uCC3E\uC9C0 \uBABB\uD588\uC2B5\uB2C8\uB2E4. Bots\uC5D0\uC11C \uBD07\uC744 \uCD94\uAC00\uD55C \uB4A4 \uB2E4\uC2DC \uD655\uC778\uD558\uC138\uC694.",
+  botsView: "Bots \uC5F4\uAE30",
+  manage: "\uD50C\uB7EC\uADF8\uC778 \uC124\uC815 \uC5F4\uAE30",
+  botsDisabled: "Hermes \uD50C\uB7EC\uADF8\uC778 \uAD00\uB9AC\uC5D0\uC11C Bots\uB97C \uD65C\uC131\uD654\uD55C \uB4A4 \uB3CC\uC544\uC624\uC138\uC694.",
+  authHint: "\uC774 \uCEF4\uD4E8\uD130\uC758 Codex \uB85C\uADF8\uC778\uC744 \uD655\uC778\uD569\uB2C8\uB2E4. ChatGPT \uC571 \uB85C\uADF8\uC778\uACFC\uB294 \uBCC4\uAC1C\uC785\uB2C8\uB2E4.",
+  signedIn: "ChatGPT \uB85C\uADF8\uC778\uC744 \uD655\uC778\uD588\uC2B5\uB2C8\uB2E4. \uC2E4\uC81C \uC74C\uC131 \uC5F0\uACB0\uC740 \uC2DC\uD5D8 \uD1B5\uD654\uC5D0\uC11C \uD655\uC778\uD569\uB2C8\uB2E4.",
+  login: "ChatGPT\uB85C \uB85C\uADF8\uC778",
+  openLogin: "\uB85C\uADF8\uC778 \uD398\uC774\uC9C0 \uC5F4\uAE30",
+  cancel: "\uCDE8\uC18C",
+  waitingLogin: "\uBE0C\uB77C\uC6B0\uC800\uC5D0\uC11C \uB85C\uADF8\uC778\uC744 \uB9C8\uCE5C \uB4A4 \uB3CC\uC544\uC624\uC138\uC694.",
+  loginFailed: "\uB85C\uADF8\uC778\uC774 \uC911\uB2E8\xB7\uB9CC\uB8CC\uB410\uAC70\uB098 \uC774 Codex \uBC84\uC804\uC5D0\uC11C \uC9C0\uC6D0\uB418\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4. \uB2E4\uC2DC \uC2DC\uB3C4\uD558\uAC70\uB098 CLI \uC548\uB0B4\uB97C \uC0AC\uC6A9\uD558\uC138\uC694.",
+  installCodex: "Codex \uBA3C\uC800 \uC124\uCE58\uD558\uAE30",
+  loginCli: "CLI \uB85C\uADF8\uC778 \uC548\uB0B4",
+  download: "\uD638\uCD9C \uBAA8\uB378 \uC900\uBE44",
+  recheckModel: "\uAE30\uC874 \uBAA8\uB378 \uD655\uC778\xB7\uC900\uBE44",
+  modelHint: "Whisper\uB294 \uB85C\uCEEC\uC5D0\uC11C \uC2E4\uD589\uB429\uB2C8\uB2E4. \uB300\uAE30 \uC911 \uC74C\uC131\uC744 \uC720\uB8CC \uC804\uC0AC API\uB85C \uBCF4\uB0B4\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4.",
+  modelReady: "\uBAA8\uB378\uACFC \uC2E4\uD589 \uC5D4\uC9C4\uC774 \uC900\uBE44\uB410\uC2B5\uB2C8\uB2E4.",
+  existing: "\uAE30\uC874 \uBAA8\uB378\uC744 \uCC3E\uC558\uC2B5\uB2C8\uB2E4. \uB2E4\uC2DC \uB0B4\uB824\uBC1B\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4.",
+  managed: "\uBAA8\uB378\uC740 \uC120\uD0DD\uD55C \uBD07\uB4E4\uC774 \uD568\uAED8 \uC0AC\uC6A9\uD569\uB2C8\uB2E4.",
+  downloadHint: "Hugging Face\uC758 whisper.cpp \uBAA8\uB378\uC744 \uB0B4\uB824\uBC1B\uC544 \uAC80\uC99D\uD558\uACE0 \uC900\uBE44\uD569\uB2C8\uB2E4. \uD654\uBA74\uC744 \uB2EB\uC544\uB3C4 \uB2E4\uC6B4\uB85C\uB4DC\uB294 \uACC4\uC18D\uB429\uB2C8\uB2E4.",
+  downloading: "\uB2E4\uC6B4\uB85C\uB4DC \uC911",
+  verifying: "\uD30C\uC77C \uD655\uC778 \uC911",
+  preparing: "\uBAA8\uB378 \uC900\uBE44 \uC911",
+  cancelDownload: "\uB2E4\uC6B4\uB85C\uB4DC\xB7\uC900\uBE44 \uCDE8\uC18C",
+  downloadFailed: "\uB2E4\uC6B4\uB85C\uB4DC\uC5D0 \uC2E4\uD328\uD588\uC2B5\uB2C8\uB2E4. \uC5F0\uACB0\uC744 \uD655\uC778\uD558\uACE0 \uB2E4\uC2DC \uBC1B\uC73C\uC138\uC694. \uC55E\uC11C \uC120\uD0DD\uD55C \uC124\uC815\uC740 \uC720\uC9C0\uB429\uB2C8\uB2E4.",
+  downloadInterrupted: "\uC900\uBE44\uAC00 \uC911\uB2E8\uB410\uC2B5\uB2C8\uB2E4. \uB2E4\uC2DC \uC2DC\uC791\uD558\uC138\uC694.",
+  downloadCancelled: "\uC900\uBE44\uB97C \uCDE8\uC18C\uD588\uC2B5\uB2C8\uB2E4. \uC6D0\uD560 \uB54C \uB2E4\uC2DC \uC2DC\uC791\uD558\uC138\uC694.",
+  diskSpace: "\uC800\uC7A5 \uACF5\uAC04\uC774 \uBD80\uC871\uD569\uB2C8\uB2E4. \uACF5\uAC04\uC744 \uD655\uBCF4\uD55C \uB4A4 \uB2E4\uC2DC \uBC1B\uC73C\uC138\uC694.",
+  modelIntegrity: "\uD30C\uC77C \uAC80\uC99D\uC5D0 \uC2E4\uD328\uD588\uC2B5\uB2C8\uB2E4. \uB2E4\uC2DC \uB0B4\uB824\uBC1B\uC73C\uC138\uC694.",
+  filePermission: "\uBAA8\uB378\uC744 \uC800\uC7A5\uD560 \uC218 \uC5C6\uC2B5\uB2C8\uB2E4. \uC800\uC7A5 \uD3F4\uB354 \uAD8C\uD55C\uC744 \uD655\uC778\uD558\uC138\uC694.",
+  engineMissing: "\uD3EC\uD568\uB41C \uC2E4\uD589 \uC5D4\uC9C4\uC774 \uC5C6\uAC70\uB098 \uC190\uC0C1\uB410\uC2B5\uB2C8\uB2E4. Hermes Live\uB97C \uB2E4\uC2DC \uC124\uCE58\uD558\uC138\uC694.",
+  modelStartFailed: "\uBAA8\uB378\uC744 \uC2DC\uC791\uD558\uC9C0 \uBABB\uD588\uC2B5\uB2C8\uB2E4. \uC2DC\uC2A4\uD15C \uC790\uC6D0\uC744 \uD655\uC778\uD558\uACE0 \uB2E4\uC2DC \uC900\uBE44\uD558\uC138\uC694.",
+  modelMissing: "\uB85C\uCEEC \uBAA8\uB378\uC744 \uBA3C\uC800 \uC900\uBE44\uD558\uC138\uC694.",
+  unsupportedPlatform: "\uC774\uB984 \uD638\uCD9C\uC740 \uD604\uC7AC Apple Silicon macOS\uB97C \uC9C0\uC6D0\uD569\uB2C8\uB2E4.",
+  legacyMissing: "\uC774\uC804 \uC218\uB3D9 \uC124\uC815 \uACBD\uB85C\uB97C \uCC3E\uC744 \uC218 \uC5C6\uC2B5\uB2C8\uB2E4. \uBAA8\uB378\uC744 \uC900\uBE44\uD558\uACE0 \uB9C8\uC774\uD06C\uB97C \uC800\uC7A5\uD558\uBA74 \uC0C8 \uC2E4\uD589\uAE30\uB85C \uC804\uD658\uD569\uB2C8\uB2E4.",
+  audioHint: "\uD638\uCD9C\uACFC \uD1B5\uD654\uC5D0 \uAC19\uC740 \uB9C8\uC774\uD06C\uB97C \uC0AC\uC6A9\uD569\uB2C8\uB2E4. \uD14C\uC2A4\uD2B8 \uC74C\uC131\uC740 \uC800\uC7A5\uD558\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4.",
+  grantMic: "\uB9C8\uC774\uD06C \uD5C8\uC6A9\xB7\uC7A5\uCE58 \uC870\uD68C",
+  saveMic: "\uC774 \uB9C8\uC774\uD06C \uC0AC\uC6A9",
+  testMic: "\uB9C8\uC774\uD06C \uC785\uB825 \uD655\uC778",
+  micGood: "\uC74C\uC131 \uC785\uB825\uC744 \uD655\uC778\uD588\uC2B5\uB2C8\uB2E4. \uC774\uC81C \uD638\uCD9C\uC5B4\uB97C \uD14C\uC2A4\uD2B8\uD558\uC138\uC694.",
+  silent: "\uC544\uC9C1 \uB9D0\uC18C\uB9AC\uB97C \uAC10\uC9C0\uD558\uC9C0 \uBABB\uD588\uC2B5\uB2C8\uB2E4. \uC120\uD0DD\uD55C \uB9C8\uC774\uD06C \uC55E\uC5D0\uC11C \uB9D0\uD574 \uC8FC\uC138\uC694.",
+  microphoneBusy: "\uB2E4\uB978 \uD1B5\uD654\uB098 \uCC3D\uC5D0\uC11C \uB9C8\uC774\uD06C\uB97C \uC0AC\uC6A9 \uC911\uC785\uB2C8\uB2E4. \uD574\uB2F9 \uD14C\uC2A4\uD2B8\xB7\uD1B5\uD654\uB97C \uC885\uB8CC\uD55C \uB4A4 \uB2E4\uC2DC \uC2DC\uB3C4\uD558\uC138\uC694.",
+  microphoneFailed: "\uD638\uCD9C\uC6A9 \uB9C8\uC774\uD06C\uB97C \uC5F4\uC9C0 \uBABB\uD588\uC2B5\uB2C8\uB2E4. macOS\uC5D0\uC11C Hermes\uC640 \uBC31\uC5D4\uB4DC\uC758 \uB9C8\uC774\uD06C \uAD8C\uD55C\uC744 \uD655\uC778\uD55C \uB4A4 \uB2E4\uC2DC \uC2DC\uB3C4\uD558\uC138\uC694.",
+  audioDependencies: "\uC624\uB514\uC624 \uC2E4\uD589 \uAD6C\uC131\uC694\uC18C\uAC00 \uC5C6\uC2B5\uB2C8\uB2E4. \uD50C\uB7EC\uADF8\uC778\uC758 \uC758\uC874\uC131\uC744 \uD3EC\uD568\uD574 \uD65C\uC131\uD654\xB7\uC7AC\uC124\uCE58\uD55C \uB4A4 \uBC31\uC5D4\uB4DC\uB97C \uB2E4\uC2DC \uC2DC\uC791\uD558\uC138\uC694.",
+  audioDevices: "\uB9C8\uC774\uD06C\uAC00 \uC5C6\uAC70\uB098 \uAC19\uC740 \uC774\uB984\uC758 \uC7A5\uCE58\uAC00 \uC5EC\uB7EC \uAC1C\uC785\uB2C8\uB2E4. \uC0C8\uB85C\uACE0\uCE68 \uD6C4 \uC7A5\uCE58\uB97C \uC120\uD0DD\uD558\uC138\uC694.",
+  permission: "\uB9C8\uC774\uD06C \uAD8C\uD55C \uC124\uC815 \uC5F4\uAE30",
+  cue: "\uD655\uC778\uC74C \uB4E4\uC5B4\uBCF4\uAE30",
+  cueVolume: "\uD655\uC778\uC74C \uC74C\uB7C9 (0 = \uB054)",
+  testWake: "\uD638\uCD9C\uC5B4 \uD14C\uC2A4\uD2B8",
+  testHint: "\uC774 \uD14C\uC2A4\uD2B8\uB294 \uC774\uB984\uB9CC \uD655\uC778\uD569\uB2C8\uB2E4. \uD074\uB77C\uC6B0\uB4DC \uD1B5\uD654\uB97C \uC2DC\uC791\uD558\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4.",
+  recognized: "\uC778\uC2DD\uD55C \uBD07",
+  notMatched: "\uB9D0\uC18C\uB9AC\uB294 \uB4E4\uC5B4\uC654\uC9C0\uB9CC \uD638\uCD9C\uC5B4\uAC00 \uC77C\uCE58\uD558\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4. \uB2E4\uC2DC \uBD80\uB974\uAC70\uB098 \uBCC4\uCE6D\uC744 \uC218\uC815\uD558\uC138\uC694.",
+  stopTest: "\uD14C\uC2A4\uD2B8 \uC911\uC9C0",
+  testExpired: "\uD14C\uC2A4\uD2B8\uB97C \uC885\uB8CC\uD588\uC2B5\uB2C8\uB2E4. \uC900\uBE44\uB418\uBA74 \uB2E4\uC2DC \uC2DC\uB3C4\uD558\uC138\uC694.",
+  trial: "\uC2DC\uD5D8 \uD1B5\uD654 \uC2DC\uC791",
+  trialHint: "\uCCAB \uC778\uC0AC\uB97C \uB4E3\uACE0 \u201C\uBC14\uC774\u201D\uC640 \uBD07 \uC774\uB984\uC744 \uB9D0\uD574 \uC885\uB8CC\uD558\uC138\uC694. \uD1B5\uD654 \uACC4\uC815\uC758 \uC0AC\uC6A9 \uC81C\uD55C\uC774 \uC801\uC6A9\uB429\uB2C8\uB2E4.",
+  endCall: "\uD1B5\uD654 \uC885\uB8CC",
+  unverified: "\uD1B5\uD654 \uBBF8\uD655\uC778",
+  verified: "\uC5F0\uACB0\xB7\uC885\uB8CC \uD655\uC778",
+  begin: "\uD638\uCD9C \uB300\uAE30 \uC2DC\uC791",
+  standby: "\uBD07 \uC774\uB984 \uD638\uCD9C \uB300\uAE30 \uC911",
+  resumeHint: "Hermes\uAC00 \uC2E4\uD589 \uC911\uC774\uC5B4\uC57C \uD569\uB2C8\uB2E4. \uC7A0\uC790\uB294 Mac\uC744 \uAE68\uC6B0\uAC70\uB098 \uB2EB\uD78C \uC571\uC744 \uC2E4\uD589\uD558\uC9C0\uB294 \uC54A\uC2B5\uB2C8\uB2E4.",
+  autoStart: "\uB2E4\uC74C\uC5D0 Hermes\uB97C \uC5F4 \uB54C \uD638\uCD9C \uB300\uAE30",
+  setupSaved: "\uC124\uC815\uC744 \uC800\uC7A5\uD588\uC2B5\uB2C8\uB2E4. \uB9C8\uC774\uD06C\uAC00 \uC790\uB3D9\uC73C\uB85C \uCF1C\uC9C0\uC9C0\uB294 \uC54A\uC2B5\uB2C8\uB2E4.",
+  callSettings: "\uD1B5\uD654 \uC124\uC815 \uC5F4\uAE30",
+  busy: "\uC9C4\uD589 \uC911\uC778 \uD1B5\uD654\xB7\uC791\uC5C5\uC744 \uB9C8\uCE5C \uB4A4 \uD14C\uC2A4\uD2B8\uD558\uC138\uC694.",
+  readyHint: "\uC900\uBE44\uB41C \uD56D\uBAA9\uC740 \uC7AC\uC0AC\uC6A9\uD569\uB2C8\uB2E4. \uBCC0\uACBD\uD55C \uD56D\uBAA9\uB9CC \uB2E4\uC2DC \uD655\uC778\uD558\uC138\uC694.",
+  newBots: "\uC0C8 \uBD07\uC740 \uBD07 \uC120\uD0DD\uC5D0\uC11C \uCD94\uAC00\uD560 \uC218 \uC788\uC2B5\uB2C8\uB2E4."
+}, zh = {
+  pauseVoice: "\u6682\u505C Live \u8BED\u97F3",
+  resumeVoice: "\u6062\u590D\u540D\u79F0\u547C\u53EB",
+  resumingVoice: "\u6B63\u5728\u6062\u590D\u540D\u79F0\u547C\u53EB\u2026",
+  resumeFailed: "\u65E0\u6CD5\u6062\u590D\u540D\u79F0\u547C\u53EB\u3002\u8BF7\u68C0\u67E5\u9EA6\u514B\u98CE\u548C\u8BBE\u7F6E\uFF0C\u7136\u540E\u91CD\u8BD5\u3002",
+  pausingVoice: "\u6B63\u5728\u91CA\u653E Live \u97F3\u9891\u2026",
+  pausedVoice: "Live \u8BED\u97F3\u5DF2\u6682\u505C",
+  pauseFailed: "\u65E0\u6CD5\u786E\u8BA4\u9EA6\u514B\u98CE\u5DF2\u91CA\u653E\u3002\u4F7F\u7528\u5176\u4ED6\u8BED\u97F3\u529F\u80FD\u524D\u8BF7\u5148\u91CD\u8BD5\u3002",
+  pauseHelp: "\u5728\u4F7F\u7528 Hermes \u5185\u7F6E\u8BED\u97F3\u6216\u542C\u5199\u4E4B\u524D\uFF0C\u8BF7\u5148\u5728\u6B64\u5904\u6682\u505C Live\u3002\u7ED3\u675F\u8BE5\u8BED\u97F3\u529F\u80FD\u540E\u518D\u6062\u590D\u3002Live \u4E0D\u4F1A\u81EA\u52A8\u68C0\u6D4B\u3002",
+  pausedHelp: "Live \u901A\u8BDD\u548C\u540D\u79F0\u547C\u53EB\u5DF2\u6682\u505C\u3002\u91CD\u65B0\u52A0\u8F7D\u540E\u4ECD\u4F1A\u4FDD\u6301\u6682\u505C\uFF1B\u5DF2\u9009\u7684 bot\u3001\u58F0\u97F3\u548C\u9EA6\u514B\u98CE\u8BBE\u7F6E\u4F1A\u4FDD\u7559\u3002",
+  prepareHint: "\u73B0\u6709\u6587\u4EF6\u5DF2\u9A8C\u8BC1\u5E76\u5728\u672C\u5730\u51C6\u5907\u5B8C\u6210\uFF0C\u65E0\u9700\u4E0B\u8F7D\u3002",
+  manualReady: "\u97F3\u9891\u504F\u597D\u5DF2\u4FDD\u5B58\u3002\u8BF7\u5728\u901A\u8BDD\u8BBE\u7F6E\u4E2D\u9009\u62E9\u63D0\u4F9B\u5546\u5E76\u5F00\u59CB\u901A\u8BDD\u4EE5\u9A8C\u8BC1\u8FDE\u63A5\u3002",
+  modelUnsupported: "\u6B64\u6A21\u578B\u4E0D\u652F\u6301\u81EA\u52A8\u51C6\u5907\u3002\u8BF7\u5728\u63D2\u4EF6\u8BBE\u7F6E\u4E2D\u9009\u62E9 base\u3001small\u3001large-v3-turbo \u6216 large-v3\u3002",
+  title: "\u8BBE\u7F6E Hermes Live",
+  intro: "\u8865\u9F50\u7F3A\u5931\u9879\uFF0C\u4FDD\u7559\u5DF2\u53EF\u7528\u7684\u914D\u7F6E\u3002",
+  overview: "\u5F00\u59CB",
+  bots: "\u9009\u62E9 bot",
+  account: "\u8BED\u97F3\u8D26\u6237",
+  model: "\u5524\u9192\u6A21\u578B",
+  audio: "\u9EA6\u514B\u98CE",
+  test: "\u8BD5\u7528",
+  done: "\u7ED3\u679C",
+  wakeMode: "\u6309\u540D\u5B57\u547C\u53EB bot",
+  manualMode: "\u7528\u6309\u94AE\u5F00\u59CB\u901A\u8BDD",
+  wakeHint: "\u672C\u5730\u8BC6\u522B\u540E\uFF0C\u901A\u8FC7 Codex \u8BA2\u9605\u8BED\u97F3\u901A\u8BDD\u3002",
+  manualHint: "\u65E0\u9700\u5524\u9192\u6A21\u578B\u3002\u8BF7\u5728\u901A\u8BDD\u8BBE\u7F6E\u4E2D\u914D\u7F6E\u8BED\u97F3\u63D0\u4F9B\u5546\u3002",
+  next: "\u7EE7\u7EED",
+  back: "\u8FD4\u56DE",
+  later: "\u7A0D\u540E\u7EE7\u7EED",
+  refresh: "\u518D\u6B21\u68C0\u67E5",
+  checking: "\u6B63\u5728\u68C0\u67E5\u2026",
+  close: "\u5173\u95ED",
+  localOnly: "\u540D\u79F0\u547C\u53EB\u4EC5\u5728\u672C\u5730 Apple Silicon Mac \u4E0A\u53D7\u652F\u6301\u3002\u6309\u94AE\u547C\u53EB\u4ECD\u53EF\u4F7F\u7528\u3002",
+  failed: "\u65E0\u6CD5\u68C0\u67E5\u51C6\u5907\u72B6\u6001\u3002\u8BF7\u91CD\u65B0\u8FDE\u63A5\u6B64 profile \u540E\u91CD\u8BD5\u3002",
+  selectBots: "\u9009\u62E9\u4F60\u8981\u547C\u53EB\u7684 bot\u3002\u65B0 bot \u5728\u9009\u4E2D\u524D\u4FDD\u6301\u5173\u95ED\u3002",
+  noBots: "\u672A\u627E\u5230\u672C\u5730 bot\u3002\u8BF7\u5728 Bots \u4E2D\u6DFB\u52A0 bot \u540E\u518D\u6B21\u68C0\u67E5\u3002",
+  botsView: "\u6253\u5F00 Bots",
+  manage: "\u6253\u5F00\u63D2\u4EF6\u8BBE\u7F6E",
+  botsDisabled: "\u8BF7\u5728 Hermes \u63D2\u4EF6\u7BA1\u7406\u4E2D\u542F\u7528 Bots\uFF0C\u7136\u540E\u8FD4\u56DE\u6B64\u5904\u3002",
+  authHint: "\u4F7F\u7528\u672C\u7535\u8111\u4E0A\u7684 Codex \u767B\u5F55\u3002\u4EC5\u767B\u5F55 ChatGPT \u5E94\u7528\u4E0D\u591F\u3002",
+  signedIn: "\u68C0\u6D4B\u5230 ChatGPT \u767B\u5F55\u3002\u8BED\u97F3\u6743\u9650\u5C06\u5728\u8BD5\u901A\u8BDD\u4E2D\u68C0\u67E5\u3002",
+  login: "\u4F7F\u7528 ChatGPT \u767B\u5F55",
+  openLogin: "\u6253\u5F00\u767B\u5F55\u9875\u9762",
+  cancel: "\u53D6\u6D88",
+  waitingLogin: "\u5728\u6D4F\u89C8\u5668\u4E2D\u5B8C\u6210\u767B\u5F55\u540E\u8FD4\u56DE\u6B64\u5904\u3002",
+  loginFailed: "\u767B\u5F55\u5DF2\u505C\u6B62\u3001\u8FC7\u671F\uFF0C\u6216\u6B64 Codex \u7248\u672C\u4E0D\u652F\u6301\u3002\u8BF7\u91CD\u8BD5\u6216\u4F7F\u7528 CLI \u6307\u5357\u3002",
+  installCodex: "\u5148\u5B89\u88C5 Codex",
+  loginCli: "CLI \u767B\u5F55\u6307\u5357",
+  download: "\u51C6\u5907\u5524\u9192\u6A21\u578B",
+  recheckModel: "\u9A8C\u8BC1\u5E76\u51C6\u5907\u73B0\u6709\u6A21\u578B",
+  modelHint: "Whisper \u5728\u672C\u5730\u8FD0\u884C\u3002\u5F85\u673A\u97F3\u9891\u4E0D\u4F1A\u53D1\u9001\u5230\u4ED8\u8D39\u8F6C\u5199 API\u3002",
+  modelReady: "\u6A21\u578B\u548C\u5F15\u64CE\u5DF2\u5C31\u7EEA\u3002",
+  existing: "\u627E\u5230\u73B0\u6709\u6A21\u578B\uFF1B\u65E0\u9700\u4E0B\u8F7D\u3002",
+  managed: "\u6A21\u578B\u6587\u4EF6\u7531\u6240\u6709\u9009\u4E2D\u7684 bot \u5171\u4EAB\u3002",
+  downloadHint: "\u4ECE Hugging Face \u7684 whisper.cpp \u4E0B\u8F7D\u3001\u9A8C\u8BC1\u5E76\u51C6\u5907\u3002\u5173\u95ED\u6B64\u9875\u9762\u4E0D\u4F1A\u53D6\u6D88\u4E0B\u8F7D\u3002",
+  downloading: "\u6B63\u5728\u4E0B\u8F7D",
+  verifying: "\u6B63\u5728\u9A8C\u8BC1\u6587\u4EF6",
+  preparing: "\u6B63\u5728\u51C6\u5907\u6A21\u578B",
+  cancelDownload: "\u53D6\u6D88\u4E0B\u8F7D / \u51C6\u5907",
+  downloadFailed: "\u4E0B\u8F7D\u5931\u8D25\u3002\u8BF7\u68C0\u67E5\u8FDE\u63A5\u540E\u91CD\u8BD5\u3002\u4E4B\u524D\u7684\u9009\u9879\u5DF2\u4FDD\u5B58\u3002",
+  downloadInterrupted: "\u51C6\u5907\u88AB\u4E2D\u65AD\u3002\u8BF7\u4ECE\u5934\u91CD\u8BD5\u3002",
+  downloadCancelled: "\u51C6\u5907\u5DF2\u53D6\u6D88\u3002\u51C6\u5907\u597D\u540E\u53EF\u968F\u65F6\u91CD\u8BD5\u3002",
+  diskSpace: "\u78C1\u76D8\u7A7A\u95F4\u4E0D\u8DB3\u3002\u8BF7\u6E05\u7406\u7A7A\u95F4\u540E\u91CD\u8BD5\u3002",
+  modelIntegrity: "\u6587\u4EF6\u672A\u901A\u8FC7\u9A8C\u8BC1\u3002\u8BF7\u91CD\u65B0\u4E0B\u8F7D\u3002",
+  filePermission: "\u65E0\u6CD5\u5199\u5165\u6A21\u578B\u7F13\u5B58\u3002\u8BF7\u68C0\u67E5\u6587\u4EF6\u5939\u6743\u9650\u3002",
+  engineMissing: "\u5185\u7F6E\u5F15\u64CE\u7F3A\u5931\u6216\u635F\u574F\u3002\u8BF7\u91CD\u65B0\u5B89\u88C5 Hermes Live\u3002",
+  modelStartFailed: "\u6A21\u578B\u65E0\u6CD5\u542F\u52A8\u3002\u8BF7\u68C0\u67E5\u7CFB\u7EDF\u8D44\u6E90\u540E\u91CD\u8BD5\u3002",
+  modelMissing: "\u8BF7\u5148\u51C6\u5907\u672C\u5730\u6A21\u578B\u3002",
+  unsupportedPlatform: "\u540D\u79F0\u547C\u53EB\u76EE\u524D\u4EC5\u652F\u6301 Apple Silicon macOS\u3002",
+  legacyMissing: "\u65E7\u7684\u624B\u52A8\u914D\u7F6E\u8DEF\u5F84\u4E0D\u53EF\u7528\u3002\u8BF7\u51C6\u5907\u5185\u7F6E\u6A21\u578B\u5E76\u4FDD\u5B58\u9EA6\u514B\u98CE\u4EE5\u8FC1\u79FB\u3002",
+  audioHint: "\u5524\u9192\u8BC6\u522B\u548C\u901A\u8BDD\u8BF7\u4F7F\u7528\u540C\u4E00\u7269\u7406\u9EA6\u514B\u98CE\u3002\u6D4B\u8BD5\u4E0D\u4F1A\u4FDD\u5B58\u97F3\u9891\u3002",
+  grantMic: "\u5141\u8BB8\u9EA6\u514B\u98CE\u5E76\u5217\u51FA\u8BBE\u5907",
+  saveMic: "\u4F7F\u7528\u6B64\u9EA6\u514B\u98CE",
+  testMic: "\u68C0\u67E5\u9EA6\u514B\u98CE\u8F93\u5165",
+  micGood: "\u5DF2\u68C0\u6D4B\u5230\u8F93\u5165\u3002\u73B0\u5728\u6D4B\u8BD5\u5524\u9192\u77ED\u8BED\u3002",
+  silent: "\u5C1A\u672A\u68C0\u6D4B\u5230\u8BED\u97F3\u3002\u8BF7\u5728\u6240\u9009\u9EA6\u514B\u98CE\u9644\u8FD1\u8BF4\u8BDD\u3002",
+  microphoneBusy: "\u53E6\u4E00\u4E2A\u901A\u8BDD\u6216\u7A97\u53E3\u6B63\u5728\u5360\u7528\u9EA6\u514B\u98CE\u3002\u7ED3\u675F\u5176\u6D4B\u8BD5\u6216\u901A\u8BDD\u540E\u91CD\u8BD5\u3002",
+  microphoneFailed: "\u65E0\u6CD5\u6253\u5F00\u5524\u9192\u9EA6\u514B\u98CE\u3002\u8BF7\u68C0\u67E5 macOS \u4E0A Hermes \u53CA\u5176\u540E\u7AEF\u7684\u9EA6\u514B\u98CE\u6743\u9650\u540E\u91CD\u8BD5\u3002",
+  audioDependencies: "\u7F3A\u5C11\u97F3\u9891\u652F\u6301\u3002\u8BF7\u5E26\u58F0\u660E\u7684\u4F9D\u8D56\u542F\u7528/\u91CD\u65B0\u5B89\u88C5\u63D2\u4EF6\uFF0C\u7136\u540E\u91CD\u542F\u540E\u7AEF\u3002",
+  audioDevices: "\u6240\u9009\u9EA6\u514B\u98CE\u7F3A\u5931\u6216\u6709\u6B67\u4E49\u3002\u8BF7\u5237\u65B0\u5E76\u9009\u62E9\u5176\u4ED6\u8BBE\u5907\u3002",
+  permission: "\u6253\u5F00\u9EA6\u514B\u98CE\u6743\u9650\u8BBE\u7F6E",
+  cue: "\u64AD\u653E\u786E\u8BA4\u97F3",
+  cueVolume: "\u786E\u8BA4\u97F3\u97F3\u91CF\uFF080 = \u5173\u95ED\uFF09",
+  testWake: "\u6D4B\u8BD5\u5524\u9192\u77ED\u8BED",
+  testHint: "\u6B64\u6D4B\u8BD5\u4EC5\u8BC6\u522B\u540D\u5B57\uFF0C\u7EDD\u4E0D\u4F1A\u53D1\u8D77\u4E91\u7AEF\u901A\u8BDD\u3002",
+  recognized: "\u8BC6\u522B\u5230\u7684 bot",
+  notMatched: "\u5DF2\u63A5\u6536\u5230\u8BED\u97F3\uFF0C\u4F46\u672A\u5339\u914D\u5524\u9192\u77ED\u8BED\u3002\u8BF7\u91CD\u8BD5\u6216\u7F16\u8F91\u522B\u540D\u3002",
+  stopTest: "\u505C\u6B62\u6D4B\u8BD5",
+  testExpired: "\u6D4B\u8BD5\u5DF2\u7ED3\u675F\u3002\u51C6\u5907\u597D\u540E\u8BF7\u91CD\u8BD5\u3002",
+  trial: "\u5F00\u59CB\u8BD5\u901A\u8BDD",
+  trialHint: "\u542C\u5B8C\u95EE\u5019\u540E\uFF0C\u8BF4\u201CBye\u201D\u548C bot \u540D\u5B57\u7ED3\u675F\u3002\u60A8\u8BED\u97F3\u8D26\u6237\u7684\u4F7F\u7528\u9650\u5236\u9002\u7528\u3002",
+  endCall: "\u7ED3\u675F\u901A\u8BDD",
+  unverified: "\u901A\u8BDD\u5C1A\u672A\u9A8C\u8BC1",
+  verified: "\u8FDE\u63A5\u548C\u7ED3\u675F\u5DF2\u9A8C\u8BC1",
+  begin: "\u5F00\u59CB\u8046\u542C",
+  standby: "\u6B63\u5728\u7B49\u5F85\u60A8\u7684 bot \u540D\u5B57",
+  resumeHint: "Hermes \u5FC5\u987B\u4FDD\u6301\u6253\u5F00\u3002\u6B64\u529F\u80FD\u4E0D\u4F1A\u5524\u9192\u7761\u7720\u4E2D\u7684 Mac\uFF0C\u4E5F\u4E0D\u4F1A\u542F\u52A8\u5DF2\u5173\u95ED\u7684\u5E94\u7528\u3002",
+  autoStart: "\u4E0B\u6B21 Hermes \u6253\u5F00\u65F6\u5F00\u59CB\u8046\u542C",
+  setupSaved: "\u8BBE\u7F6E\u5DF2\u4FDD\u5B58\u3002\u9EA6\u514B\u98CE\u5C1A\u672A\u81EA\u52A8\u542F\u52A8\u3002",
+  callSettings: "\u6253\u5F00\u901A\u8BDD\u8BBE\u7F6E",
+  busy: "\u8BF7\u5148\u5B8C\u6210\u5F53\u524D\u901A\u8BDD\u6216\u4EFB\u52A1\u518D\u6D4B\u8BD5\u3002",
+  readyHint: "\u5DF2\u51C6\u5907\u7684\u9879\u4F1A\u88AB\u590D\u7528\u3002\u53EA\u9700\u91CD\u65B0\u68C0\u67E5\u53D1\u751F\u53D8\u5316\u7684\u90E8\u5206\u3002",
+  newBots: "\u53EF\u5728\u201C\u9009\u62E9 bot\u201D\u4E2D\u9009\u62E9\u65B0 bot\u3002"
+}, catalogs2 = { en: en2, ko, zh };
+function setupCopy(locale) {
+  let base = locale.toLowerCase(), table = catalogs2[base] ?? (base.startsWith("ko") ? ko : catalogs2.en);
+  return (key) => table[key] ?? en2[key];
+}
 function setupError(locale, value) {
   let match = String(value).match(/HL_SETUP:(\w+)/)?.[1];
-  return match && match in text ? setupCopy(locale)(match) : null;
+  return match && match in en2 ? setupCopy(locale)(match) : null;
 }
 
 // src/setup-state.ts
@@ -2707,9 +2963,9 @@ function pcm16(samples) {
   return btoa(s);
 }
 function decodePCM(data) {
-  let text2 = atob(data);
-  if (text2.length % 2) throw new Error("HL_ERROR:errProtocol");
-  let bytes = Uint8Array.from(text2, (c) => c.charCodeAt(0)), view = new DataView(bytes.buffer), out = new Float32Array(bytes.length / 2);
+  let text = atob(data);
+  if (text.length % 2) throw new Error("HL_ERROR:errProtocol");
+  let bytes = Uint8Array.from(text, (c) => c.charCodeAt(0)), view = new DataView(bytes.buffer), out = new Float32Array(bytes.length / 2);
   for (let i = 0; i < out.length; i++) out[i] = view.getInt16(i * 2, !0) / 32768;
   return out;
 }
@@ -3464,12 +3720,12 @@ function AuthSettings({ provider, selected, backend, connection, profile, active
 
 // dashboard/wake-phrase.mjs
 var normalize = (value) => value.normalize("NFKC").toLowerCase().replace(/[\s,，.!。！]/gu, "");
-function matchesWakePhrase(text2, phrase) {
-  let value = normalize(text2), command = normalize(phrase);
+function matchesWakePhrase(text, phrase) {
+  let value = normalize(text), command = normalize(phrase);
   return !!(value && command) && value.length % command.length === 0 && command.repeat(value.length / command.length) === value;
 }
-function matchWakeTarget(text2, targets) {
-  let ids = new Set(targets.filter((t) => t.phrases.some((p) => matchesWakePhrase(text2, p))).map((t) => t.target));
+function matchWakeTarget(text, targets) {
+  let ids = new Set(targets.filter((t) => t.phrases.some((p) => matchesWakePhrase(text, p))).map((t) => t.target));
   return ids.size === 1 ? [...ids][0] : null;
 }
 
@@ -3596,8 +3852,8 @@ function geminiUsage(m) {
   return { input: i, output: o, inputAudio: count(m.cachedContentTokenCount) > 0 ? 0 : input.AUDIO, inputText: count(m.cachedContentTokenCount) > 0 ? 0 : input.TEXT, outputAudio: output.AUDIO, outputText: output.TEXT, complete: input.AUDIO + input.TEXT === i && output.AUDIO + output.TEXT === o && count(m.cachedContentTokenCount) === 0 && count(m.toolUsePromptTokenCount) === 0 && count(m.thoughtsTokenCount) === 0 && i + o > 0 };
 }
 function geminiCost(model, u) {
-  let text2 = model === "gemini-2.5-flash-native-audio-latest" ? [0.5, 2] : ["gemini-3.8-live", "gemini-3.1-flash-live-preview"].includes(model) ? [0.75, 4.5] : null;
-  return text2 ? (u.inputText * text2[0] + u.inputAudio * 3 + u.outputText * text2[1] + u.outputAudio * 12) / 1e6 : null;
+  let text = model === "gemini-2.5-flash-native-audio-latest" ? [0.5, 2] : ["gemini-3.8-live", "gemini-3.1-flash-live-preview"].includes(model) ? [0.75, 4.5] : null;
+  return text ? (u.inputText * text[0] + u.inputAudio * 3 + u.outputText * text[1] + u.outputAudio * 12) / 1e6 : null;
 }
 var emptyTotals = () => ({ calls: 0, durationMs: 0, audioMs: 0, input: 0, output: 0, usd: 0, unpriced: 0 }), emptyUsage = () => ({ since: Date.now(), records: [], archived: { gemini: emptyTotals(), grok: emptyTotals(), codex: emptyTotals(), qwen: emptyTotals(), moss: emptyTotals() } });
 function add(total, r) {
@@ -3774,10 +4030,10 @@ function seedHistory(rows) {
   let out = [], budget = 6e3;
   for (let row of [...rows].reverse()) {
     if (row.hidden || row.display_kind === "hidden" || !["user", "assistant"].includes(row.role)) continue;
-    let text2 = (row.text ?? "").replace(/\s+/g, " ").trim().slice(0, 1200);
-    if (text2) {
-      if (out.length >= 24 || text2.length > budget) break;
-      budget -= text2.length, out.unshift({ role: row.role, text: text2 });
+    let text = (row.text ?? "").replace(/\s+/g, " ").trim().slice(0, 1200);
+    if (text) {
+      if (out.length >= 24 || text.length > budget) break;
+      budget -= text.length, out.unshift({ role: row.role, text });
     }
   }
   return out;
@@ -3797,15 +4053,15 @@ function spokenDelegation(request, fragments, now = Date.now()) {
 `).slice(-6e3);
   return { prompt: prompt.slice(0, 16e3), context };
 }
-function draftVoicePrompt(text2, context) {
-  return `${text2}
+function draftVoicePrompt(text, context) {
+  return `${text}
 
 [Live voice context \u2014 conversation history follows]
 ${context}
 [/Live voice context]`;
 }
-function voiceSubmission(session, text2, context, submissionId) {
-  return { session_id: session, submission_id: submissionId, text: text2, surface: "voice-live", voice_context: context.slice(-6e3), queued: !0 };
+function voiceSubmission(session, text, context, submissionId) {
+  return { session_id: session, submission_id: submissionId, text, surface: "voice-live", voice_context: context.slice(-6e3), queued: !0 };
 }
 async function submitVoiceTurn(request, params) {
   try {
@@ -3916,7 +4172,7 @@ function legacyMailbox(resolveLocal) {
         let result = await send({ op: "read", path });
         return result.ok && typeof result.text == "string" ? { ok: !0, text: result.text } : { ok: !1, error: "unavailable" };
       },
-      writeText: (_folder, path, text2, options) => send({ op: "write", path, text: text2, exclusive: !!options?.exclusive })
+      writeText: (_folder, path, text, options) => send({ op: "write", path, text, exclusive: !!options?.exclusive })
     },
     async pair(file) {
       let imported = await parseGrant(file), local = imported.url ?? localMailboxUrl(await resolveLocal());
@@ -3930,28 +4186,28 @@ function legacyMailbox(resolveLocal) {
 import { useState as useState7 } from "react";
 import { Button as Button7 } from "@hermes/plugin-sdk";
 import { jsx as jsx8, jsxs as jsxs8 } from "react/jsx-runtime";
-function SwitchboardPairing({ korean, local, prepare, pair }) {
-  let [filePath, setPath] = useState7(""), [note, setNote] = useState7(""), failed = () => setNote(korean ? "\uC5F0\uACB0\uD560 \uC218 \uC5C6\uC2B5\uB2C8\uB2E4. \uC774 \uAE30\uAE30\uC758 \uAE30\uBCF8 \uD504\uB85C\uD544\uC5D0\uC11C \uD398\uC5B4\uB9C1 \uD30C\uC77C\uC744 \uB2E4\uC2DC \uC900\uBE44\uD558\uC138\uC694." : "Could not pair. Prepare the file from this device\u2019s default profile and try again.");
+function SwitchboardPairing({ local, prepare, pair }) {
+  let { t } = useLiveI18n(), [filePath, setPath] = useState7(""), [note, setNote] = useState7(""), failed = () => setNote(t("sbFailed"));
   return /* @__PURE__ */ jsxs8("section", { children: [
-    /* @__PURE__ */ jsx8("h3", { children: "Switchboard" }),
-    /* @__PURE__ */ jsx8("p", { children: korean ? "\uC774 Desktop\uC5D0\uC11C \uC678\uBD80 \uD0A4\uB85C \uC6D0\uACA9 \uB300\uD654\uC640 \uD1B5\uD654\uB97C \uC81C\uC5B4\uD558\uB824\uBA74 \uB85C\uCEEC \uD30C\uC77C\uC744 \uD55C \uBC88 \uC5F0\uACB0\uD558\uC138\uC694." : "To control remote chats and calls from external keys on this Desktop, pair the local file once." }),
+    /* @__PURE__ */ jsx8("h3", { children: t("sbTitle") }),
+    /* @__PURE__ */ jsx8("p", { children: t("sbIntro") }),
     /* @__PURE__ */ jsx8(Button7, { disabled: !local, onClick: async () => {
       try {
         setPath((await prepare()).file), setNote("");
       } catch {
         failed();
       }
-    }, children: korean ? "\uD398\uC5B4\uB9C1 \uD30C\uC77C \uC900\uBE44" : "Prepare pairing file" }),
-    !local && /* @__PURE__ */ jsx8("p", { children: korean ? "\uD30C\uC77C\uC740 \uC774 \uAE30\uAE30\uC758 \uAE30\uBCF8 \uD504\uB85C\uD544\uC5D0\uC11C \uC900\uBE44\uD560 \uC218 \uC788\uC2B5\uB2C8\uB2E4. \uB3C5\uB9BD \uCEE4\uB125\uD130\uB97C \uC2E4\uD589\uD588\uB2E4\uBA74 \uD130\uBBF8\uB110\uC5D0 \uD45C\uC2DC\uB41C \uD398\uC5B4\uB9C1 \uD30C\uC77C\uC744 \uC120\uD0DD\uD558\uC138\uC694." : "Prepare a file from this device\u2019s default profile, or select the file printed by your local foreground connector." }),
+    }, children: t("sbPrepare") }),
+    !local && /* @__PURE__ */ jsx8("p", { children: t("sbPrepareHint") }),
     filePath && /* @__PURE__ */ jsx8("p", { children: /* @__PURE__ */ jsx8("code", { children: filePath }) }),
     /* @__PURE__ */ jsxs8("label", { children: [
-      korean ? "\uB85C\uCEEC \uD398\uC5B4\uB9C1 \uD30C\uC77C \uC120\uD0DD" : "Select local pairing file",
+      t("sbSelectFile"),
       " ",
       /* @__PURE__ */ jsx8("input", { type: "file", accept: ".key", onChange: async (event) => {
         let file = event.currentTarget.files?.[0];
         if (event.currentTarget.value = "", !!file)
           try {
-            await pair(file), setNote(korean ? "\uC774 Desktop\uC744 \uC5F0\uACB0\uD588\uC2B5\uB2C8\uB2E4." : "This Desktop is paired.");
+            await pair(file), setNote(t("sbPaired"));
           } catch {
             failed();
           }
@@ -4337,8 +4593,8 @@ var WakeConfirmation = class {
     let now = this.now();
     (!frame || now - this.lastPcm > 600) && (this.reset("capture_gap"), !frame) || (this.lastPcm = now, this.gate.feed(frame, now));
   }
-  delta(text2) {
-    if (!(!text2 || !this.segment) && (this.pending && (this.pending.abort(), this.pending = null, this.attempt = !1, ++this.generation, this.deps.trace("continued_speech", { length: this.text.length }), this.deps.state("")), this.lastDelta = this.now(), this.text += text2, this.text.length > 128)) {
+  delta(text) {
+    if (!(!text || !this.segment) && (this.pending && (this.pending.abort(), this.pending = null, this.attempt = !1, ++this.generation, this.deps.trace("continued_speech", { length: this.text.length }), this.deps.state("")), this.lastDelta = this.now(), this.text += text, this.text.length > 128)) {
       this.clear("too_long");
       return;
     }
@@ -4356,8 +4612,8 @@ var WakeConfirmation = class {
     if (this.pending || this.attempt || !this.utterance || now - this.lastDelta < 350 || now - this.lastPcm > 400) return;
     let target = this.deps.target(this.text);
     if (!target) return;
-    let generation = this.generation, segment = this.segment, text2 = this.text, candidateId = crypto.randomUUID(), abort = new AbortController();
-    this.pending = abort, this.pendingAt = now, this.attempt = !0, this.deps.state("checking"), this.deps.trace("confirming", { traceId: candidateId, target, length: text2.length });
+    let generation = this.generation, segment = this.segment, text = this.text, candidateId = crypto.randomUUID(), abort = new AbortController();
+    this.pending = abort, this.pendingAt = now, this.attempt = !0, this.deps.state("checking"), this.deps.trace("confirming", { traceId: candidateId, target, length: text.length });
     let request = { candidateId, target, pcm: this.utterance.pcm };
     this.deps.verify(request, abort.signal).then((result) => {
       if (abort.signal.aborted || generation !== this.generation || segment !== this.segment) return;
@@ -4367,7 +4623,7 @@ var WakeConfirmation = class {
         this.reset("stale_result");
         return;
       }
-      this.deps.trace(result.reason, { traceId: candidateId, target, elapsedMs: result.elapsedMs ?? 0, length: text2.length }), result.candidateId === candidateId && result.target === target && result.reason === "confirmed" ? (this.reset("consumed"), this.deps.commit(text2, candidateId)) : (this.utterance = null, this.deps.state(result.reason === "model_unavailable" ? "unavailable" : "retry"));
+      this.deps.trace(result.reason, { traceId: candidateId, target, elapsedMs: result.elapsedMs ?? 0, length: text.length }), result.candidateId === candidateId && result.target === target && result.reason === "confirmed" ? (this.reset("consumed"), this.deps.commit(text, candidateId)) : (this.utterance = null, this.deps.state(result.reason === "model_unavailable" ? "unavailable" : "retry"));
     }).catch(() => {
       abort.signal.aborted || generation !== this.generation || (this.pending = null, this.utterance = null, this.deps.trace("verification_failed", { traceId: candidateId, target }), this.deps.state("unavailable"));
     });
@@ -4375,9 +4631,9 @@ var WakeConfirmation = class {
 };
 
 // src/goodbye.ts
-var normalize2 = (value) => value.normalize("NFKC").trim().toLowerCase().replace(/[\s,，.!。！]/gu, ""), utterance = (text2) => normalize2(text2.replace(/^(?:(?:음|어|um|uh)[\s,.…]+)+/iu, "")), prefixes = ["bye", "by", "\uBC14\uC774", "\uBC14\uC77C", "\uD30C\uC77C"];
-function isGoodbye(text2, names2 = ["\uB8E8\uBBF8", "Lumi"]) {
-  let value = utterance(text2);
+var normalize2 = (value) => value.normalize("NFKC").trim().toLowerCase().replace(/[\s,，.!。！]/gu, ""), utterance = (text) => normalize2(text.replace(/^(?:(?:음|어|um|uh)[\s,.…]+)+/iu, "")), prefixes = ["bye", "by", "\uBC14\uC774", "\uBC14\uC77C", "\uD30C\uC77C"];
+function isGoodbye(text, names2 = ["\uB8E8\uBBF8", "Lumi"]) {
+  let value = utterance(text);
   return names2.some((name) => !!normalize2(name) && prefixes.some((prefix) => {
     let command = normalize2(prefix + name);
     return !!value && value.length % command.length === 0 && command.repeat(value.length / command.length) === value;
@@ -4388,9 +4644,9 @@ var GoodbyeDetector = class {
   reset() {
     this.prefixAt = null;
   }
-  accept(text2, names2, now = Date.now()) {
-    let value = utterance(text2), prior = this.prefixAt;
-    return this.reset(), isGoodbye(text2, names2) ? !0 : prefixes.includes(value) ? (this.prefixAt = now, !1) : prior !== null && now >= prior && now - prior <= 3e3 && !!value && names2.some((name) => normalize2(name) === value);
+  accept(text, names2, now = Date.now()) {
+    let value = utterance(text), prior = this.prefixAt;
+    return this.reset(), isGoodbye(text, names2) ? !0 : prefixes.includes(value) ? (this.prefixAt = now, !1) : prior !== null && now >= prior && now - prior <= 3e3 && !!value && names2.some((name) => normalize2(name) === value);
   }
 };
 
@@ -4400,9 +4656,9 @@ var CallController = class {
   callId = "";
   inputAt = 0;
   partialAt = 0;
-  trace(event, fields = {}, text2) {
+  trace(event, fields = {}, text) {
     try {
-      this.deps.diagnostic?.(event, { callId: this.callId, ...fields }, text2);
+      this.deps.diagnostic?.(event, { callId: this.callId, ...fields }, text);
     } catch {
     }
   }
@@ -4453,8 +4709,8 @@ var CallController = class {
         return;
       }
       if (this.deps.connected?.(config), this.trace("call.connected", { provider: selection.provider }), this.set({ status: "listening", startedAt: Date.now() }), selection.provider === "codex" && this.deps.fallbackWakeTarget && transport.verifyWake && audio.captureWake) {
-        let confirmation = new WakeConfirmation({ target: (text2) => this.snapshot.muted ? null : this.deps.fallbackWakeTarget?.(text2) ?? null, verify: (request, signal) => transport.verifyWake(request, signal), commit: (text2, candidateId) => {
-          current() && this.deps.voiceControl?.(text2, { callId: this.callId, turnId: candidateId, traceId: candidateId, source: "dual_confirmed" });
+        let confirmation = new WakeConfirmation({ target: (text) => this.snapshot.muted ? null : this.deps.fallbackWakeTarget?.(text) ?? null, verify: (request, signal) => transport.verifyWake(request, signal), commit: (text, candidateId) => {
+          current() && this.deps.voiceControl?.(text, { callId: this.callId, turnId: candidateId, traceId: candidateId, source: "dual_confirmed" });
         }, trace: (reason, fields) => this.trace("command.fallback", { reason, ...fields, source: "local" }), state: (wakeCheck) => {
           current() && this.set({ wakeCheck });
         } });
@@ -4581,9 +4837,9 @@ function decodeCodexEvent(message) {
   if (message.type === "delegation.created") {
     let item = message.item;
     if (typeof item?.id != "string" || item.target !== "client") return [];
-    let text2 = (Array.isArray(item.content) ? item.content : []).filter((c) => c.type === "input_text" && typeof c.text == "string").map((c) => c.text).join(`
+    let text = (Array.isArray(item.content) ? item.content : []).filter((c) => c.type === "input_text" && typeof c.text == "string").map((c) => c.text).join(`
 `);
-    return [{ type: "tool", id: item.id, name: "ask_hermes", request: text2 }];
+    return [{ type: "tool", id: item.id, name: "ask_hermes", request: text }];
   }
   return message.type === "delegation.cancelled" && typeof message.delegation_item_id == "string" ? [{ type: "cancelTools", ids: [message.delegation_item_id] }] : message.type === "turn.done" ? message.turn?.role === "user" && typeof message.turn.transcript == "string" ? [{ type: "userTurnEnd", text: message.turn.transcript, ...typeof message.turn.id == "string" ? { id: message.turn.id } : {} }] : [{ type: "turnEnd" }] : [];
 }
@@ -5238,17 +5494,17 @@ var HermesBridge = class {
   constructor(deps) {
     this.deps = deps;
   }
-  async run(text2, signal, context = "") {
-    if (text2 = text2.trim(), !text2) throw new Error("HL_ERROR:errRequest");
+  async run(text, signal, context = "") {
+    if (text = text.trim(), !text) throw new Error("HL_ERROR:errRequest");
     if (this.running || this.deps.busy(this.deps.current().session)) throw new Error("HL_ERROR:errBusy");
     this.running = !0;
     let owner = { ...this.deps.current() };
     try {
       let before = owner.session ? await this.deps.history(owner) : [], ids = new Set(before.map((x) => x.row_id));
       if (signal.aborted || !sameScope(owner, this.deps.current())) throw new Error("HL_ERROR:errScope");
-      let submitted = await this.deps.submit(owner.session, text2, context, signal);
+      let submitted = await this.deps.submit(owner.session, text, context, signal);
       if (!submitted) throw new Error("HL_ERROR:errBackend");
-      typeof submitted == "string" && (text2 = submitted);
+      typeof submitted == "string" && (text = submitted);
       let deadline = Date.now() + 18e4, userRow;
       for (; Date.now() < deadline; ) {
         await pause(signal);
@@ -5257,7 +5513,7 @@ var HermesBridge = class {
         if (!owner.session) continue;
         let rows = await this.deps.history(owner);
         if (signal.aborted || !sameScope(owner, this.deps.current())) throw new Error("HL_ERROR:errScope");
-        if (userRow === void 0 && (userRow = rows.find((x) => x.role === "user" && x.text === text2 && x.row_id !== void 0 && !ids.has(x.row_id))?.row_id), userRow !== void 0 && !this.deps.busy(owner.session)) {
+        if (userRow === void 0 && (userRow = rows.find((x) => x.role === "user" && x.text === text && x.row_id !== void 0 && !ids.has(x.row_id))?.row_id), userRow !== void 0 && !this.deps.busy(owner.session)) {
           let result = resultAfter(rows, userRow);
           if (result) return result;
         }
@@ -5313,7 +5569,7 @@ var plugin_default = {
   id: "hermes-live",
   name: "Hermes Live",
   version: "0.14.0",
-  description: "Gemini \xB7 Grok \xB7 Qwen \xB7 Codex subscription live calls",
+  description: "Gemini \xB7 Grok \xB7 Qwen \xB7 MOSS \xB7 Codex subscription live calls",
   defaultEnabled: !0,
   register(ctx) {
     ctx.i18n.register(bundles);
@@ -5326,31 +5582,31 @@ var plugin_default = {
         if (!route || route.connectionId !== scope.connection || route.profile !== scope.profile) throw new Error("HL_ERROR:errScope");
         return (await host3.requestProfile(route, "session.history", historyParams(scope.session))).messages;
       },
-      submit: async (session, text2, voiceContext, signal) => {
+      submit: async (session, text, voiceContext, signal) => {
         let owner = currentScope();
         if (!route || route.connectionId !== owner.connection || route.profile !== owner.profile || session !== owner.session) throw new Error("HL_ERROR:errScope");
         if (!session) {
-          let prompt = draftVoicePrompt(text2, voiceContext);
+          let prompt = draftVoicePrompt(text, voiceContext);
           return host3.composer.submit(null, prompt) ? prompt : !1;
         }
         let destination = route;
         return await submitVoiceTurn((fields) => {
           if (signal.aborted || route !== destination || !sameScope(owner, currentScope()) || !apiScopeMatches(owner)) throw new Error("HL_ERROR:errScope");
           return host3.requestProfile(destination, "prompt.submit", fields);
-        }, voiceSubmission(session, text2, voiceContext, crypto.randomUUID())), !0;
+        }, voiceSubmission(session, text, voiceContext, crypto.randomUUID())), !0;
       },
       adopt: (scope) => {
         allowSessionAdopt && (callOwner = scope);
       }
     }), controller = new CallController({
-      diagnostic: diagnostics ? (event, fields, text2) => diagnostics.event(event, fields, text2) : void 0,
+      diagnostic: diagnostics ? (event, fields, text) => diagnostics.event(event, fields, text) : void 0,
       goodbye: () => wakeCall,
       goodbyeNames: () => wakeNames,
-      voiceControl: (text2, context = {}) => {
+      voiceControl: (text, context = {}) => {
         let record = (reason, target2 = "") => diagnostics?.event("command.wake", { ...context, reason, target: target2, enabled: wake.enabled });
         if (!wake.enabled || callOwner?.connection !== "local")
           return record("disabled"), !1;
-        let target = matchWakeTarget(text2, wake.config?.targets ?? []);
+        let target = matchWakeTarget(text, wake.config?.targets ?? []);
         if (!target)
           return record(wake.config?.targets?.length ? "no_match" : "no_targets"), !1;
         if (target === callOwner?.profile)
@@ -5365,11 +5621,11 @@ var plugin_default = {
           }
         }, context), !0;
       },
-      fallbackWakeTarget: (text2) => {
-        let target = wake.enabled && matchWakeTarget(text2, wake.config?.targets ?? []);
+      fallbackWakeTarget: (text) => {
+        let target = wake.enabled && matchWakeTarget(text, wake.config?.targets ?? []);
         return target && callOwner && callOwner.connection === "local" && target !== callOwner.profile && apiScopeMatches(callOwner) && sameScope(callOwner, currentScope()) ? target : null;
       },
-      isVoiceControl: (text2) => !!(callOwner?.connection === "local" && wake.enabled && matchWakeTarget(text2, wake.config?.targets ?? [])),
+      isVoiceControl: (text) => !!(callOwner?.connection === "local" && wake.enabled && matchWakeTarget(text, wake.config?.targets ?? [])),
       prepare: async (signal, selection) => {
         if (await wake?.suspend(), signal.aborted) return;
         let owner = callOwner && { ...callOwner };
@@ -5422,10 +5678,10 @@ var plugin_default = {
           return ctx.rest(path, { method: "POST", body, timeoutMs });
         }, emit);
       },
-      delegate: async (text2, signal, voiceContext) => {
+      delegate: async (text, signal, voiceContext) => {
         allowSessionAdopt = !0;
         try {
-          return await bridge.run(text2, signal, voiceContext);
+          return await bridge.run(text, signal, voiceContext);
         } finally {
           allowSessionAdopt = !1;
         }
@@ -5708,7 +5964,7 @@ var plugin_default = {
       return useSyncExternalStore2((fn) => (listeners.add(fn), () => listeners.delete(fn)), () => `${voiceMode.paused}:${voiceMode.busy}`), /* @__PURE__ */ jsxs9(Fragment3, { children: [
         /* @__PURE__ */ jsxs9("div", { style: { maxWidth: 760, margin: "0 auto", padding: "16px 16px 0" }, children: [
           /* @__PURE__ */ jsx9(VoiceModeControls, {}),
-          showPairing && /* @__PURE__ */ jsx9(SwitchboardPairing, { korean: locale.startsWith("ko"), local: isLocal() && profile === "default", prepare: () => ctx.rest("/control-mailbox/prepare", { method: "POST" }), pair: (file) => mailbox.pair(file) })
+          showPairing && /* @__PURE__ */ jsx9(SwitchboardPairing, { local: isLocal() && profile === "default", prepare: () => ctx.rest("/control-mailbox/prepare", { method: "POST" }), pair: (file) => mailbox.pair(file) })
         ] }),
         !1,
         /* @__PURE__ */ jsx9(
