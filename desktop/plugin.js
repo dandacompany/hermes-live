@@ -130,6 +130,7 @@ var en = {
   tokens: "Reported tokens: input {0} \xB7 output {1}",
   estimated: "Estimated total cost {0}",
   unpriced: " + unpriced usage",
+  mossHint: "MOSS Live calls are not priced here. Duration and audio time are reported; check the MOSS platform for billing.",
   geminiHint: "Standard paid rates \xD7 reported tokens. Free allowances, discounts, taxes, Hermes tasks, and tokens without a reliable cost breakdown are excluded.",
   perMillion: "Per 1M tokens",
   audioRates: "Audio input {0} / output {1}",
@@ -360,7 +361,8 @@ var translations_default = {
     sbPrepareHint: "\uD30C\uC77C\uC740 \uC774 \uAE30\uAE30\uC758 \uAE30\uBCF8 \uD504\uB85C\uD544\uC5D0\uC11C \uC900\uBE44\uD560 \uC218 \uC788\uC2B5\uB2C8\uB2E4. \uB3C5\uB9BD \uCEE4\uB125\uD130\uB97C \uC2E4\uD589\uD588\uB2E4\uBA74 \uD130\uBBF8\uB110\uC5D0 \uD45C\uC2DC\uB41C \uD398\uC5B4\uB9C1 \uD30C\uC77C\uC744 \uC120\uD0DD\uD558\uC138\uC694.",
     sbSelectFile: "\uB85C\uCEEC \uD398\uC5B4\uB9C1 \uD30C\uC77C \uC120\uD0DD",
     sbPaired: "\uC774 Desktop\uC744 \uC5F0\uACB0\uD588\uC2B5\uB2C8\uB2E4.",
-    sbFailed: "\uC5F0\uACB0\uD560 \uC218 \uC5C6\uC2B5\uB2C8\uB2E4. \uC774 \uAE30\uAE30\uC758 \uAE30\uBCF8 \uD504\uB85C\uD544\uC5D0\uC11C \uD398\uC5B4\uB9C1 \uD30C\uC77C\uC744 \uB2E4\uC2DC \uC900\uBE44\uD558\uC138\uC694."
+    sbFailed: "\uC5F0\uACB0\uD560 \uC218 \uC5C6\uC2B5\uB2C8\uB2E4. \uC774 \uAE30\uAE30\uC758 \uAE30\uBCF8 \uD504\uB85C\uD544\uC5D0\uC11C \uD398\uC5B4\uB9C1 \uD30C\uC77C\uC744 \uB2E4\uC2DC \uC900\uBE44\uD558\uC138\uC694.",
+    mossHint: "MOSS Live \uD1B5\uD654\uB294 \uC5EC\uAE30\uC11C \uAC00\uACA9\uC774 \uB9E4\uACA8\uC9C0\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4. \uD1B5\uD654 \uC2DC\uAC04\uACFC \uC624\uB514\uC624 \uC2DC\uAC04\uC774 \uD45C\uC2DC\uB429\uB2C8\uB2E4. \uC694\uAE08\uC740 MOSS \uD50C\uB7AB\uD3FC\uC5D0\uC11C \uD655\uC778\uD558\uC138\uC694."
   },
   ja: {
     call: "\u901A\u8A71",
@@ -492,7 +494,8 @@ var translations_default = {
     errCodexCheck: "Codex \u306E\u30ED\u30B0\u30A4\u30F3\u3092\u78BA\u8A8D\u3067\u304D\u307E\u305B\u3093\u3002\u30D0\u30C3\u30AF\u30A8\u30F3\u30C9\u306E CLI \u3092\u78BA\u8A8D\u3057\u3066\u518D\u8A66\u884C\u3057\u3066\u304F\u3060\u3055\u3044\u3002",
     wakeConfirming: "\u547C\u3073\u51FA\u3057\u305F\u30DC\u30C3\u30C8\u3092\u78BA\u8A8D\u3057\u3066\u3044\u307E\u3059\u2026",
     wakeConfirmRetry: "\u547C\u3073\u51FA\u3057\u3092\u78BA\u8A8D\u3067\u304D\u307E\u305B\u3093\u3067\u3057\u305F\u3002\u30DC\u30C3\u30C8\u540D\u3092\u3082\u3046\u4E00\u5EA6\u547C\u3093\u3067\u304F\u3060\u3055\u3044\u3002",
-    wakeConfirmUnavailable: "\u30ED\u30FC\u30AB\u30EB\u78BA\u8A8D\u3092\u5229\u7528\u3067\u304D\u307E\u305B\u3093\u3002\u78BA\u5B9A\u3057\u305F\u6587\u5B57\u8D77\u3053\u3057\u306B\u3088\u308B\u64CD\u4F5C\u306F\u5F15\u304D\u7D9A\u304D\u4F7F\u3048\u307E\u3059\u3002"
+    wakeConfirmUnavailable: "\u30ED\u30FC\u30AB\u30EB\u78BA\u8A8D\u3092\u5229\u7528\u3067\u304D\u307E\u305B\u3093\u3002\u78BA\u5B9A\u3057\u305F\u6587\u5B57\u8D77\u3053\u3057\u306B\u3088\u308B\u64CD\u4F5C\u306F\u5F15\u304D\u7D9A\u304D\u4F7F\u3048\u307E\u3059\u3002",
+    mossHint: "MOSS Live \u306E\u901A\u8A71\u306F\u3053\u3053\u3067\u306F\u6599\u91D1\u304C\u8868\u793A\u3055\u308C\u307E\u305B\u3093\u3002\u901A\u8A71\u6642\u9593\u3068\u97F3\u58F0\u6642\u9593\u3092\u8868\u793A\u3057\u307E\u3059\u3002\u8ACB\u6C42\u306F MOSS \u30D7\u30E9\u30C3\u30C8\u30D5\u30A9\u30FC\u30E0\u3067\u78BA\u8A8D\u3057\u3066\u304F\u3060\u3055\u3044\u3002"
   },
   zh: {
     call: "\u901A\u8BDD",
@@ -625,22 +628,22 @@ var translations_default = {
     wakeConfirming: "\u6B63\u5728\u786E\u8BA4\u547C\u53EB\u7684\u673A\u5668\u4EBA\u2026",
     wakeConfirmRetry: "\u672A\u80FD\u786E\u8BA4\u547C\u53EB\u3002\u8BF7\u518D\u8BF4\u4E00\u6B21\u673A\u5668\u4EBA\u540D\u79F0\u3002",
     wakeConfirmUnavailable: "\u672C\u5730\u786E\u8BA4\u4E0D\u53EF\u7528\u3002\u6700\u7EC8\u8F6C\u5199\u63A7\u5236\u4ECD\u7136\u6709\u6548\u3002",
-    errBotsView: "\u8BF7\u5148\u5728 Hermes Desktop \u4E2D\u542F\u7528 Bots\uFF0C\u624D\u80FD\u6253\u5F00\u88AB\u547C\u53EB\u7684 bot\u3002\u5982\u679C Bots \u89C6\u56FE\u4E0D\u53EF\u7528\uFF0C\u8BF7\u66F4\u65B0 Desktop\u3002",
+    errBotsView: "\u8BF7\u5148\u5728 Hermes Desktop \u4E2D\u542F\u7528 Bots\uFF0C\u624D\u80FD\u6253\u5F00\u88AB\u547C\u53EB\u7684\u673A\u5668\u4EBA\u3002\u5982\u679C Bots \u89C6\u56FE\u4E0D\u53EF\u7528\uFF0C\u8BF7\u66F4\u65B0 Desktop\u3002",
     wake: "\u5524\u9192",
-    wakeEmpty: "\u8BF7\u5728\u5524\u9192\u8BBE\u7F6E\u4E2D\u9009\u62E9\u4E00\u4E2A bot",
-    wakeDescription: "\u542F\u7528\u672C\u5730 bot \u540E\uFF0C\u8BF4\u201C\uD5E4\uC774\u201D\u52A0 bot \u540D\u5B57\u5373\u53EF\u547C\u53EB\u3002\u66F4\u6539\u5728\u4E0B\u6B21\u901A\u8BDD\u751F\u6548\u3002\u8BF4\u201CBye\u201D\u6216\u201C\uBC14\uC774\u201D\u52A0\u540D\u5B57\u7ED3\u675F\u3002",
+    wakeEmpty: "\u8BF7\u5728\u5524\u9192\u8BBE\u7F6E\u4E2D\u9009\u62E9\u4E00\u4E2A\u673A\u5668\u4EBA",
+    wakeDescription: "\u542F\u7528\u672C\u5730\u673A\u5668\u4EBA\u540E\uFF0C\u8BF4\u201C\uD5E4\uC774\u201D\u52A0\u673A\u5668\u4EBA\u540D\u5B57\u5373\u53EF\u547C\u53EB\u3002\u66F4\u6539\u5728\u4E0B\u6B21\u901A\u8BDD\u751F\u6548\u3002\u8BF4\u201CBye\u201D\u6216\u201C\uBC14\uC774\u201D\u52A0\u540D\u5B57\u7ED3\u675F\u3002",
     wakeLocalOnly: "\u540D\u79F0\u547C\u53EB\u4EC5\u5728\u6B64 Mac \u4E0A\u53EF\u7528\u3002",
     wakeAliases: "\u8BED\u97F3\u522B\u540D\uFF08\u6700\u591A 3 \u4E2A\uFF09",
     wakeAliasesFor: "{0} \u7684\u8BED\u97F3\u522B\u540D",
     wakeAliasesHint: "\u7528\u9017\u53F7\u5206\u9694\u591A\u4E2A\u522B\u540D",
     wakeExample: "\u8BF4\u201C\uD5E4\uC774 {0}\u201D",
-    wakeSetup: "\u8BF7\u5148\u4E3A\u6B64 bot \u542F\u7528 Hermes Live\u3002\u8FDE\u63A5\u65F6\u4F1A\u68C0\u67E5\u8BA2\u9605\u767B\u5F55\u3002",
-    wakeDuplicate: "\u6B64\u540D\u79F0\u4E0E\u53E6\u4E00\u4E2A\u5DF2\u542F\u7528\u7684 bot \u91CD\u53E0\u3002\u8BF7\u4FEE\u6539\u522B\u540D\u6216\u505C\u7528\u4E00\u4E2A bot\u3002",
-    wakeNameRequired: "\u8BF7\u8BBE\u7F6E bot \u663E\u793A\u540D\u79F0\u6216\u8BED\u97F3\u522B\u540D\u3002",
+    wakeSetup: "\u8BF7\u5148\u4E3A\u6B64\u673A\u5668\u4EBA\u542F\u7528 Hermes Live\u3002\u8FDE\u63A5\u65F6\u4F1A\u68C0\u67E5\u8BA2\u9605\u767B\u5F55\u3002",
+    wakeDuplicate: "\u6B64\u540D\u79F0\u4E0E\u53E6\u4E00\u4E2A\u5DF2\u542F\u7528\u7684\u673A\u5668\u4EBA\u91CD\u53E0\u3002\u8BF7\u4FEE\u6539\u522B\u540D\u6216\u505C\u7528\u4E00\u4E2A\u673A\u5668\u4EBA\u3002",
+    wakeNameRequired: "\u8BF7\u8BBE\u7F6E\u673A\u5668\u4EBA\u663E\u793A\u540D\u79F0\u6216\u8BED\u97F3\u522B\u540D\u3002",
     wakeSaved: "\u5DF2\u4FDD\u5B58\u3002\u66F4\u6539\u5728\u4E0B\u6B21\u901A\u8BDD\u751F\u6548\u3002",
-    wakeSave: "\u4FDD\u5B58 bot \u9009\u62E9",
-    errWakeChanged: "bot \u5217\u8868\u5DF2\u53D8\u5316\u3002\u8BF7\u5237\u65B0\u5E76\u91CD\u65B0\u5E94\u7528\u66F4\u6539\u3002",
-    errWakeRegistry: "\u8BF7\u68C0\u67E5\u522B\u540D\uFF08\u6700\u591A 3 \u4E2A\uFF09\u3001\u662F\u5426\u91CD\u540D\uFF0C\u4EE5\u53CA\u6BCF\u4E2A\u5DF2\u9009 bot \u7684\u51C6\u5907\u72B6\u6001\u3002",
+    wakeSave: "\u4FDD\u5B58\u673A\u5668\u4EBA\u9009\u62E9",
+    errWakeChanged: "\u673A\u5668\u4EBA\u5217\u8868\u5DF2\u53D8\u5316\u3002\u8BF7\u5237\u65B0\u5E76\u91CD\u65B0\u5E94\u7528\u66F4\u6539\u3002",
+    errWakeRegistry: "\u8BF7\u68C0\u67E5\u522B\u540D\uFF08\u6700\u591A 3 \u4E2A\uFF09\u3001\u662F\u5426\u91CD\u540D\uFF0C\u4EE5\u53CA\u6BCF\u4E2A\u5DF2\u9009\u673A\u5668\u4EBA\u7684\u51C6\u5907\u72B6\u6001\u3002",
     wakeToggle: "\u514D\u63D0\u547C\u53EB",
     wakeWarming: "\u6B63\u5728\u51C6\u5907\u672C\u5730\u8BED\u97F3\u8BC6\u522B\u2026",
     wakeHelp: "\u8BF4 {0} \u8FDB\u884C\u547C\u53EB\uFF1B\u8BF4\u544A\u522B\u8BED\u7ED3\u675F\u3002",
@@ -649,14 +652,15 @@ var translations_default = {
     wakeArmed: "\u6B63\u5728\u7B49\u5F85 {0}",
     wakeCalling: "\u8BED\u97F3\u901A\u8BDD\u4E2D",
     wakeRearming: "\u6B63\u5728\u8FD4\u56DE\u5F85\u673A",
-    wakeSuspended: "\u5F85\u673A\u4E0D\u53EF\u7528 \xB7 \u8BF7\u68C0\u67E5 profile\u3001\u9EA6\u514B\u98CE\u6216\u5176\u4ED6\u7A97\u53E3",
+    wakeSuspended: "\u5F85\u673A\u4E0D\u53EF\u7528 \xB7 \u8BF7\u68C0\u67E5\u914D\u7F6E\u6587\u4EF6\u3001\u9EA6\u514B\u98CE\u6216\u5176\u4ED6\u7A97\u53E3",
     sbTitle: "Switchboard",
     sbIntro: "\u8981\u5728\u6B64 Desktop \u4E0A\u7528\u5916\u90E8\u6309\u952E\u63A7\u5236\u8FDC\u7A0B\u5BF9\u8BDD\u548C\u901A\u8BDD\uFF0C\u8BF7\u5148\u914D\u5BF9\u4E00\u6B21\u672C\u5730\u6587\u4EF6\u3002",
     sbPrepare: "\u51C6\u5907\u914D\u5BF9\u6587\u4EF6",
-    sbPrepareHint: "\u53EF\u4ECE\u6B64\u8BBE\u5907\u7684\u9ED8\u8BA4 profile \u51C6\u5907\u6587\u4EF6\uFF0C\u6216\u9009\u62E9\u672C\u5730\u524D\u53F0\u8FDE\u63A5\u5668\u5728\u7EC8\u7AEF\u91CC\u6253\u5370\u7684\u914D\u5BF9\u6587\u4EF6\u3002",
+    sbPrepareHint: "\u53EF\u4ECE\u6B64\u8BBE\u5907\u7684\u9ED8\u8BA4\u914D\u7F6E\u6587\u4EF6\u51C6\u5907\u6587\u4EF6\uFF0C\u6216\u9009\u62E9\u672C\u5730\u524D\u53F0\u8FDE\u63A5\u5668\u5728\u7EC8\u7AEF\u91CC\u6253\u5370\u7684\u914D\u5BF9\u6587\u4EF6\u3002",
     sbSelectFile: "\u9009\u62E9\u672C\u5730\u914D\u5BF9\u6587\u4EF6",
     sbPaired: "\u6B64 Desktop \u5DF2\u914D\u5BF9\u3002",
-    sbFailed: "\u914D\u5BF9\u5931\u8D25\u3002\u8BF7\u4ECE\u6B64\u8BBE\u5907\u7684\u9ED8\u8BA4 profile \u91CD\u65B0\u51C6\u5907\u6587\u4EF6\u540E\u518D\u8BD5\u3002"
+    sbFailed: "\u914D\u5BF9\u5931\u8D25\u3002\u8BF7\u4ECE\u6B64\u8BBE\u5907\u7684\u9ED8\u8BA4\u914D\u7F6E\u6587\u4EF6\u91CD\u65B0\u51C6\u5907\u6587\u4EF6\u540E\u518D\u8BD5\u3002",
+    mossHint: "MOSS Live \u901A\u8BDD\u4E0D\u5728\u6B64\u8BA1\u4EF7\u3002\u8FD9\u91CC\u663E\u793A\u901A\u8BDD\u65F6\u957F\u548C\u97F3\u9891\u65F6\u957F\uFF1B\u8BA1\u8D39\u8BF7\u67E5\u770B MOSS \u5E73\u53F0\u3002"
   },
   "zh-hant": {
     call: "\u901A\u8A71",
@@ -788,7 +792,8 @@ var translations_default = {
     errCodexCheck: "\u7121\u6CD5\u6AA2\u67E5 Codex \u767B\u5165\u72C0\u614B\u3002\u8ACB\u6AA2\u67E5\u5F8C\u7AEF CLI \u5F8C\u91CD\u8A66\u3002",
     wakeConfirming: "\u6B63\u5728\u78BA\u8A8D\u547C\u53EB\u7684\u6A5F\u5668\u4EBA\u2026",
     wakeConfirmRetry: "\u672A\u80FD\u78BA\u8A8D\u547C\u53EB\u3002\u8ACB\u518D\u8AAA\u4E00\u6B21\u6A5F\u5668\u4EBA\u540D\u7A31\u3002",
-    wakeConfirmUnavailable: "\u672C\u6A5F\u78BA\u8A8D\u7121\u6CD5\u4F7F\u7528\u3002\u6700\u7D42\u8F49\u5BEB\u63A7\u5236\u4ECD\u7136\u6709\u6548\u3002"
+    wakeConfirmUnavailable: "\u672C\u6A5F\u78BA\u8A8D\u7121\u6CD5\u4F7F\u7528\u3002\u6700\u7D42\u8F49\u5BEB\u63A7\u5236\u4ECD\u7136\u6709\u6548\u3002",
+    mossHint: "MOSS Live \u901A\u8A71\u4E0D\u5728\u6B64\u8A08\u50F9\u3002\u9019\u88E1\u986F\u793A\u901A\u8A71\u6642\u9577\u8207\u97F3\u8A0A\u6642\u9577\uFF1B\u8A08\u8CBB\u8ACB\u67E5\u770B MOSS \u5E73\u53F0\u3002"
   },
   fr: {
     call: "Appel",
@@ -920,7 +925,8 @@ var translations_default = {
     errCodexCheck: "Impossible de v\xE9rifier la connexion Codex. V\xE9rifiez le CLI du backend et r\xE9essayez.",
     wakeConfirming: "Confirmation du bot demand\xE9\u2026",
     wakeConfirmRetry: "Appel non confirm\xE9. Veuillez redire le nom du bot.",
-    wakeConfirmUnavailable: "La confirmation locale est indisponible. Les commandes de la transcription finale restent actives."
+    wakeConfirmUnavailable: "La confirmation locale est indisponible. Les commandes de la transcription finale restent actives.",
+    mossHint: "MOSS Live calls are not priced here. Duration and audio time are reported; check the MOSS platform for billing."
   },
   de: {
     call: "Anruf",
@@ -1052,7 +1058,8 @@ var translations_default = {
     errCodexCheck: "Codex-Anmeldung konnte nicht gepr\xFCft werden. Backend-CLI pr\xFCfen und erneut versuchen.",
     wakeConfirming: "Angeforderten Bot best\xE4tigen\u2026",
     wakeConfirmRetry: "Aufruf nicht best\xE4tigt. Bitte den Bot-Namen erneut sagen.",
-    wakeConfirmUnavailable: "Lokale Best\xE4tigung nicht verf\xFCgbar. Die Steuerung \xFCber das endg\xFCltige Transkript bleibt aktiv."
+    wakeConfirmUnavailable: "Lokale Best\xE4tigung nicht verf\xFCgbar. Die Steuerung \xFCber das endg\xFCltige Transkript bleibt aktiv.",
+    mossHint: "MOSS Live calls are not priced here. Duration and audio time are reported; check the MOSS platform for billing."
   },
   es: {
     call: "Llamada",
@@ -1184,7 +1191,8 @@ var translations_default = {
     errCodexCheck: "No se pudo comprobar la sesi\xF3n de Codex. Revisa el CLI del backend e int\xE9ntalo de nuevo.",
     wakeConfirming: "Confirmando el bot solicitado\u2026",
     wakeConfirmRetry: "No se pudo confirmar la llamada. Repite el nombre del bot.",
-    wakeConfirmUnavailable: "La confirmaci\xF3n local no est\xE1 disponible. Los controles de la transcripci\xF3n final siguen activos."
+    wakeConfirmUnavailable: "La confirmaci\xF3n local no est\xE1 disponible. Los controles de la transcripci\xF3n final siguen activos.",
+    mossHint: "MOSS Live calls are not priced here. Duration and audio time are reported; check the MOSS platform for billing."
   },
   it: {
     call: "Chiamata",
@@ -1316,7 +1324,8 @@ var translations_default = {
     errCodexCheck: "Impossibile verificare l\u2019accesso Codex. Controlla il CLI del backend e riprova.",
     wakeConfirming: "Conferma del bot richiesto\u2026",
     wakeConfirmRetry: "Chiamata non confermata. Ripeti il nome del bot.",
-    wakeConfirmUnavailable: "Conferma locale non disponibile. I comandi della trascrizione finale restano attivi."
+    wakeConfirmUnavailable: "Conferma locale non disponibile. I comandi della trascrizione finale restano attivi.",
+    mossHint: "MOSS Live calls are not priced here. Duration and audio time are reported; check the MOSS platform for billing."
   },
   pt: {
     call: "Chamada",
@@ -1448,7 +1457,8 @@ var translations_default = {
     errCodexCheck: "N\xE3o foi poss\xEDvel verificar o login Codex. Verifique o CLI do backend e tente novamente.",
     wakeConfirming: "Confirmando o bot solicitado\u2026",
     wakeConfirmRetry: "N\xE3o foi poss\xEDvel confirmar a chamada. Diga o nome do bot novamente.",
-    wakeConfirmUnavailable: "A confirma\xE7\xE3o local est\xE1 indispon\xEDvel. Os controles da transcri\xE7\xE3o final continuam ativos."
+    wakeConfirmUnavailable: "A confirma\xE7\xE3o local est\xE1 indispon\xEDvel. Os controles da transcri\xE7\xE3o final continuam ativos.",
+    mossHint: "MOSS Live calls are not priced here. Duration and audio time are reported; check the MOSS platform for billing."
   },
   ru: {
     call: "\u0417\u0432\u043E\u043D\u043E\u043A",
@@ -1580,7 +1590,8 @@ var translations_default = {
     errCodexCheck: "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u043F\u0440\u043E\u0432\u0435\u0440\u0438\u0442\u044C \u0432\u0445\u043E\u0434 \u0432 Codex. \u041F\u0440\u043E\u0432\u0435\u0440\u044C\u0442\u0435 CLI \u043D\u0430 \u0441\u0435\u0440\u0432\u0435\u0440\u0435 \u0438 \u043F\u043E\u0432\u0442\u043E\u0440\u0438\u0442\u0435 \u043F\u043E\u043F\u044B\u0442\u043A\u0443.",
     wakeConfirming: "\u041F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0430\u0435\u043C \u0432\u044B\u0431\u0440\u0430\u043D\u043D\u043E\u0433\u043E \u0431\u043E\u0442\u0430\u2026",
     wakeConfirmRetry: "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0434\u0438\u0442\u044C \u0432\u044B\u0437\u043E\u0432. \u041F\u043E\u0432\u0442\u043E\u0440\u0438\u0442\u0435 \u0438\u043C\u044F \u0431\u043E\u0442\u0430.",
-    wakeConfirmUnavailable: "\u041B\u043E\u043A\u0430\u043B\u044C\u043D\u043E\u0435 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0435\u043D\u0438\u0435 \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u043E. \u041A\u043E\u043C\u0430\u043D\u0434\u044B \u0438\u0437 \u043E\u043A\u043E\u043D\u0447\u0430\u0442\u0435\u043B\u044C\u043D\u043E\u0439 \u0440\u0430\u0441\u0448\u0438\u0444\u0440\u043E\u0432\u043A\u0438 \u043F\u0440\u043E\u0434\u043E\u043B\u0436\u0430\u044E\u0442 \u0440\u0430\u0431\u043E\u0442\u0430\u0442\u044C."
+    wakeConfirmUnavailable: "\u041B\u043E\u043A\u0430\u043B\u044C\u043D\u043E\u0435 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0435\u043D\u0438\u0435 \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u043E. \u041A\u043E\u043C\u0430\u043D\u0434\u044B \u0438\u0437 \u043E\u043A\u043E\u043D\u0447\u0430\u0442\u0435\u043B\u044C\u043D\u043E\u0439 \u0440\u0430\u0441\u0448\u0438\u0444\u0440\u043E\u0432\u043A\u0438 \u043F\u0440\u043E\u0434\u043E\u043B\u0436\u0430\u044E\u0442 \u0440\u0430\u0431\u043E\u0442\u0430\u0442\u044C.",
+    mossHint: "MOSS Live calls are not priced here. Duration and audio time are reported; check the MOSS platform for billing."
   },
   uk: {
     call: "\u0412\u0438\u043A\u043B\u0438\u043A",
@@ -1712,7 +1723,8 @@ var translations_default = {
     errCodexCheck: "\u041D\u0435 \u0432\u0434\u0430\u043B\u043E\u0441\u044F \u043F\u0435\u0440\u0435\u0432\u0456\u0440\u0438\u0442\u0438 \u0432\u0445\u0456\u0434 \u0443 Codex. \u041F\u0435\u0440\u0435\u0432\u0456\u0440\u0442\u0435 CLI \u043D\u0430 \u0441\u0435\u0440\u0432\u0435\u0440\u0456 \u0439 \u043F\u043E\u0432\u0442\u043E\u0440\u0456\u0442\u044C \u0441\u043F\u0440\u043E\u0431\u0443.",
     wakeConfirming: "\u041F\u0456\u0434\u0442\u0432\u0435\u0440\u0434\u0436\u0443\u0454\u043C\u043E \u0432\u0438\u0431\u0440\u0430\u043D\u043E\u0433\u043E \u0431\u043E\u0442\u0430\u2026",
     wakeConfirmRetry: "\u041D\u0435 \u0432\u0434\u0430\u043B\u043E\u0441\u044F \u043F\u0456\u0434\u0442\u0432\u0435\u0440\u0434\u0438\u0442\u0438 \u0432\u0438\u043A\u043B\u0438\u043A. \u041F\u043E\u0432\u0442\u043E\u0440\u0456\u0442\u044C \u0456\u043C\u2019\u044F \u0431\u043E\u0442\u0430.",
-    wakeConfirmUnavailable: "\u041B\u043E\u043A\u0430\u043B\u044C\u043D\u0435 \u043F\u0456\u0434\u0442\u0432\u0435\u0440\u0434\u0436\u0435\u043D\u043D\u044F \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u0435. \u041A\u043E\u043C\u0430\u043D\u0434\u0438 \u0437 \u043E\u0441\u0442\u0430\u0442\u043E\u0447\u043D\u043E\u0457 \u0440\u043E\u0437\u0448\u0438\u0444\u0440\u043E\u0432\u043A\u0438 \u043F\u0440\u043E\u0434\u043E\u0432\u0436\u0443\u044E\u0442\u044C \u043F\u0440\u0430\u0446\u044E\u0432\u0430\u0442\u0438."
+    wakeConfirmUnavailable: "\u041B\u043E\u043A\u0430\u043B\u044C\u043D\u0435 \u043F\u0456\u0434\u0442\u0432\u0435\u0440\u0434\u0436\u0435\u043D\u043D\u044F \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u0435. \u041A\u043E\u043C\u0430\u043D\u0434\u0438 \u0437 \u043E\u0441\u0442\u0430\u0442\u043E\u0447\u043D\u043E\u0457 \u0440\u043E\u0437\u0448\u0438\u0444\u0440\u043E\u0432\u043A\u0438 \u043F\u0440\u043E\u0434\u043E\u0432\u0436\u0443\u044E\u0442\u044C \u043F\u0440\u0430\u0446\u044E\u0432\u0430\u0442\u0438.",
+    mossHint: "MOSS Live calls are not priced here. Duration and audio time are reported; check the MOSS platform for billing."
   },
   tr: {
     call: "Arama",
@@ -1844,7 +1856,8 @@ var translations_default = {
     errCodexCheck: "Codex oturumu kontrol edilemedi. Sunucu CLI\u2019sini kontrol edip tekrar deneyin.",
     wakeConfirming: "\u0130stenen bot do\u011Frulan\u0131yor\u2026",
     wakeConfirmRetry: "\xC7a\u011Fr\u0131 do\u011Frulanamad\u0131. L\xFCtfen bot ad\u0131n\u0131 tekrar s\xF6yleyin.",
-    wakeConfirmUnavailable: "Yerel do\u011Frulama kullan\u0131lam\u0131yor. Son d\xF6k\xFCm komutlar\u0131 \xE7al\u0131\u015Fmaya devam eder."
+    wakeConfirmUnavailable: "Yerel do\u011Frulama kullan\u0131lam\u0131yor. Son d\xF6k\xFCm komutlar\u0131 \xE7al\u0131\u015Fmaya devam eder.",
+    mossHint: "MOSS Live calls are not priced here. Duration and audio time are reported; check the MOSS platform for billing."
   },
   ar: {
     call: "\u0645\u0643\u0627\u0644\u0645\u0629",
@@ -1976,7 +1989,8 @@ var translations_default = {
     errCodexCheck: "\u062A\u0639\u0630\u0631 \u0627\u0644\u062A\u062D\u0642\u0642 \u0645\u0646 \u062A\u0633\u062C\u064A\u0644 \u062F\u062E\u0648\u0644 Codex. \u062A\u062D\u0642\u0642 \u0645\u0646 CLI \u0639\u0644\u0649 \u0627\u0644\u062E\u0627\u062F\u0645 \u0648\u0623\u0639\u062F \u0627\u0644\u0645\u062D\u0627\u0648\u0644\u0629.",
     wakeConfirming: "\u062C\u0627\u0631\u064D \u062A\u0623\u0643\u064A\u062F \u0627\u0644\u0631\u0648\u0628\u0648\u062A \u0627\u0644\u0645\u0637\u0644\u0648\u0628\u2026",
     wakeConfirmRetry: "\u062A\u0639\u0630\u0631 \u062A\u0623\u0643\u064A\u062F \u0627\u0644\u0627\u0633\u062A\u062F\u0639\u0627\u0621. \u064A\u0631\u062C\u0649 \u0642\u0648\u0644 \u0627\u0633\u0645 \u0627\u0644\u0631\u0648\u0628\u0648\u062A \u0645\u0631\u0629 \u0623\u062E\u0631\u0649.",
-    wakeConfirmUnavailable: "\u0627\u0644\u062A\u0623\u0643\u064A\u062F \u0627\u0644\u0645\u062D\u0644\u064A \u063A\u064A\u0631 \u0645\u062A\u0627\u062D. \u062A\u0638\u0644 \u0623\u0648\u0627\u0645\u0631 \u0627\u0644\u0646\u0635 \u0627\u0644\u0646\u0647\u0627\u0626\u064A \u0641\u0639\u0627\u0644\u0629."
+    wakeConfirmUnavailable: "\u0627\u0644\u062A\u0623\u0643\u064A\u062F \u0627\u0644\u0645\u062D\u0644\u064A \u063A\u064A\u0631 \u0645\u062A\u0627\u062D. \u062A\u0638\u0644 \u0623\u0648\u0627\u0645\u0631 \u0627\u0644\u0646\u0635 \u0627\u0644\u0646\u0647\u0627\u0626\u064A \u0641\u0639\u0627\u0644\u0629.",
+    mossHint: "MOSS Live calls are not priced here. Duration and audio time are reported; check the MOSS platform for billing."
   },
   af: {
     call: "Oproep",
@@ -2108,7 +2122,8 @@ var translations_default = {
     errCodexCheck: "Kon nie Codex-aanmelding nagaan nie. Gaan die bediener-CLI na en probeer weer.",
     wakeConfirming: "Bevestig die versoekte bot\u2026",
     wakeConfirmRetry: "Kon nie die oproep bevestig nie. S\xEA asseblief weer die bot se naam.",
-    wakeConfirmUnavailable: "Plaaslike bevestiging is nie beskikbaar nie. Opdragte uit die finale transkripsie werk steeds."
+    wakeConfirmUnavailable: "Plaaslike bevestiging is nie beskikbaar nie. Opdragte uit die finale transkripsie werk steeds.",
+    mossHint: "MOSS Live calls are not priced here. Duration and audio time are reported; check the MOSS platform for billing."
   },
   hu: {
     call: "H\xEDv\xE1s",
@@ -2240,7 +2255,8 @@ var translations_default = {
     errCodexCheck: "A Codex-bejelentkez\xE9s nem ellen\u0151rizhet\u0151. Ellen\u0151rizze a h\xE1tt\xE9rkiszolg\xE1l\xF3 CLI-j\xE9t, \xE9s pr\xF3b\xE1lja \xFAjra.",
     wakeConfirming: "A k\xE9rt bot meger\u0151s\xEDt\xE9se\u2026",
     wakeConfirmRetry: "A h\xEDv\xE1st nem siker\xFClt meger\u0151s\xEDteni. Mondd ki \xFAjra a bot nev\xE9t.",
-    wakeConfirmUnavailable: "A helyi meger\u0151s\xEDt\xE9s nem \xE9rhet\u0151 el. A v\xE9gleges \xE1tirat parancsai tov\xE1bbra is m\u0171k\xF6dnek."
+    wakeConfirmUnavailable: "A helyi meger\u0151s\xEDt\xE9s nem \xE9rhet\u0151 el. A v\xE9gleges \xE1tirat parancsai tov\xE1bbra is m\u0171k\xF6dnek.",
+    mossHint: "MOSS Live calls are not priced here. Duration and audio time are reported; check the MOSS platform for billing."
   },
   ga: {
     call: "Glao",
@@ -2372,7 +2388,8 @@ var translations_default = {
     errCodexCheck: "N\xEDorbh fh\xE9idir log\xE1il isteach Codex a sheice\xE1il. Seice\xE1il CLI an fhreastala\xED agus bain triail eile as.",
     wakeConfirming: "An bot iarrtha \xE1 dheimhni\xFA\u2026",
     wakeConfirmRetry: "N\xEDorbh fh\xE9idir an glao a dheimhni\xFA. Abair ainm an bhot ar\xEDs.",
-    wakeConfirmUnavailable: "N\xEDl deimhni\xFA \xE1iti\xFAil ar f\xE1il. T\xE1 orduithe \xF3n tras-scr\xEDbhinn deiridh f\xF3s ag obair."
+    wakeConfirmUnavailable: "N\xEDl deimhni\xFA \xE1iti\xFAil ar f\xE1il. T\xE1 orduithe \xF3n tras-scr\xEDbhinn deiridh f\xF3s ag obair.",
+    mossHint: "MOSS Live calls are not priced here. Duration and audio time are reported; check the MOSS platform for billing."
   }
 };
 
@@ -3985,6 +4002,10 @@ function UsageSettings({ data, selection, readQuota }) {
       /* @__PURE__ */ jsx7("div", { children: t("estimated", dollars(total.usd)) }),
       /* @__PURE__ */ jsx7("div", { style: hint, children: t("grokHint", dollars(0.08), dollars(4e-3)) })
     ] }),
+    provider === "moss" && /* @__PURE__ */ jsxs7(Fragment2, { children: [
+      /* @__PURE__ */ jsx7("div", { children: t("reportedAudio", duration(total.audioMs)) }),
+      /* @__PURE__ */ jsx7("div", { style: hint, children: t("mossHint") })
+    ] }),
     provider === "codex" && /* @__PURE__ */ jsxs7(Fragment2, { children: [
       /* @__PURE__ */ jsxs7("div", { children: [
         t("last5"),
@@ -4187,7 +4208,7 @@ import { useState as useState7 } from "react";
 import { Button as Button7 } from "@hermes/plugin-sdk";
 import { jsx as jsx8, jsxs as jsxs8 } from "react/jsx-runtime";
 function SwitchboardPairing({ local, prepare, pair }) {
-  let { t } = useLiveI18n(), [filePath, setPath] = useState7(""), [note, setNote] = useState7(""), failed = () => setNote(t("sbFailed"));
+  let { t } = useLiveI18n(), [filePath, setPath] = useState7(""), [note, setNote] = useState7(""), failed = () => setNote("sbFailed");
   return /* @__PURE__ */ jsxs8("section", { children: [
     /* @__PURE__ */ jsx8("h3", { children: t("sbTitle") }),
     /* @__PURE__ */ jsx8("p", { children: t("sbIntro") }),
@@ -4207,13 +4228,13 @@ function SwitchboardPairing({ local, prepare, pair }) {
         let file = event.currentTarget.files?.[0];
         if (event.currentTarget.value = "", !!file)
           try {
-            await pair(file), setNote(t("sbPaired"));
+            await pair(file), setNote("sbPaired");
           } catch {
             failed();
           }
       } })
     ] }),
-    note && /* @__PURE__ */ jsx8("p", { role: "status", children: note })
+    note && /* @__PURE__ */ jsx8("p", { role: "status", children: t(note) })
   ] });
 }
 
@@ -5433,7 +5454,13 @@ var MossTransport = class {
       }
   }
   audio(data) {
-    this.ready && this.send({ type: "audio", data });
+    if (!(!this.ready || !this.socket || this.socket.readyState !== WebSocket.OPEN)) {
+      if (this.socket.bufferedAmount > 1024 * 1024) {
+        this.fail("HL_ERROR:errTimeout");
+        return;
+      }
+      this.send({ type: "audio", data });
+    }
   }
   toolResult(id, result, status = "completed") {
     this.send({ type: "commentary", delegation_id: id, content: result, status });
@@ -5443,16 +5470,18 @@ var MossTransport = class {
     this.closed = !0, this.timer && (clearTimeout(this.timer), this.timer = void 0);
     let reject = this.rejectOpen;
     if (this.rejectOpen = null, reject?.(new Error("HL_ERROR:errCancelled")), this.socket) {
+      let socket = this.socket;
       try {
-        this.socket.send(JSON.stringify({ type: "close" }));
+        socket.send(JSON.stringify({ type: "close" }));
       } catch {
       }
-      this.socket.onclose = null, this.socket.onerror = null, this.socket.onmessage = null, this.socket.onopen = null;
-      try {
-        this.socket.close();
-      } catch {
-      }
-      this.socket = null;
+      this.socket = null, window.setTimeout(() => {
+        socket.onclose = null, socket.onerror = null, socket.onmessage = null, socket.onopen = null;
+        try {
+          socket.close();
+        } catch {
+        }
+      }, 1500);
     }
   }
 };
@@ -5659,15 +5688,24 @@ var plugin_default = {
           let ownerRoute = route;
           return new MossTransport(config, emit, async () => {
             let mint = pluginWsMint();
-            if (typeof mint == "function")
+            if (typeof mint == "function") {
+              let timer;
               try {
                 let target = await Promise.race([
                   mint({ connectionId: ownerRoute?.connectionId ?? void 0, path: "/moss/session", pluginId: "hermes-live", profile: ownerRoute?.profile ?? void 0 }),
-                  new Promise((_, reject) => setTimeout(() => reject(new Error("HL_ERROR:errTimeout")), 15e3))
+                  new Promise((_, reject) => {
+                    timer = setTimeout(() => reject(new Error("HL_ERROR:errTimeout")), 15e3);
+                  })
                 ]);
+                if (target && typeof target == "object" && "refused" in target) throw new Error("HL_ERROR:errScope");
                 if (typeof target == "string" && target || target && typeof target == "object" && "url" in target && typeof target.url == "string") return target;
-              } catch {
+                throw new Error("HL_ERROR:errConnection");
+              } catch (err) {
+                throw timer && clearTimeout(timer), err instanceof Error ? err : new Error("HL_ERROR:errConnection");
+              } finally {
+                timer && clearTimeout(timer);
               }
+            }
             return resolveSiblingWsUrl(ownerRoute ? { connectionId: ownerRoute.connectionId, profile: ownerRoute.profile } : { connectionId: "local", profile: "default" }, MOSS_PATH);
           });
         }

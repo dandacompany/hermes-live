@@ -55,6 +55,10 @@ async def moss_session(websocket: WebSocket):
         key = resolve_key('moss', settings())
     except ValueError:
         key = ''
+    # Reject the unconfigured placeholder just like /connect and readiness do;
+    # otherwise 'PENDING' would be sent upstream as a real bearer token.
+    if key == 'PENDING':
+        key = ''
     await _moss.session_socket(websocket, key)
 
 

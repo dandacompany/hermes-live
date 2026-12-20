@@ -109,7 +109,13 @@ export class MossTransport implements Transport {
     try{this.socket.send(JSON.stringify(value));}catch{this.fail('HL_ERROR:errConnection');}
   }
 
-  audio(data:string){if(!this.ready)return;this.send({type:'audio',data});}
+  audio(data:string){
+    if(!this.ready||!this.socket||this.socket.readyState!==WebSocket.OPEN)return;
+    // Backpressure: a stalled backend must not grow the renderer's queued audio
+    // without bound (same 1 MiB guard as the codex/qwen transports).
+    if(this.socket.bufferedAmount>1024*1024){this.fail('HL_ERROR:errTimeout');return;}
+    this.send({type:'audio',data});
+  }
   toolResult(id:string,result:string,status:'completed'|'in_progress'|'failed'='completed'){this.send({type:'commentary',delegation_id:id,content:result,status});}
   close(){
     if(this.closed)return;
@@ -117,10 +123,17 @@ export class MossTransport implements Transport {
     if(this.timer){clearTimeout(this.timer);this.timer=undefined;}
     const reject=this.rejectOpen;this.rejectOpen=null;reject?.(new Error('HL_ERROR:errCancelled'));
     if(this.socket){
-      try{this.socket.send(JSON.stringify({type:'close'}));}catch{}
-      this.socket.onclose=null;this.socket.onerror=null;this.socket.onmessage=null;this.socket.onopen=null;
-      try{this.socket.close();}catch{}
+      const socket=this.socket;
+      try{socket.send(JSON.stringify({type:'close'}));}catch{}
+      // The backend answers close with session.closed carrying usage. Detaching
+      // onmessage immediately loses that usage frame; give it a short grace window
+      // before tearing the socket down (the backend returns promptly, and this
+      // must never wedge hangup).
       this.socket=null;
+      window.setTimeout(()=>{
+        socket.onclose=null;socket.onerror=null;socket.onmessage=null;socket.onopen=null;
+        try{socket.close();}catch{}
+      },1500);
     }
   }
 }

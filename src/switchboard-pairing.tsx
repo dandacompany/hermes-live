@@ -5,8 +5,8 @@ import {useLiveI18n} from './i18n-react.ts'
 export function SwitchboardPairing({local,prepare,pair}:{local:boolean;prepare:()=>Promise<{file:string}>;pair:(file:File)=>Promise<void>}) {
   const {t} = useLiveI18n()
   const [filePath,setPath] = useState('')
-  const [note,setNote] = useState('')
-  const failed = () => setNote(t('sbFailed'))
+  const [note,setNote] = useState('')  // stores a message KEY, rendered via t() so locale switches apply
+  const failed = () => setNote('sbFailed')
   return <section>
     <h3>{t('sbTitle')}</h3>
     <p>{t('sbIntro')}</p>
@@ -17,8 +17,8 @@ export function SwitchboardPairing({local,prepare,pair}:{local:boolean;prepare:(
       const file=event.currentTarget.files?.[0]
       event.currentTarget.value=''
       if(!file) return
-      try{await pair(file);setNote(t('sbPaired'))}catch{failed()}
+      try{await pair(file);setNote('sbPaired')}catch{failed()}
     }}/></label>
-    {note && <p role="status">{note}</p>}
+    {note && <p role="status">{t(note as 'sbFailed'|'sbPaired')}</p>}
   </section>
 }

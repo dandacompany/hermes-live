@@ -23,6 +23,7 @@ export function UsageSettings({data,selection,readQuota}:{data:UsageData;selecti
   {provider==='gemini'&&<>{tokenTotals}<div style={hint}>{t('geminiHint')}</div><div style={hint}>{t('perMillion')}<br/>Gemini 3.8 / 3.1: {rates(3,12,.75,4.5)}<br/>Gemini 2.5: {rates(3,12,.5,2)}</div></>}
   {provider==='qwen'&&<>{tokenTotals}<div style={hint}>{t('qwenHint')}<br/>{t('perMillion')}<br/>Singapore: {rates(.93,1.87,.23,.7)}<br/>Beijing: {rates(.848,1.696,.212,.636)}</div></>}
   {provider==='grok'&&<><div>{t('estimated',dollars(total.usd))}</div><div style={hint}>{t('grokHint',dollars(.08),dollars(.004))}</div></>}
+  {provider==='moss'&&<><div>{t('reportedAudio',duration(total.audioMs))}</div><div style={hint}>{t('mossHint')}</div></>}
   {provider==='codex'&&<>
    <div>{t('last5')} {duration(five.durationMs)}</div>
    <div style={hint}>{t('reportedAudio',duration(total.audioMs))}</div>

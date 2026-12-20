@@ -173,14 +173,22 @@ export default {
      return new MossTransport(config,emit,async()=>{
       const mint=pluginWsMint();
       if(typeof mint==='function'){
+       let timer:ReturnType<typeof setTimeout>|undefined;
        try{
         const target=await Promise.race([
          mint({connectionId:ownerRoute?.connectionId??undefined,path:'/moss/session',pluginId:'hermes-live',profile:ownerRoute?.profile??undefined}),
-         new Promise<null>((_,reject)=>setTimeout(()=>reject(new Error('HL_ERROR:errTimeout')),15000)),
+         new Promise<null>((_,reject)=>{timer=setTimeout(()=>reject(new Error('HL_ERROR:errTimeout')),15000)}),
         ]);
+        if(target&&typeof target==='object'&&'refused' in target)throw new Error('HL_ERROR:errScope');
         if(typeof target==='string'&&target)return target;
         if(target&&typeof target==='object'&&'url' in target&&typeof (target as {url?:unknown}).url==='string')return target as {url:string;protocols?:string[]};
-       }catch{/* fall through to the sibling resolver */}
+        throw new Error('HL_ERROR:errConnection');
+       }catch(err){
+        // A refusal or a failed mint is an error, not a silent fallback: falling
+        // back would open the MOSS socket despite the Desktop denying it.
+        if(timer)clearTimeout(timer);
+        throw err instanceof Error?err:new Error('HL_ERROR:errConnection');
+       }finally{ if(timer)clearTimeout(timer); }
       }
       return resolveSiblingWsUrl(ownerRoute?{connectionId:ownerRoute.connectionId,profile:ownerRoute.profile}:{connectionId:'local',profile:'default'},MOSS_PATH);
      });
