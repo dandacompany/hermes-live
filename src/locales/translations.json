@@ -725,8 +725,7 @@
     "errCodexCheck": "Impossible de vérifier la connexion Codex. Vérifiez le CLI du backend et réessayez.",
     "wakeConfirming": "Confirmation du bot demandé…",
     "wakeConfirmRetry": "Appel non confirmé. Veuillez redire le nom du bot.",
-    "wakeConfirmUnavailable": "La confirmation locale est indisponible. Les commandes de la transcription finale restent actives.",
-    "mossHint": "MOSS Live calls are not priced here. Duration and audio time are reported; check the MOSS platform for billing."
+    "wakeConfirmUnavailable": "La confirmation locale est indisponible. Les commandes de la transcription finale restent actives."
   },
   "de": {
     "call": "Anruf",
@@ -858,8 +857,7 @@
     "errCodexCheck": "Codex-Anmeldung konnte nicht geprüft werden. Backend-CLI prüfen und erneut versuchen.",
     "wakeConfirming": "Angeforderten Bot bestätigen…",
     "wakeConfirmRetry": "Aufruf nicht bestätigt. Bitte den Bot-Namen erneut sagen.",
-    "wakeConfirmUnavailable": "Lokale Bestätigung nicht verfügbar. Die Steuerung über das endgültige Transkript bleibt aktiv.",
-    "mossHint": "MOSS Live calls are not priced here. Duration and audio time are reported; check the MOSS platform for billing."
+    "wakeConfirmUnavailable": "Lokale Bestätigung nicht verfügbar. Die Steuerung über das endgültige Transkript bleibt aktiv."
   },
   "es": {
     "call": "Llamada",
@@ -991,8 +989,7 @@
     "errCodexCheck": "No se pudo comprobar la sesión de Codex. Revisa el CLI del backend e inténtalo de nuevo.",
     "wakeConfirming": "Confirmando el bot solicitado…",
     "wakeConfirmRetry": "No se pudo confirmar la llamada. Repite el nombre del bot.",
-    "wakeConfirmUnavailable": "La confirmación local no está disponible. Los controles de la transcripción final siguen activos.",
-    "mossHint": "MOSS Live calls are not priced here. Duration and audio time are reported; check the MOSS platform for billing."
+    "wakeConfirmUnavailable": "La confirmación local no está disponible. Los controles de la transcripción final siguen activos."
   },
   "it": {
     "call": "Chiamata",
@@ -1124,8 +1121,7 @@
     "errCodexCheck": "Impossibile verificare l’accesso Codex. Controlla il CLI del backend e riprova.",
     "wakeConfirming": "Conferma del bot richiesto…",
     "wakeConfirmRetry": "Chiamata non confermata. Ripeti il nome del bot.",
-    "wakeConfirmUnavailable": "Conferma locale non disponibile. I comandi della trascrizione finale restano attivi.",
-    "mossHint": "MOSS Live calls are not priced here. Duration and audio time are reported; check the MOSS platform for billing."
+    "wakeConfirmUnavailable": "Conferma locale non disponibile. I comandi della trascrizione finale restano attivi."
   },
   "pt": {
     "call": "Chamada",
@@ -1257,8 +1253,7 @@
     "errCodexCheck": "Não foi possível verificar o login Codex. Verifique o CLI do backend e tente novamente.",
     "wakeConfirming": "Confirmando o bot solicitado…",
     "wakeConfirmRetry": "Não foi possível confirmar a chamada. Diga o nome do bot novamente.",
-    "wakeConfirmUnavailable": "A confirmação local está indisponível. Os controles da transcrição final continuam ativos.",
-    "mossHint": "MOSS Live calls are not priced here. Duration and audio time are reported; check the MOSS platform for billing."
+    "wakeConfirmUnavailable": "A confirmação local está indisponível. Os controles da transcrição final continuam ativos."
   },
   "ru": {
     "call": "Звонок",
@@ -1390,8 +1385,7 @@
     "errCodexCheck": "Не удалось проверить вход в Codex. Проверьте CLI на сервере и повторите попытку.",
     "wakeConfirming": "Подтверждаем выбранного бота…",
     "wakeConfirmRetry": "Не удалось подтвердить вызов. Повторите имя бота.",
-    "wakeConfirmUnavailable": "Локальное подтверждение недоступно. Команды из окончательной расшифровки продолжают работать.",
-    "mossHint": "MOSS Live calls are not priced here. Duration and audio time are reported; check the MOSS platform for billing."
+    "wakeConfirmUnavailable": "Локальное подтверждение недоступно. Команды из окончательной расшифровки продолжают работать."
   },
   "uk": {
     "call": "Виклик",
@@ -1523,8 +1517,7 @@
     "errCodexCheck": "Не вдалося перевірити вхід у Codex. Перевірте CLI на сервері й повторіть спробу.",
     "wakeConfirming": "Підтверджуємо вибраного бота…",
     "wakeConfirmRetry": "Не вдалося підтвердити виклик. Повторіть ім’я бота.",
-    "wakeConfirmUnavailable": "Локальне підтвердження недоступне. Команди з остаточної розшифровки продовжують працювати.",
-    "mossHint": "MOSS Live calls are not priced here. Duration and audio time are reported; check the MOSS platform for billing."
+    "wakeConfirmUnavailable": "Локальне підтвердження недоступне. Команди з остаточної розшифровки продовжують працювати."
   },
   "tr": {
     "call": "Arama",
@@ -1656,8 +1649,7 @@
     "errCodexCheck": "Codex oturumu kontrol edilemedi. Sunucu CLI’sini kontrol edip tekrar deneyin.",
     "wakeConfirming": "İstenen bot doğrulanıyor…",
     "wakeConfirmRetry": "Çağrı doğrulanamadı. Lütfen bot adını tekrar söyleyin.",
-    "wakeConfirmUnavailable": "Yerel doğrulama kullanılamıyor. Son döküm komutları çalışmaya devam eder.",
-    "mossHint": "MOSS Live calls are not priced here. Duration and audio time are reported; check the MOSS platform for billing."
+    "wakeConfirmUnavailable": "Yerel doğrulama kullanılamıyor. Son döküm komutları çalışmaya devam eder."
   },
   "ar": {
     "call": "مكالمة",
@@ -1789,8 +1781,7 @@
     "errCodexCheck": "تعذر التحقق من تسجيل دخول Codex. تحقق من CLI على الخادم وأعد المحاولة.",
     "wakeConfirming": "جارٍ تأكيد الروبوت المطلوب…",
     "wakeConfirmRetry": "تعذر تأكيد الاستدعاء. يرجى قول اسم الروبوت مرة أخرى.",
-    "wakeConfirmUnavailable": "التأكيد المحلي غير متاح. تظل أوامر النص النهائي فعالة.",
-    "mossHint": "MOSS Live calls are not priced here. Duration and audio time are reported; check the MOSS platform for billing."
+    "wakeConfirmUnavailable": "التأكيد المحلي غير متاح. تظل أوامر النص النهائي فعالة."
   },
   "af": {
     "call": "Oproep",
@@ -1922,8 +1913,7 @@
     "errCodexCheck": "Kon nie Codex-aanmelding nagaan nie. Gaan die bediener-CLI na en probeer weer.",
     "wakeConfirming": "Bevestig die versoekte bot…",
     "wakeConfirmRetry": "Kon nie die oproep bevestig nie. Sê asseblief weer die bot se naam.",
-    "wakeConfirmUnavailable": "Plaaslike bevestiging is nie beskikbaar nie. Opdragte uit die finale transkripsie werk steeds.",
-    "mossHint": "MOSS Live calls are not priced here. Duration and audio time are reported; check the MOSS platform for billing."
+    "wakeConfirmUnavailable": "Plaaslike bevestiging is nie beskikbaar nie. Opdragte uit die finale transkripsie werk steeds."
   },
   "hu": {
     "call": "Hívás",
@@ -2055,8 +2045,7 @@
     "errCodexCheck": "A Codex-bejelentkezés nem ellenőrizhető. Ellenőrizze a háttérkiszolgáló CLI-jét, és próbálja újra.",
     "wakeConfirming": "A kért bot megerősítése…",
     "wakeConfirmRetry": "A hívást nem sikerült megerősíteni. Mondd ki újra a bot nevét.",
-    "wakeConfirmUnavailable": "A helyi megerősítés nem érhető el. A végleges átirat parancsai továbbra is működnek.",
-    "mossHint": "MOSS Live calls are not priced here. Duration and audio time are reported; check the MOSS platform for billing."
+    "wakeConfirmUnavailable": "A helyi megerősítés nem érhető el. A végleges átirat parancsai továbbra is működnek."
   },
   "ga": {
     "call": "Glao",
@@ -2188,7 +2177,6 @@
     "errCodexCheck": "Níorbh fhéidir logáil isteach Codex a sheiceáil. Seiceáil CLI an fhreastalaí agus bain triail eile as.",
     "wakeConfirming": "An bot iarrtha á dheimhniú…",
     "wakeConfirmRetry": "Níorbh fhéidir an glao a dheimhniú. Abair ainm an bhot arís.",
-    "wakeConfirmUnavailable": "Níl deimhniú áitiúil ar fáil. Tá orduithe ón tras-scríbhinn deiridh fós ag obair.",
-    "mossHint": "MOSS Live calls are not priced here. Duration and audio time are reported; check the MOSS platform for billing."
+    "wakeConfirmUnavailable": "Níl deimhniú áitiúil ar fáil. Tá orduithe ón tras-scríbhinn deiridh fós ag obair."
   }
 }

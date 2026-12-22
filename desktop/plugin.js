@@ -925,8 +925,7 @@ var translations_default = {
     errCodexCheck: "Impossible de v\xE9rifier la connexion Codex. V\xE9rifiez le CLI du backend et r\xE9essayez.",
     wakeConfirming: "Confirmation du bot demand\xE9\u2026",
     wakeConfirmRetry: "Appel non confirm\xE9. Veuillez redire le nom du bot.",
-    wakeConfirmUnavailable: "La confirmation locale est indisponible. Les commandes de la transcription finale restent actives.",
-    mossHint: "MOSS Live calls are not priced here. Duration and audio time are reported; check the MOSS platform for billing."
+    wakeConfirmUnavailable: "La confirmation locale est indisponible. Les commandes de la transcription finale restent actives."
   },
   de: {
     call: "Anruf",
@@ -1058,8 +1057,7 @@ var translations_default = {
     errCodexCheck: "Codex-Anmeldung konnte nicht gepr\xFCft werden. Backend-CLI pr\xFCfen und erneut versuchen.",
     wakeConfirming: "Angeforderten Bot best\xE4tigen\u2026",
     wakeConfirmRetry: "Aufruf nicht best\xE4tigt. Bitte den Bot-Namen erneut sagen.",
-    wakeConfirmUnavailable: "Lokale Best\xE4tigung nicht verf\xFCgbar. Die Steuerung \xFCber das endg\xFCltige Transkript bleibt aktiv.",
-    mossHint: "MOSS Live calls are not priced here. Duration and audio time are reported; check the MOSS platform for billing."
+    wakeConfirmUnavailable: "Lokale Best\xE4tigung nicht verf\xFCgbar. Die Steuerung \xFCber das endg\xFCltige Transkript bleibt aktiv."
   },
   es: {
     call: "Llamada",
@@ -1191,8 +1189,7 @@ var translations_default = {
     errCodexCheck: "No se pudo comprobar la sesi\xF3n de Codex. Revisa el CLI del backend e int\xE9ntalo de nuevo.",
     wakeConfirming: "Confirmando el bot solicitado\u2026",
     wakeConfirmRetry: "No se pudo confirmar la llamada. Repite el nombre del bot.",
-    wakeConfirmUnavailable: "La confirmaci\xF3n local no est\xE1 disponible. Los controles de la transcripci\xF3n final siguen activos.",
-    mossHint: "MOSS Live calls are not priced here. Duration and audio time are reported; check the MOSS platform for billing."
+    wakeConfirmUnavailable: "La confirmaci\xF3n local no est\xE1 disponible. Los controles de la transcripci\xF3n final siguen activos."
   },
   it: {
     call: "Chiamata",
@@ -1324,8 +1321,7 @@ var translations_default = {
     errCodexCheck: "Impossibile verificare l\u2019accesso Codex. Controlla il CLI del backend e riprova.",
     wakeConfirming: "Conferma del bot richiesto\u2026",
     wakeConfirmRetry: "Chiamata non confermata. Ripeti il nome del bot.",
-    wakeConfirmUnavailable: "Conferma locale non disponibile. I comandi della trascrizione finale restano attivi.",
-    mossHint: "MOSS Live calls are not priced here. Duration and audio time are reported; check the MOSS platform for billing."
+    wakeConfirmUnavailable: "Conferma locale non disponibile. I comandi della trascrizione finale restano attivi."
   },
   pt: {
     call: "Chamada",
@@ -1457,8 +1453,7 @@ var translations_default = {
     errCodexCheck: "N\xE3o foi poss\xEDvel verificar o login Codex. Verifique o CLI do backend e tente novamente.",
     wakeConfirming: "Confirmando o bot solicitado\u2026",
     wakeConfirmRetry: "N\xE3o foi poss\xEDvel confirmar a chamada. Diga o nome do bot novamente.",
-    wakeConfirmUnavailable: "A confirma\xE7\xE3o local est\xE1 indispon\xEDvel. Os controles da transcri\xE7\xE3o final continuam ativos.",
-    mossHint: "MOSS Live calls are not priced here. Duration and audio time are reported; check the MOSS platform for billing."
+    wakeConfirmUnavailable: "A confirma\xE7\xE3o local est\xE1 indispon\xEDvel. Os controles da transcri\xE7\xE3o final continuam ativos."
   },
   ru: {
     call: "\u0417\u0432\u043E\u043D\u043E\u043A",
@@ -1590,8 +1585,7 @@ var translations_default = {
     errCodexCheck: "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u043F\u0440\u043E\u0432\u0435\u0440\u0438\u0442\u044C \u0432\u0445\u043E\u0434 \u0432 Codex. \u041F\u0440\u043E\u0432\u0435\u0440\u044C\u0442\u0435 CLI \u043D\u0430 \u0441\u0435\u0440\u0432\u0435\u0440\u0435 \u0438 \u043F\u043E\u0432\u0442\u043E\u0440\u0438\u0442\u0435 \u043F\u043E\u043F\u044B\u0442\u043A\u0443.",
     wakeConfirming: "\u041F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0430\u0435\u043C \u0432\u044B\u0431\u0440\u0430\u043D\u043D\u043E\u0433\u043E \u0431\u043E\u0442\u0430\u2026",
     wakeConfirmRetry: "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0434\u0438\u0442\u044C \u0432\u044B\u0437\u043E\u0432. \u041F\u043E\u0432\u0442\u043E\u0440\u0438\u0442\u0435 \u0438\u043C\u044F \u0431\u043E\u0442\u0430.",
-    wakeConfirmUnavailable: "\u041B\u043E\u043A\u0430\u043B\u044C\u043D\u043E\u0435 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0435\u043D\u0438\u0435 \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u043E. \u041A\u043E\u043C\u0430\u043D\u0434\u044B \u0438\u0437 \u043E\u043A\u043E\u043D\u0447\u0430\u0442\u0435\u043B\u044C\u043D\u043E\u0439 \u0440\u0430\u0441\u0448\u0438\u0444\u0440\u043E\u0432\u043A\u0438 \u043F\u0440\u043E\u0434\u043E\u043B\u0436\u0430\u044E\u0442 \u0440\u0430\u0431\u043E\u0442\u0430\u0442\u044C.",
-    mossHint: "MOSS Live calls are not priced here. Duration and audio time are reported; check the MOSS platform for billing."
+    wakeConfirmUnavailable: "\u041B\u043E\u043A\u0430\u043B\u044C\u043D\u043E\u0435 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0435\u043D\u0438\u0435 \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u043E. \u041A\u043E\u043C\u0430\u043D\u0434\u044B \u0438\u0437 \u043E\u043A\u043E\u043D\u0447\u0430\u0442\u0435\u043B\u044C\u043D\u043E\u0439 \u0440\u0430\u0441\u0448\u0438\u0444\u0440\u043E\u0432\u043A\u0438 \u043F\u0440\u043E\u0434\u043E\u043B\u0436\u0430\u044E\u0442 \u0440\u0430\u0431\u043E\u0442\u0430\u0442\u044C."
   },
   uk: {
     call: "\u0412\u0438\u043A\u043B\u0438\u043A",
@@ -1723,8 +1717,7 @@ var translations_default = {
     errCodexCheck: "\u041D\u0435 \u0432\u0434\u0430\u043B\u043E\u0441\u044F \u043F\u0435\u0440\u0435\u0432\u0456\u0440\u0438\u0442\u0438 \u0432\u0445\u0456\u0434 \u0443 Codex. \u041F\u0435\u0440\u0435\u0432\u0456\u0440\u0442\u0435 CLI \u043D\u0430 \u0441\u0435\u0440\u0432\u0435\u0440\u0456 \u0439 \u043F\u043E\u0432\u0442\u043E\u0440\u0456\u0442\u044C \u0441\u043F\u0440\u043E\u0431\u0443.",
     wakeConfirming: "\u041F\u0456\u0434\u0442\u0432\u0435\u0440\u0434\u0436\u0443\u0454\u043C\u043E \u0432\u0438\u0431\u0440\u0430\u043D\u043E\u0433\u043E \u0431\u043E\u0442\u0430\u2026",
     wakeConfirmRetry: "\u041D\u0435 \u0432\u0434\u0430\u043B\u043E\u0441\u044F \u043F\u0456\u0434\u0442\u0432\u0435\u0440\u0434\u0438\u0442\u0438 \u0432\u0438\u043A\u043B\u0438\u043A. \u041F\u043E\u0432\u0442\u043E\u0440\u0456\u0442\u044C \u0456\u043C\u2019\u044F \u0431\u043E\u0442\u0430.",
-    wakeConfirmUnavailable: "\u041B\u043E\u043A\u0430\u043B\u044C\u043D\u0435 \u043F\u0456\u0434\u0442\u0432\u0435\u0440\u0434\u0436\u0435\u043D\u043D\u044F \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u0435. \u041A\u043E\u043C\u0430\u043D\u0434\u0438 \u0437 \u043E\u0441\u0442\u0430\u0442\u043E\u0447\u043D\u043E\u0457 \u0440\u043E\u0437\u0448\u0438\u0444\u0440\u043E\u0432\u043A\u0438 \u043F\u0440\u043E\u0434\u043E\u0432\u0436\u0443\u044E\u0442\u044C \u043F\u0440\u0430\u0446\u044E\u0432\u0430\u0442\u0438.",
-    mossHint: "MOSS Live calls are not priced here. Duration and audio time are reported; check the MOSS platform for billing."
+    wakeConfirmUnavailable: "\u041B\u043E\u043A\u0430\u043B\u044C\u043D\u0435 \u043F\u0456\u0434\u0442\u0432\u0435\u0440\u0434\u0436\u0435\u043D\u043D\u044F \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u0435. \u041A\u043E\u043C\u0430\u043D\u0434\u0438 \u0437 \u043E\u0441\u0442\u0430\u0442\u043E\u0447\u043D\u043E\u0457 \u0440\u043E\u0437\u0448\u0438\u0444\u0440\u043E\u0432\u043A\u0438 \u043F\u0440\u043E\u0434\u043E\u0432\u0436\u0443\u044E\u0442\u044C \u043F\u0440\u0430\u0446\u044E\u0432\u0430\u0442\u0438."
   },
   tr: {
     call: "Arama",
@@ -1856,8 +1849,7 @@ var translations_default = {
     errCodexCheck: "Codex oturumu kontrol edilemedi. Sunucu CLI\u2019sini kontrol edip tekrar deneyin.",
     wakeConfirming: "\u0130stenen bot do\u011Frulan\u0131yor\u2026",
     wakeConfirmRetry: "\xC7a\u011Fr\u0131 do\u011Frulanamad\u0131. L\xFCtfen bot ad\u0131n\u0131 tekrar s\xF6yleyin.",
-    wakeConfirmUnavailable: "Yerel do\u011Frulama kullan\u0131lam\u0131yor. Son d\xF6k\xFCm komutlar\u0131 \xE7al\u0131\u015Fmaya devam eder.",
-    mossHint: "MOSS Live calls are not priced here. Duration and audio time are reported; check the MOSS platform for billing."
+    wakeConfirmUnavailable: "Yerel do\u011Frulama kullan\u0131lam\u0131yor. Son d\xF6k\xFCm komutlar\u0131 \xE7al\u0131\u015Fmaya devam eder."
   },
   ar: {
     call: "\u0645\u0643\u0627\u0644\u0645\u0629",
@@ -1989,8 +1981,7 @@ var translations_default = {
     errCodexCheck: "\u062A\u0639\u0630\u0631 \u0627\u0644\u062A\u062D\u0642\u0642 \u0645\u0646 \u062A\u0633\u062C\u064A\u0644 \u062F\u062E\u0648\u0644 Codex. \u062A\u062D\u0642\u0642 \u0645\u0646 CLI \u0639\u0644\u0649 \u0627\u0644\u062E\u0627\u062F\u0645 \u0648\u0623\u0639\u062F \u0627\u0644\u0645\u062D\u0627\u0648\u0644\u0629.",
     wakeConfirming: "\u062C\u0627\u0631\u064D \u062A\u0623\u0643\u064A\u062F \u0627\u0644\u0631\u0648\u0628\u0648\u062A \u0627\u0644\u0645\u0637\u0644\u0648\u0628\u2026",
     wakeConfirmRetry: "\u062A\u0639\u0630\u0631 \u062A\u0623\u0643\u064A\u062F \u0627\u0644\u0627\u0633\u062A\u062F\u0639\u0627\u0621. \u064A\u0631\u062C\u0649 \u0642\u0648\u0644 \u0627\u0633\u0645 \u0627\u0644\u0631\u0648\u0628\u0648\u062A \u0645\u0631\u0629 \u0623\u062E\u0631\u0649.",
-    wakeConfirmUnavailable: "\u0627\u0644\u062A\u0623\u0643\u064A\u062F \u0627\u0644\u0645\u062D\u0644\u064A \u063A\u064A\u0631 \u0645\u062A\u0627\u062D. \u062A\u0638\u0644 \u0623\u0648\u0627\u0645\u0631 \u0627\u0644\u0646\u0635 \u0627\u0644\u0646\u0647\u0627\u0626\u064A \u0641\u0639\u0627\u0644\u0629.",
-    mossHint: "MOSS Live calls are not priced here. Duration and audio time are reported; check the MOSS platform for billing."
+    wakeConfirmUnavailable: "\u0627\u0644\u062A\u0623\u0643\u064A\u062F \u0627\u0644\u0645\u062D\u0644\u064A \u063A\u064A\u0631 \u0645\u062A\u0627\u062D. \u062A\u0638\u0644 \u0623\u0648\u0627\u0645\u0631 \u0627\u0644\u0646\u0635 \u0627\u0644\u0646\u0647\u0627\u0626\u064A \u0641\u0639\u0627\u0644\u0629."
   },
   af: {
     call: "Oproep",
@@ -2122,8 +2113,7 @@ var translations_default = {
     errCodexCheck: "Kon nie Codex-aanmelding nagaan nie. Gaan die bediener-CLI na en probeer weer.",
     wakeConfirming: "Bevestig die versoekte bot\u2026",
     wakeConfirmRetry: "Kon nie die oproep bevestig nie. S\xEA asseblief weer die bot se naam.",
-    wakeConfirmUnavailable: "Plaaslike bevestiging is nie beskikbaar nie. Opdragte uit die finale transkripsie werk steeds.",
-    mossHint: "MOSS Live calls are not priced here. Duration and audio time are reported; check the MOSS platform for billing."
+    wakeConfirmUnavailable: "Plaaslike bevestiging is nie beskikbaar nie. Opdragte uit die finale transkripsie werk steeds."
   },
   hu: {
     call: "H\xEDv\xE1s",
@@ -2255,8 +2245,7 @@ var translations_default = {
     errCodexCheck: "A Codex-bejelentkez\xE9s nem ellen\u0151rizhet\u0151. Ellen\u0151rizze a h\xE1tt\xE9rkiszolg\xE1l\xF3 CLI-j\xE9t, \xE9s pr\xF3b\xE1lja \xFAjra.",
     wakeConfirming: "A k\xE9rt bot meger\u0151s\xEDt\xE9se\u2026",
     wakeConfirmRetry: "A h\xEDv\xE1st nem siker\xFClt meger\u0151s\xEDteni. Mondd ki \xFAjra a bot nev\xE9t.",
-    wakeConfirmUnavailable: "A helyi meger\u0151s\xEDt\xE9s nem \xE9rhet\u0151 el. A v\xE9gleges \xE1tirat parancsai tov\xE1bbra is m\u0171k\xF6dnek.",
-    mossHint: "MOSS Live calls are not priced here. Duration and audio time are reported; check the MOSS platform for billing."
+    wakeConfirmUnavailable: "A helyi meger\u0151s\xEDt\xE9s nem \xE9rhet\u0151 el. A v\xE9gleges \xE1tirat parancsai tov\xE1bbra is m\u0171k\xF6dnek."
   },
   ga: {
     call: "Glao",
@@ -2388,8 +2377,7 @@ var translations_default = {
     errCodexCheck: "N\xEDorbh fh\xE9idir log\xE1il isteach Codex a sheice\xE1il. Seice\xE1il CLI an fhreastala\xED agus bain triail eile as.",
     wakeConfirming: "An bot iarrtha \xE1 dheimhni\xFA\u2026",
     wakeConfirmRetry: "N\xEDorbh fh\xE9idir an glao a dheimhni\xFA. Abair ainm an bhot ar\xEDs.",
-    wakeConfirmUnavailable: "N\xEDl deimhni\xFA \xE1iti\xFAil ar f\xE1il. T\xE1 orduithe \xF3n tras-scr\xEDbhinn deiridh f\xF3s ag obair.",
-    mossHint: "MOSS Live calls are not priced here. Duration and audio time are reported; check the MOSS platform for billing."
+    wakeConfirmUnavailable: "N\xEDl deimhni\xFA \xE1iti\xFAil ar f\xE1il. T\xE1 orduithe \xF3n tras-scr\xEDbhinn deiridh f\xF3s ag obair."
   }
 };
 
