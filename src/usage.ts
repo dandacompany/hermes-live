@@ -1,6 +1,6 @@
 import type {Selection,Provider,Connection} from './types.ts';
 export const PRICING_DATE='2026-10-23';
-export const pricingLinks={qwen:'https://www.alibabacloud.com/help/en/model-studio/qwen3-8-omni-flash-realtime',gemini:'https://ai.google.dev/gemini-api/docs/pricing',grok:'https://docs.x.ai/developers/pricing',codex:'https://chatgpt.com/codex/settings/usage'};
+export const pricingLinks={qwen:'https://www.alibabacloud.com/help/en/model-studio/qwen3-8-omni-flash-realtime',gemini:'https://ai.google.dev/gemini-api/docs/pricing',grok:'https://docs.x.ai/developers/pricing',codex:'https://chatgpt.com/codex/settings/usage',moss:'https://platform.moss.cn/docs/scenarios/moss-live'};
 export interface TokenUsage {input:number;output:number;inputAudio:number;inputText:number;outputAudio:number;outputText:number;complete:boolean}
 const count=(v:unknown)=>typeof v==='number'&&Number.isFinite(v)&&v>=0?v:0;
 export function qwenUsage(m:any):TokenUsage|null {
@@ -34,7 +34,7 @@ export interface UsageRecord {id:string;provider:Provider;model:string;start:num
 export interface Totals {calls:number;durationMs:number;audioMs:number;input:number;output:number;usd:number;unpriced:number}
 export const emptyTotals=():Totals=>({calls:0,durationMs:0,audioMs:0,input:0,output:0,usd:0,unpriced:0});
 export interface UsageData {since:number;records:UsageRecord[];archived:Record<Provider,Totals>}
-export const emptyUsage=():UsageData=>({since:Date.now(),records:[],archived:{gemini:emptyTotals(),grok:emptyTotals(),codex:emptyTotals(),qwen:emptyTotals()}});
+export const emptyUsage=():UsageData=>({since:Date.now(),records:[],archived:{gemini:emptyTotals(),grok:emptyTotals(),codex:emptyTotals(),qwen:emptyTotals(),moss:emptyTotals()}});
 function add(total:Totals,r:UsageRecord){total.calls++;for(const k of ['durationMs','audioMs','input','output','usd'] as const)total[k]+=r[k];total.unpriced+=Number(r.unpriced);return total}
 export function summarize(data:UsageData,provider:Provider,since=0){
  const total=since?emptyTotals():{...emptyTotals(),...data.archived[provider]};
@@ -50,7 +50,7 @@ export class UsageLedger {
  constructor(data:UsageData,privateSave:(data:UsageData)=>void){this.data={...data,archived:{...emptyUsage().archived,...data.archived}};this.save=privateSave}
  private save:(data:UsageData)=>void;
  begin(selection:Selection & {region?:Connection['region']},now=Date.now()){
-  this.current={id:crypto.randomUUID(),provider:selection.provider,model:selection.model,start:now,end:now,durationMs:0,audioMs:0,input:0,output:0,usd:0,unpriced:['gemini','qwen'].includes(selection.provider),reports:0,priceDate:PRICING_DATE,region:selection.region};this.flush(now);
+  this.current={id:crypto.randomUUID(),provider:selection.provider,model:selection.model,start:now,end:now,durationMs:0,audioMs:0,input:0,output:0,usd:0,unpriced:['gemini','qwen','moss'].includes(selection.provider),reports:0,priceDate:PRICING_DATE,region:selection.region};this.flush(now);
  }
  tokens(u:TokenUsage){const r=this.current;if(!r||!['gemini','qwen'].includes(r.provider))return;r.input+=u.input;r.output+=u.output;const cost=r.provider==='qwen'?qwenCost(r.model,u,r.region):geminiCost(r.model,u);r.unpriced=(r.reports>0&&r.unpriced)||cost===null||!u.complete;r.usd+=cost??0;r.reports++;this.flush()}
  audio(ms:number){if(this.current&&Number.isFinite(ms)&&ms>=0){this.current.audioMs=Math.max(this.current.audioMs,ms);this.flush()}}

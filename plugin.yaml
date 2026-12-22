@@ -1,11 +1,11 @@
 name: hermes-live
-version: 0.13.0
+version: 0.14.0
 requires_hermes: '>=0.22.0'
 python_dependencies:
   - 'pywin32>=306,<312; sys_platform == "win32"'
   - 'numpy>=2,<3; platform_system == "Darwin" and platform_machine == "arm64"'
   - 'sounddevice>=0.5,<0.6; platform_system == "Darwin" and platform_machine == "arm64"'
-description: Gemini, Grok, Qwen, and Codex subscription live voice calls beside the Hermes Desktop composer.
+description: Gemini, Grok, Qwen, MOSS, and Codex subscription live voice calls beside the Hermes Desktop composer.
 author: Dante Labs
 config_schema:
   gemini_api_key:
@@ -20,6 +20,10 @@ config_schema:
     type: secret
     env: HERMES_LIVE_QWEN_API_KEY
     description: Optional regional DashScope API key. Workspace ID and region are also required.
+  moss_api_key:
+    type: secret
+    env: HERMES_LIVE_MOSS_API_KEY
+    description: Optional MOSS Live API key. Leave blank to use MOSS_API_KEY already configured in Hermes.
   gemini_key_env:
     type: str
     default: ''
@@ -29,6 +33,10 @@ config_schema:
     default: ''
     description: Advanced optional Hermes secret variable name. An explicit binding overrides the key field.
   qwen_key_env:
+    type: str
+    default: ''
+    description: Advanced optional Hermes secret variable name. An explicit binding overrides the key field.
+  moss_key_env:
     type: str
     default: ''
     description: Advanced optional Hermes secret variable name. An explicit binding overrides the key field.

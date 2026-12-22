@@ -1,4 +1,4 @@
-> **Hermes Live 0.13.0** — name calling requires Apple Silicon macOS. Open the settings beside the Live button and select **Pause Live voice** before using Hermes’s built-in voice or dictation. This ends the Live call and releases its wake microphone. Choose **Resume name listening** after finishing the other voice feature. Pause survives reload; bot, voice, microphone and auto-start preferences are preserved. Built-in voice activity is not detected automatically.
+> **Hermes Live 0.14.0** — name calling requires Apple Silicon macOS. Open the settings beside the Live button and select **Pause Live voice** before using Hermes’s built-in voice or dictation. This ends the Live call and releases its wake microphone. Choose **Resume name listening** after finishing the other voice feature. Pause survives reload; bot, voice, microphone and auto-start preferences are preserved. Built-in voice activity is not detected automatically.
 
 # hermes-live
 
@@ -325,5 +325,27 @@ Hermes Live is licensed under the [MIT License](LICENSE). Required third-party n
 
 Version 0.9.1 adds a versioned, voice-only integration for [Hermes Consult](https://github.com/dandacompany/hermes-consult). Install both plugins for website subscription consultations. The integration creates an isolated session registry, accepts provider-owned consultation instructions, and keeps shell, MCP, apps, plugins and hooks disabled. Existing Desktop calls keep their default persona. Since 0.9.2 the Codex app-server receives an allowlisted environment (`PATH`, `HOME`, `USER`, locale `LANG`/`LC_*`, temp directories, `CODEX_HOME`/XDG directories, proxy and CA variables) instead of a copy of Hermes's environment, so bot tokens and other secrets Hermes loaded never reach it.
 
+## MOSS Live provider (local addition, 0.14.0)
+
+This fork adds MOSS Live (`moss-live-1.1`) as a fifth provider; pick **MOSS Live** in the provider
+selector. Everything else (composer control, transcript, delegation into the focused chat session)
+works as for the other providers.
+
+- **Key**: `MOSS_API_KEY` (or `HERMES_LIVE_MOSS_API_KEY`; set `moss_key_env` to bind another name).
+  The key is read on the backend only and never reaches the renderer.
+- **Transport**: the renderer connects to the plugin backend WebSocket
+  `/api/plugins/hermes-live/moss/session`; the backend opens
+  `wss://api.mosi.cn/v1/realtime?model=moss-live-1.1` with `Authorization: Bearer <key>` in the
+  handshake header (browsers cannot set that header on a WebSocket).
+- **Delegation**: MOSS delegations are server-initiated (`session.delegation.created`). The bridge
+  maps them to the existing `ask_hermes` flow (`HermesBridge` submits the prompt into the focused
+  chat session); the result is returned with `session.commentary.append`.
+- **Playback**: MOSS requires `playback.chunk.completed` / `playback.completed` /
+  `playback.stopped`; the backend schedules chunk acknowledgements from chunk duration (an
+  approximation that assumes the renderer plays at real-time pace; live timing is not yet
+  verified) and sends `playback.stopped` on interrupt.
+- Code: `dashboard/moss_relay.py` (backend bridge), `src/moss.ts` (`MossTransport`).
+
 ---
 Built by [Dante Labs](https://dante-labs.com) · [YouTube @dante-labs](https://youtube.com/@dante-labs) · [Email](mailto:dante@dante-labs.com) · [Discord](https://discord.com/invite/rXyy5e9ujs) · [Support](https://buymeacoffee.com/dante.labs)
+

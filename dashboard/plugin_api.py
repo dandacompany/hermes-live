@@ -12,7 +12,7 @@ import re
 
 import httpx
 import time
-from fastapi import APIRouter, Body, HTTPException, Response, Query
+from fastapi import APIRouter, Body, HTTPException, Response, Query, WebSocket
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 from uuid import UUID
@@ -41,6 +41,27 @@ _mailbox = importlib.util.module_from_spec(_mailbox_spec)
 _mailbox_spec.loader.exec_module(_mailbox)
 router.add_api_route('/control-mailbox/prepare', _mailbox.prepare, methods=['POST'])
 router.add_api_websocket_route('/control-mailbox', _mailbox.exchange)
+
+_moss_spec = importlib.util.spec_from_file_location(__name__ + '_moss', Path(__file__).with_name('moss_relay.py'))
+_moss = importlib.util.module_from_spec(_moss_spec)
+sys.modules[_moss_spec.name] = _moss
+_moss_spec.loader.exec_module(_moss)
+
+
+@router.websocket('/moss/session')
+async def moss_session(websocket: WebSocket):
+    # The MOSS key stays on this backend: the renderer only talks to this socket.
+    try:
+        key = resolve_key('moss', settings())
+    except ValueError:
+        key = ''
+    # Reject the unconfigured placeholder just like /connect and readiness do;
+    # otherwise 'PENDING' would be sent upstream as a real bearer token.
+    if key == 'PENDING':
+        key = ''
+    await _moss.session_socket(websocket, key)
+
+
 PROVIDERS = {
     'codex': {
         'name':'Codex 구독 · GPT Live',
@@ -69,6 +90,12 @@ PROVIDERS = {
         'voices': ['Sohee', 'Tina', 'Cindy', 'Raymond'],
         'sampleRate': 48000,
     },
+    'moss': {
+        'name': 'MOSS Live',
+        'models': [{'id': 'moss-live-1.1', 'name': 'MOSS Live 1.1'}],
+        'voices': ['Default'],
+        'sampleRate': 16000,
+    },
 }
 
 
@@ -81,6 +108,7 @@ KEY_NAMES = {
     'gemini': ['HERMES_LIVE_GEMINI_API_KEY', 'GEMINI_API_KEY_FOR_LIVE', 'GEMINI_API_KEY', 'GOOGLE_API_KEY'],
     'grok': ['HERMES_LIVE_GROK_API_KEY', 'XAI_API_KEY'],
     'qwen': ['HERMES_LIVE_QWEN_API_KEY', 'DASHSCOPE_API_KEY'],
+    'moss': ['HERMES_LIVE_MOSS_API_KEY', 'MOSS_API_KEY'],
 }
 
 
@@ -189,6 +217,10 @@ def connect(body: ConnectRequest, response: Response):
         raise HTTPException(400, str(exc)) from None
     if not key or key == 'PENDING':
         raise HTTPException(503, '제공자 API 키가 아직 설정되지 않았습니다.')
+    if body.provider == 'moss':
+        # The MOSS bridge lives on the backend (/moss/session); no token goes to the renderer.
+        return {'provider': body.provider, 'model': body.model, 'voice': body.voice,
+                'token': '', 'sampleRate': entry['sampleRate']}
     if body.provider == 'gemini':
         url = 'https://generativelanguage.googleapis.com/v1beta/auth_tokens'
         headers = {'x-goog-api-key': key}
